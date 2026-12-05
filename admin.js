@@ -1,58 +1,73 @@
-const $=(s,r=document)=>r.querySelector(s);
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 try{if(sessionStorage.getItem('dr_admin')!=='1')location.replace('index.html')}catch(e){}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let G={owner:location.hostname.endsWith('github.io')?location.hostname.split('.')[0]:'',repo:location.pathname.split('/')[1]||'',branch:'main',token:''},UI={es:{}};
-try{Object.assign(G,JSON.parse(localStorage.getItem('dr_gh')||'{}'))}catch(e){}
+const G=GH.G,P=new URLSearchParams(location.search),F=()=>$('#pubForm'),KIND={read:'Lectura',video:'Video',collection:'Subcategoría'};
+let UI={es:{}},LIST=[],editing=null,exPages=[],ctx=null;
 const say=(id,m,ok)=>{const e=$(id);e.textContent=m;e.className=ok?'ok':'err'};
-const api=p=>`https://api.github.com/repos/${G.owner}/${G.repo}/contents/${p}`;
-const hd=()=>({Authorization:'Bearer '+G.token,Accept:'application/vnd.github+json'});
-const b64=x=>{let s='';for(const b of new TextEncoder().encode(x))s+=String.fromCharCode(b);return btoa(s)};
-async function gh(p,opt){const r=await fetch(api(p)+(opt?'':'?ref='+G.branch),opt?{...opt,headers:{...hd(),'Content-Type':'application/json'}}:{headers:hd()});
-  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(r.status+': '+(j.message||'error'));return j}
-const put=(p,content,message,sha)=>gh(p,{method:'PUT',body:JSON.stringify({message,content,branch:G.branch,sha})});
-async function readDB(){const j=await gh('content.json');return{sha:j.sha,db:JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g,'')),c=>c.charCodeAt(0))))}}
-async function mutate(fn,msg){const{sha,db}=await readDB();fn(db);await put('content.json',b64(JSON.stringify(db,null,2)),msg,sha);try{localStorage.removeItem('dr_db')}catch(e){}}
-async function shrink(file,max){const b=await createImageBitmap(file),s=Math.min(1,max/Math.max(b.width,b.height)),c=document.createElement('canvas');
-  c.width=Math.round(b.width*s);c.height=Math.round(b.height*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82).split(',')[1]}
-const csv=s=>s.split(',').map(x=>x.trim()).filter(Boolean),hs=s=>s.split(/[\s,]+/).filter(Boolean);
+const csv=s=>s.split(',').map(x=>x.trim()).filter(Boolean),hs=s=>s.split(/[\s,]+/).filter(Boolean),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const fchecked=()=>$$('#flagBox input:checked').map(i=>i.value);
+function fillSub(){const f=F(),v=f.sub.value;f.sub.innerHTML='<option value="">—</option>'+(CONFIG.subs[f.cat.value]||[]).map(s=>`<option value="${s.id}">${esc(s.es||s.en)}</option>`).join('');f.sub.value=v;man()}
+const man=()=>{$('#manageBtn').disabled=!(F().kind.value==='collection'&&F().sub.value)};
+function vidUI(){const k=F().kind.value,on=fchecked();$$('#vidBox [data-k]').forEach(d=>d.hidden=!(k==='video'&&on.includes(d.dataset.k)))}
+function kindUI(){$('#grpRead').hidden=F().kind.value!=='read';vidUI();man()}
 async function init(){
   try{UI=await (await fetch('i18n.json')).json()}catch(e){}
-  const f=$('#pubForm');f.cat.innerHTML=CONFIG.categories.map(k=>`<option value="${k}">${esc(UI.es['c_'+k]||k)}</option>`).join('');
-  f.sub.innerHTML='<option value="">—</option>'+CONFIG.shortsSubs.map(k=>`<option value="${k}">${esc(UI.es['s_'+k]||k)}</option>`).join('');
+  const f=F(),E=Object.entries(CONFIG.flags),nm=k=>esc(UI.es['fl_'+k]||k);
+  f.cat.innerHTML=CONFIG.categories.map(k=>`<option value="${k}">${esc(UI.es['c_'+k]||k)}</option>`).join('');
+  $('#fCat').innerHTML='<option value="">Todas</option>'+f.cat.innerHTML;
+  $('#flagBox').innerHTML=E.map(([k,e])=>`<label class="chk"><input type="checkbox" value="${k}"> ${e} ${nm(k)}</label>`).join('');
+  $('#vidBox').innerHTML=E.map(([k,e])=>`<div data-k="${k}" hidden><label>${e} URL del video (${nm(k)}). YouTube, Vimeo, Dailymotion, Google Drive, Archive.org o un .mp4 directo *</label><input data-v="${k}" placeholder="https://..."></div>`).join('');
   const g=$('#ghForm');['owner','repo','branch','token'].forEach(k=>g[k].value=G[k]||'');
-  g.onsubmit=connect;$('#ghClear').onclick=()=>{G.token='';g.token.value='';try{localStorage.setItem('dr_gh',JSON.stringify({...G,token:''}))}catch(e){}say('#ghMsg','Token borrado de este dispositivo.',1);list()};
-  f.onsubmit=pub;f.kind.onchange=kindUI;kindUI();$('#list').onclick=listClick;list();
+  g.onsubmit=connect;$('#ghClear').onclick=()=>{GH.save({token:''});g.token.value='';say('#ghMsg','Token borrado de este dispositivo.',1);list()};
+  f.onsubmit=pub;f.kind.onchange=kindUI;f.cat.onchange=fillSub;f.sub.onchange=man;$('#flagBox').onchange=vidUI;
+  $('#manageBtn').onclick=()=>setCtx({cat:f.cat.value,sub:f.sub.value});$('#ctxOff').onclick=()=>setCtx(null);$('#editOff').onclick=cancelEdit;
+  $('#fCat').onchange=draw;$('#list').onclick=listClick;$('#exPages').onclick=pagesClick;
+  fillSub();kindUI();if(P.get('cat')&&P.get('sub'))setCtx({cat:P.get('cat'),sub:P.get('sub')});
+  await list();if(P.get('edit'))loadEdit(P.get('edit'));
 }
-async function connect(e){e.preventDefault();const g=e.target;G={owner:g.owner.value.trim(),repo:g.repo.value.trim(),branch:g.branch.value.trim()||'main',token:g.token.value.trim()};
-  try{localStorage.setItem('dr_gh',JSON.stringify(G))}catch(x){}
-  try{await readDB();say('#ghMsg',`Conectado a ${G.owner}/${G.repo} ✔`,1);list()}catch(x){say('#ghMsg','No se pudo conectar: '+x.message)}}
-const kindUI=()=>{const v=$('#pubForm').kind.value==='video';$('#grpRead').hidden=v;$('#grpVideo').hidden=!v};
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function pub(e){e.preventDefault();const f=e.target,b=f.querySelector('button');
-  if(!G.token)return say('#pubMsg','Primero guardá la conexión con GitHub (paso 1).');
-  const kind=f.kind.value,vids={};
-  if(kind==='video')['us','mx','es','ar'].forEach(k=>{const v=f['v_'+k].value.trim();if(v)vids[k]=v});
-  const ks=Object.keys(vids),pg=[...f.pages.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
-  if(kind==='video'&&!ks.length)return say('#pubMsg','Poné al menos una URL de video.');
-  if(kind==='read'&&!pg.length)return say('#pubMsg','Elegí al menos una imagen del contenido.');
+function setCtx(c){ctx=c;const f=F();$('#ctxBar').hidden=!c;f.cat.disabled=f.sub.disabled=false;
+  if(c){f.cat.value=c.cat;fillSub();f.sub.value=c.sub;if(f.kind.value==='collection')f.kind.value='read';kindUI();
+    $('#ctxTxt').textContent=`Cargando material en: ${UI.es['c_'+c.cat]||c.cat} › ${subName(c.cat,c.sub,'es')}`;f.cat.disabled=f.sub.disabled=true;f.scrollIntoView({behavior:'smooth'})}
+  draw()}
+async function connect(e){e.preventDefault();const g=e.target;GH.save({owner:g.owner.value.trim(),repo:g.repo.value.trim(),branch:g.branch.value.trim()||'main',token:g.token.value.trim()});
+  try{await GH.readDB();say('#ghMsg',`Conectado a ${G.owner}/${G.repo} ✔`,1);list()}catch(x){say('#ghMsg','No se pudo conectar: '+x.message)}}
+function resetForm(){const f=F(),k=[f.kind.value,f.cat.value,f.sub.value];f.reset();f.kind.value=k[0];f.cat.value=k[1];fillSub();f.sub.value=k[2];exPages=[];drawPages();kindUI()}
+async function pub(e){e.preventDefault();const f=e.target,b=$('#saveBtn');
+  if(!GH.ready())return say('#pubMsg','Primero guardá la conexión con GitHub (paso 1).');
+  const kind=f.kind.value,fl=fchecked(),vids={};
+  if(kind==='video'){if(!fl.length)return say('#pubMsg','Marcá al menos una bandera.');fl.forEach(k=>{const v=$(`[data-v=${k}]`).value.trim();if(v)vids[k]=v});if(fl.some(k=>!vids[k]))return say('#pubMsg','Poné la URL de cada bandera marcada.')}
+  if(kind==='collection'&&!f.sub.value)return say('#pubMsg','Elegí la subcategoría a la que lleva esta portada.');
+  const pg=[...f.pages.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  if(kind==='read'&&!pg.length&&!exPages.length)return say('#pubMsg','Elegí al menos una imagen del contenido.');
   b.disabled=true;
-  try{const id='p'+Date.now(),dir='images/posts/'+id+'/',t=f.title_en.value.trim();
-    const o={id,kind,cat:f.cat.value,sub:f.cat.value==='shorts'?f.sub.value:'',lang:kind==='video'?(!ks.length?'mix':ks.includes('us')?(ks.length>1?'mix':'en'):'es'):f.lang.value,
-      title:{en:t,es:f.title_es.value.trim()||t},desc:{en:f.desc_en.value.trim(),es:f.desc_es.value.trim()||f.desc_en.value.trim()},
-      origin:f.origin.value.trim(),characters:f.characters.value.trim(),year:f.year.value.trim(),tags:csv(f.tags.value),hashtags:hs(f.hashtags.value),link:f.link.value.trim(),
-      cover:'',pages:[],videos:vids};
-    if(f.cover.files[0]){say('#pubMsg','Subiendo portada...',1);o.cover=dir+'cover.jpg';await put(o.cover,await shrink(f.cover.files[0],900),'Portada: '+t);await wait(700)}
-    if(kind==='read')for(let i=0;i<pg.length;i++){say('#pubMsg',`Subiendo imagen ${i+1} de ${pg.length}...`,1);const p=dir+'p'+String(i+1).padStart(3,'0')+'.jpg';await put(p,await shrink(pg[i],1400),'Imagen: '+t);o.pages.push(p);await wait(700)}
-    say('#pubMsg','Actualizando el contenido...',1);await mutate(db=>db.cards.unshift(o),'Nueva entrada: '+t);
-    const keep=[f.kind.value,f.cat.value,f.sub.value,f.lang.value];f.reset();[f.kind.value,f.cat.value,f.sub.value,f.lang.value]=keep;kindUI();
-    say('#pubMsg','Publicado ✔ Se verá en la web en 1 o 2 minutos (recargá con Ctrl + F5). Podés cargar la siguiente.',1);list()
+  try{const id=editing||'p'+Date.now(),dir='images/posts/'+id+'/',t=f.title_en.value.trim(),st=Date.now();
+    const patch={kind,cat:f.cat.value,sub:f.sub.value,flags:fl,title:{en:t,es:f.title_es.value.trim()||t},desc:{en:f.desc_en.value.trim(),es:f.desc_es.value.trim()||f.desc_en.value.trim()},
+      origin:f.origin.value.trim(),characters:f.characters.value.trim(),year:f.year.value.trim(),tags:csv(f.tags.value),hashtags:hs(f.hashtags.value),link:f.link.value.trim(),videos:vids};
+    if(f.cover.files[0]){say('#pubMsg','Subiendo portada...',1);patch.cover=dir+'cover'+st+'.jpg';await GH.put(patch.cover,await GH.shrink(f.cover.files[0],900),'Portada: '+t);await wait(700)}
+    if(kind==='read'){const np=[];for(let i=0;i<pg.length;i++){say('#pubMsg',`Subiendo imagen ${i+1} de ${pg.length}...`,1);const p=dir+'p'+st+'_'+String(i+1).padStart(3,'0')+'.jpg';await GH.put(p,await GH.shrink(pg[i],1400),'Imagen: '+t);np.push(p);await wait(700)}patch.pages=[...exPages,...np]}
+    say('#pubMsg','Guardando el contenido...',1);
+    await GH.mutate(db=>{if(editing){const c=db.cards.find(x=>x.id===editing);if(c){Object.assign(c,patch);delete c.lang}}else db.cards.unshift({id,cover:'',pages:[],...patch})},(editing?'Editar: ':'Nueva entrada: ')+t);
+    const was=editing;if(was)cancelEdit();else resetForm();
+    say('#pubMsg',(was?'Cambios guardados ✔':'Publicado ✔')+' Se verá en la web en 1 o 2 minutos (recargá con Ctrl + F5).',1);list()
   }catch(x){say('#pubMsg','Error: '+x.message)}
   b.disabled=false}
-async function list(){const L=$('#list');if(!G.token){L.textContent='Conectá GitHub (paso 1) para ver las entradas.';return}
-  try{const{db}=await readDB();L.innerHTML=db.cards.map(c=>`<div class="item"><span>${esc(c.title.es||c.title.en)} <small>(${esc(UI.es['c_'+c.cat]||c.cat)})</small></span><span class="row"><button data-m="${esc(c.id)}" data-d="-1">↑</button><button data-m="${esc(c.id)}" data-d="1">↓</button><button data-x="${esc(c.id)}">Borrar</button></span></div>`).join('')||'Todavía no hay entradas.'}
-  catch(x){L.textContent='Error: '+x.message}}
-async function run(fn,msg){try{say('#pubMsg','Guardando...',1);await mutate(fn,msg);say('#pubMsg','Listo ✔ Se actualiza en la web en 1 o 2 minutos.',1);list()}catch(x){say('#pubMsg','Error: '+x.message)}}
+function loadEdit(id){const c=LIST.find(x=>x.id===id);if(!c)return;if(ctx)setCtx(null);editing=id;const f=F();
+  f.kind.value=c.kind||'read';f.kind.disabled=!!c.kind;f.cat.value=c.cat;fillSub();f.sub.value=c.sub||'';
+  const fl=flagsOf(c);$$('#flagBox input').forEach(i=>i.checked=fl.includes(i.value));
+  f.title_en.value=c.title.en||'';f.title_es.value=c.title.es||'';f.year.value=c.year||'';f.origin.value=c.origin||'';f.characters.value=c.characters||'';
+  f.tags.value=(c.tags||[]).join(', ');f.hashtags.value=(c.hashtags||[]).join(' ');f.link.value=c.link||'';f.desc_en.value=(c.desc&&c.desc.en)||'';f.desc_es.value=(c.desc&&c.desc.es)||'';
+  $$('#vidBox [data-v]').forEach(i=>i.value=(c.videos&&c.videos[i.dataset.v])||'');exPages=[...(c.pages||[])];drawPages();kindUI();
+  $('#editBar').hidden=false;$('#editTxt').textContent='Editando: '+(c.title.es||c.title.en);$('#saveBtn').textContent='Guardar cambios';f.scrollIntoView({behavior:'smooth'})}
+function cancelEdit(){editing=null;const f=F();f.kind.disabled=false;$('#editBar').hidden=true;$('#saveBtn').textContent='Publicar';resetForm()}
+function drawPages(){$('#exPages').innerHTML=exPages.length?'<p class="hint">Imágenes actuales (reordenalas o quitalas):</p>'+exPages.map((p,i)=>`<div class="item"><span><img src="${esc(p)}" width="40" alt=""> ${i+1}</span><span class="row"><button type="button" data-a="up" data-i="${i}">↑</button><button type="button" data-a="dn" data-i="${i}">↓</button><button type="button" data-a="rm" data-i="${i}">Quitar</button></span></div>`).join(''):''}
+function pagesClick(e){const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,a=b.dataset.a;if(a==='rm')exPages.splice(i,1);else{const n=i+(a==='up'?-1:1);if(n>=0&&n<exPages.length)[exPages[i],exPages[n]]=[exPages[n],exPages[i]]}drawPages()}
+async function list(){const L=$('#list');if(!GH.ready()){L.textContent='Conectá GitHub (paso 1) para ver las entradas.';return}
+  try{LIST=(await GH.readDB()).db.cards;draw()}catch(x){L.textContent='Error: '+x.message}}
+const rows=()=>{const fc=$('#fCat').value;return LIST.filter(c=>(!ctx||(c.cat===ctx.cat&&c.sub===ctx.sub))&&(!fc||c.cat===fc))};
+function draw(){$('#list').innerHTML=rows().map(c=>`<div class="item"><span>${esc(c.title.es||c.title.en)} <small>(${esc(KIND[c.kind]||'—')} · ${esc(UI.es['c_'+c.cat]||c.cat)}${c.sub?' › '+esc(subName(c.cat,c.sub,'es')):''}) ${flagsOf(c).map(k=>CONFIG.flags[k]).join('')}</small></span><span class="row"><button data-e="${esc(c.id)}">Editar</button><button data-m="${esc(c.id)}" data-d="-1">↑</button><button data-m="${esc(c.id)}" data-d="1">↓</button><button data-x="${esc(c.id)}">Borrar</button></span></div>`).join('')||'No hay entradas acá.'}
+async function run(fn,msg){try{say('#pubMsg','Guardando...',1);await GH.mutate(fn,msg);say('#pubMsg','Listo ✔ Se actualiza en la web en 1 o 2 minutos.',1);list()}catch(x){say('#pubMsg','Error: '+x.message)}}
 function listClick(e){const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.x){if(d.arm!=='1'){d.arm='1';b.textContent='¿Seguro?';return}run(db=>{db.cards=db.cards.filter(c=>c.id!==d.x)},'Borrar entrada')}
-  else if(d.m)run(db=>{const a=db.cards,i=a.findIndex(c=>c.id===d.m),n=i+Number(d.d);if(i>=0&&n>=0&&n<a.length)[a[i],a[n]]=[a[n],a[i]]},'Reordenar')}
+  if(d.e)return loadEdit(d.e);
+  if(d.x){if(d.arm!=='1'){d.arm='1';b.textContent='¿Seguro?';return}return run(db=>{db.cards=db.cards.filter(c=>c.id!==d.x)},'Borrar entrada')}
+  if(d.m){const ids=rows().map(c=>c.id),n=ids[ids.indexOf(d.m)+Number(d.d)];if(n)run(db=>{const a=db.cards,x=a.findIndex(c=>c.id===d.m),y=a.findIndex(c=>c.id===n);if(x>=0&&y>=0)[a[x],a[y]]=[a[y],a[x]]},'Reordenar')}}
 init();

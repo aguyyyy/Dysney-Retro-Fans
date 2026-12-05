@@ -6,9 +6,16 @@ const CONFIG={
   email:"tucorreo@ejemplo.com",
   facebook:"https://facebook.com/",
   instagram:"https://instagram.com/",
-  flags:{us:"🇺🇸",mx:"🇲🇽",es:"🇪🇸",ar:"🇦🇷"},
+  flags:{us:"🇺🇸",mx:"🇲🇽",ar:"🇦🇷",es:"🇪🇸"},
   // Comentarios (giscus): completá estos 4 datos tras configurarlo en https://giscus.app. Si quedan vacíos, no se muestran comentarios.
   giscus:{repo:"",repoId:"",category:"",categoryId:""},
   categories:["movies","series","songs","characters","shorts"],
-  shortsSubs:["mickey","silly","educational","other"]
+  // Subcategorías de cada categoría. Para agregar una, copiá una línea y cambiá el id (sin espacios) y los nombres.
+  subs:{
+    movies:[],series:[],songs:[],characters:[],
+    shorts:[{id:"mickey",en:"Mickey",es:"Mickey"},{id:"silly",en:"Silly Symphonies",es:"Silly Symphonies"},{id:"educational",en:"Educational",es:"Educativos"},{id:"other",en:"Other",es:"Otros"}]
+  }
 };
+/* Lo de abajo no hace falta tocarlo */
+const flagsOf=c=>c.flags||(c.lang==='en'?['us']:c.lang==='es'?['mx','ar','es']:c.lang==='mix'?['us','mx','ar','es']:[]);
+const subName=(cat,id,l)=>{const s=(CONFIG.subs[cat]||[]).find(x=>x.id===id);return s?(s[l]||s.en):id};

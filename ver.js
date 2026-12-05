@@ -2,26 +2,34 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const P=new URLSearchParams(location.search),ID=P.get('id');
-let UI={},C=null,lang=get('dr_lang')||'en',mode=get('dr_mode')||'normal',fl=P.get('f'),likes={},pages=[],cur=0,Z=1,X=0,Y=0;
+let UI={},C=null,ALL=[],lang=get('dr_lang')||'en',mode=get('dr_mode')||'normal',fl=P.get('f'),playing=!!P.get('f'),likes={},pages=[],cur=0,Z=1,X=0,Y=0;
 try{likes=JSON.parse(get('dr_likes')||'{}')}catch(e){}
 const t=k=>(UI[lang]&&UI[lang][k])||k,tr=o=>(o&&(o[lang]||o.en||o.es))||'';
-const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2400)};
+const isAdm=()=>{try{return sessionStorage.getItem('dr_admin')==='1'}catch(e){return false}};
 const ld=async f=>(await fetch(f+'?t='+Date.now(),{cache:'no-store'})).json();
 async function init(){
-  try{UI=await ld('i18n.json');C=(await ld('content.json')).cards.find(c=>c.id===ID)}catch(e){}
+  try{UI=await ld('i18n.json');ALL=(await ld('content.json')).cards;C=ALL.find(c=>c.id===ID)}catch(e){}
   $$('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;put('dr_lang',lang);draw()});
   $$('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;put('dr_mode',mode);draw()});
   lbInit();draw();
 }
-function embedURL(u){let m;
-  if(m=/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/.exec(u))return`<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}" allowfullscreen title="video"></iframe>`;
-  if(m=/vimeo\.com\/(?:video\/)?(\d+)/.exec(u))return`<iframe src="https://player.vimeo.com/video/${m[1]}" allowfullscreen title="video"></iframe>`;
-  if(/\.(mp4|webm|ogg)(\?|$)/i.test(u))return`<video src="${esc(u)}" controls playsinline></video>`;
+const AL='allow="autoplay; fullscreen; picture-in-picture"';
+function embedURL(u,auto){let m;
+  if(m=/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/.exec(u))return`<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0${auto?'&autoplay=1':''}" ${AL} allowfullscreen title="video"></iframe>`;
+  if(m=/vimeo\.com\/(?:video\/)?(\d+)/.exec(u))return`<iframe src="https://player.vimeo.com/video/${m[1]}${auto?'?autoplay=1':''}" ${AL} allowfullscreen title="video"></iframe>`;
+  if(m=/(?:dailymotion\.com\/video\/|dai\.ly\/)(\w+)/.exec(u))return`<iframe src="https://www.dailymotion.com/embed/video/${m[1]}${auto?'?autoplay=1':''}" ${AL} allowfullscreen title="video"></iframe>`;
+  if(m=/drive\.google\.com\/file\/d\/([\w-]+)/.exec(u))return`<iframe src="https://drive.google.com/file/d/${m[1]}/preview" ${AL} allowfullscreen title="video"></iframe>`;
+  if(m=/archive\.org\/(?:details|embed)\/([^\/?#]+)/.exec(u))return`<iframe src="https://archive.org/embed/${m[1]}" ${AL} allowfullscreen title="video"></iframe>`;
+  if(/\.(mp4|webm|ogg)(\?|$)/i.test(u))return`<video src="${esc(u)}" controls playsinline ${auto?'autoplay':''}></video>`;
   return`<p style="padding:1rem"><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">▶ ${esc(t('watch'))}</a></p>`}
 function playerHTML(){const ks=Object.keys(CONFIG.flags).filter(k=>C.videos&&C.videos[k]);
   if(!ks.length)return`<section><p>${esc(t('novid'))}</p></section>`;
-  if(!ks.includes(fl))fl=(lang==='en'?['us','mx','es','ar']:['mx','es','ar','us']).find(k=>ks.includes(k));
-  return`<section><div class="flags">${ks.map(k=>`<button data-f="${k}" class="${k===fl?'on':''}">${CONFIG.flags[k]} ${esc(t('fl_'+k))}</button>`).join('')}</div><div class="player">${embedURL(C.videos[fl])}</div></section>`}
+  const btns=ks.map(k=>`<button data-f="${k}" class="${playing&&k===fl?'on':''}">${CONFIG.flags[k]} ${esc(t('fl_'+k))}</button>`).join('');
+  if(playing&&ks.includes(fl))return`<section><div class="player">${embedURL(C.videos[fl],true)}</div><div class="flags" style="margin-top:.9rem">${btns}</div></section>`;
+  return`<section><div class="poster"${C.cover?` style="background-image:url('${esc(C.cover)}')"`:''}><p>${esc(t('pick'))}</p><div class="flags">${btns}</div></div></section>`}
+function collectionHTML(){const it=ALL.filter(c=>c.id!==C.id&&c.cat===C.cat&&c.sub===C.sub&&c.kind!=='collection'),ad=isAdm();
+  const add=ad?`<p><a class="btn" href="admin.html?cat=${encodeURIComponent(C.cat)}&sub=${encodeURIComponent(C.sub)}">➕ ${esc(t('addhere'))}</a></p>`:'';
+  return`<section>${add}<div class="grid small">${it.map(c=>`<a class="mini" href="ver.html?id=${encodeURIComponent(c.id)}">${c.cover?`<img loading="lazy" src="${esc(c.cover)}" alt="">`:''}<span><b>${esc(tr(c.title))}</b></span><span>${flagsOf(c).map(k=>CONFIG.flags[k]).join(' ')}${ad?` · <span data-edit="${esc(c.id)}">✎</span>`:''}</span></a>`).join('')||`<p>${esc(t('noitems'))}</p>`}</div></section>`}
 function endBlock(){const u=encodeURIComponent(location.href.split('#')[0]),x=encodeURIComponent(tr(C.title)+' | Dysney Retro Fans');
   return`<div class="end"><div class="share"><button class="like ${likes[C.id]?'on':''}" id="likeBtn">♥ ${esc(t('like'))}</button><span>${esc(t('share'))}:</span>
   <a class="btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=${u}&text=${x}">X</a>
@@ -36,18 +44,20 @@ function draw(){const A=$('#app');document.documentElement.lang=lang;
   $$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
   if(!C){A.innerHTML=`<section><p>${esc(t('nf'))}</p></section>`;$('#modes').hidden=true;return}
   document.title=tr(C.title)+' | Dysney Retro Fans';$('#ttl').textContent=tr(C.title);
-  const m=[C.year,C.origin,C.characters,(C.tags||[]).join(', ')].filter(Boolean).join(' · '),rd=C.kind==='read';pages=C.pages||[];
+  const m=[C.year,C.sub?subName(C.cat,C.sub,lang):'',C.origin,C.characters,(C.tags||[]).join(', ')].filter(Boolean).join(' · '),rd=C.kind==='read',vd=C.kind==='video';pages=C.pages||[];
   $('#modes').hidden=!rd;$$('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
-  const info=`<section class="info">${C.cover?`<img src="${esc(C.cover)}" alt="${esc(tr(C.title))}">`:''}<div><h1>${esc(tr(C.title))}</h1>${m?`<p class="meta">${esc(m)}</p>`:''}<p>${esc(tr(C.desc))}</p></div></section>`;
+  const info=`<section class="info">${C.cover&&!vd?`<img src="${esc(C.cover)}" alt="${esc(tr(C.title))}">`:''}<div><h1>${esc(tr(C.title))}</h1><p>${flagsOf(C).map(k=>CONFIG.flags[k]).join(' ')}</p>${m?`<p class="meta">${esc(m)}</p>`:''}<p>${esc(tr(C.desc))}</p></div></section>`;
   let body;
-  if(!rd)body=playerHTML();
+  if(vd)body=playerHTML();
+  else if(C.kind==='collection')body=collectionHTML();
   else if(mode==='web')body=`<div class="webtoon">${pages.map((p,i)=>`<img loading="lazy" src="${esc(p)}" alt="${i+1}">`).join('')}</div>`;
   else body=`<section><div class="pages">${pages.map((p,i)=>`<img loading="lazy" data-n="${i}" src="${esc(p)}" alt="${i+1}">`).join('')}</div></section>`;
-  A.innerHTML=info+body+endBlock();
+  A.innerHTML=info+(vd||C.kind==='collection'?body+(vd?endBlock():''):body+endBlock());
   $$('.pages img').forEach(i=>i.onclick=()=>openLB(+i.dataset.n));
-  $$('.flags button').forEach(b=>b.onclick=()=>{fl=b.dataset.f;draw()});
-  $('#likeBtn').onclick=e=>{likes[C.id]=!likes[C.id];put('dr_likes',JSON.stringify(likes));e.target.classList.toggle('on',likes[C.id])};
-  comments();
+  $$('.flags button').forEach(b=>b.onclick=()=>{fl=b.dataset.f;playing=true;draw()});
+  $$('[data-edit]').forEach(s=>s.onclick=e=>{e.preventDefault();location.href='admin.html?edit='+encodeURIComponent(s.dataset.edit)});
+  const lb2=$('#likeBtn');if(lb2)lb2.onclick=e=>{likes[C.id]=!likes[C.id];put('dr_likes',JSON.stringify(likes));e.target.classList.toggle('on',likes[C.id])};
+  if($('#comments'))comments();
 }
 /* Visor a pantalla completa */
 const lb=$('#lb'),im=$('#lbImg'),apply=()=>im.style.transform=`translate(-50%,-50%) translate(${X}px,${Y}px) scale(${Z})`;

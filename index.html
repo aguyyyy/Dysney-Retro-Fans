@@ -7,17 +7,15 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@400;700;800&display=swap">
 <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="cortos.css"></head>
 <body><div class="layout"><aside class="side"><div class="side-top"><a class="logo" href="#top">DRF</a><button id="menuBtn" class="menu" aria-label="Menu">☰</button></div>
-<div class="side-body"><div class="tools"><button data-lang="en">EN</button><button data-lang="es">ES</button><button id="adminBtn">Admin</button></div>
+<div class="side-body"><div class="tools"><button data-lang="en">EN</button><button data-lang="es">ES</button><button id="adminBtn">Admin</button><button id="editBtn" hidden data-i="editmode"></button></div>
 <h4 data-i="side_nav"></h4><nav><a href="#classics" data-i="nav_classics"></a><a href="#facts" data-i="nav_facts"></a><a href="#gallery" data-i="nav_gallery"></a><a href="#community" data-i="nav_community"></a><a href="#soon" data-i="nav_soon"></a></nav>
 <h4 data-i="side_cats"></h4><div class="chips" id="catChips"></div><div class="chips" id="subChips" hidden></div>
-<h4 data-i="side_flags"></h4><div class="chips" id="flagChips"><button data-flag="all" data-i="f_all"></button><button data-flag="en">🇺🇸 English</button><button data-flag="es">🇲🇽 Español</button><button data-flag="mix">🇺🇸🇲🇽 Mix</button></div></div></aside>
+<h4 data-i="side_flags"></h4><div class="chips" id="flagChips"></div></div></aside>
 <div class="content"><main id="top">
 <section class="hero"><div><h1>Dysney Retro Fans</h1><p data-i="tagline"></p>
 <div class="cta"><a class="btn" href="#classics" data-i="explore"></a><button id="randBtn" data-i="rand"></button></div><p id="rand" class="rand" aria-live="polite"></p></div></section>
-<div class="adminbar" hidden><button id="addBtn" data-i="add"></button><button id="expBtn" data-i="export"></button><label class="btn"><span data-i="import"></span><input type="file" id="impFile" accept=".json" hidden></label><button id="resetBtn" data-i="reset"></button></div>
-<section id="classics"><h2 data-i="nav_classics"></h2>
-<input type="search" id="q" data-ip="search">
-<div id="cards" class="grid"></div></section>
+<div class="adminbar" hidden><span data-i="editHint"></span></div>
+<section id="classics"><h2 data-i="nav_classics"></h2><input type="search" id="q" data-ip="search"><div id="cards" class="grid"></div></section>
 <section id="facts"><h2 data-i="nav_facts"></h2><ul id="factList" class="facts"></ul></section>
 <section id="gallery"><h2 data-i="nav_gallery"></h2><div id="galleryGrid" class="grid small"></div></section>
 <section id="community"><h2 data-i="nav_community"></h2><p data-i="community_p"></p>
@@ -27,11 +25,12 @@
 </main>
 <footer><p data-i="disclaimer"></p></footer></div></div>
 <dialog id="loginDlg"><form id="loginForm" method="dialog"><h3 data-i="login"></h3><input name="u" autocomplete="username" data-ip="user"><input name="p" type="password" autocomplete="current-password" data-ip="pass"><p id="loginMsg" class="err"></p><div class="row"><button value="ok" data-i="enter"></button><button value="x" formnovalidate data-i="cancel"></button></div></form></dialog>
-<dialog id="dlg"><form id="cardForm" method="dialog"><h3 data-i="card"></h3>
-<select name="cat"></select><select name="sub"></select><select name="lang"><option value="en">🇺🇸 English</option><option value="es">🇲🇽 Español</option><option value="mix">🇺🇸🇲🇽 Mix</option></select>
+<dialog id="dlg"><form id="cardForm" method="dialog"><h3 data-i="edit"></h3>
+<select name="cat"></select><select name="sub"></select><div id="dFlags" class="row"></div>
 <input name="title_en" placeholder="Title (EN)" required><input name="title_es" placeholder="Título (ES)">
+<input name="year" placeholder="Año / Year"><input name="origin" placeholder="Origen / Origin"><input name="characters" placeholder="Personajes / Characters"><input name="tags" placeholder="Tags (a, b)">
 <textarea name="desc_en" placeholder="Description (EN)"></textarea><textarea name="desc_es" placeholder="Descripción (ES)"></textarea>
-<input name="link" placeholder="Link https://..."><input name="video" placeholder="Video URL (YouTube)">
+<div id="dVids"></div>
 <div class="row"><button value="ok" data-i="save"></button><button value="x" formnovalidate data-i="cancel"></button></div></form></dialog>
 <div id="toast" role="status"></div>
-<script src="config.js"></script><script src="app.js"></script></body></html>
+<script src="config.js"></script><script src="gh.js"></script><script src="app.js"></script></body></html>
