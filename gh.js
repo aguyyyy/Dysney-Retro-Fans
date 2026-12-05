@@ -6,7 +6,7 @@ const GH=(()=>{
   const b64=x=>{let s='';for(const b of new TextEncoder().encode(x))s+=String.fromCharCode(b);return btoa(s)};
   async function req(p,opt){const h={Authorization:'Bearer '+G.token,Accept:'application/vnd.github+json'};
     const r=await fetch(api(p)+(opt?'':'?ref='+G.branch),opt?{...opt,headers:{...h,'Content-Type':'application/json'}}:{headers:h});
-    const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(r.status+': '+(j.message||'error'));return j}
+    const j=await r.json().catch(()=>({}));if(!r.ok){const why={401:'El token no es válido: está mal copiado, vencido o fue revocado. Generá uno nuevo y pegalo completo.',403:'El token no tiene permiso. En "Repository permissions" poné Contents: Read and write.',404:'No se encontró el repositorio o content.json. Revisá usuario, repositorio y rama, y que el token tenga acceso a este repositorio.'}[r.status];throw new Error(r.status+': '+(why||j.message||'error'))}return j}
   const put=(p,content,message,sha)=>req(p,{method:'PUT',body:JSON.stringify({message,content,branch:G.branch,sha})});
   async function readDB(){const j=await req('content.json');return{sha:j.sha,db:JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g,'')),c=>c.charCodeAt(0))))}}
   async function mutate(fn,msg){const{sha,db}=await readDB();fn(db);await put('content.json',b64(JSON.stringify(db,null,2)),msg,sha);return db}

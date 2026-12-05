@@ -67,7 +67,7 @@ function cardClick(e){const b=e.target.closest('button');if(!b)return;const d=b.
   else if(d.edit)openDlg(d.edit);
   else if(d.del){if(armed===d.del){armed=null;persist(db=>{db.cards=db.cards.filter(c=>c.id!==d.del)},'Borrar entrada')}else{armed=d.del;render()}}
   else if(d.up||d.down){const id=d.up||d.down;persist(db=>{const a=db.cards,i=a.findIndex(c=>c.id===id),n=i+(d.up?-1:1);if(i>=0&&n>=0&&n<a.length)[a[i],a[n]]=[a[n],a[i]]},'Reordenar')}}
-function fillSub(f,c,v){f.sub.innerHTML='<option value="">—</option>'+(CONFIG.subs[c]||[]).map(s=>`<option value="${s.id}">${esc(s[lang]||s.en)}</option>`).join('');f.sub.value=v||''}
+function fillSub(f,c,v){f.sub.innerHTML=`<option value="">${esc(t('nosub'))}</option>`+(CONFIG.subs[c]||[]).map(s=>`<option value="${s.id}">${esc(s[lang]||s.en)}</option>`).join('');f.sub.value=v||''}
 function openDlg(id){editId=id;const c=DB.cards.find(x=>x.id===id),f=$('#cardForm'),fl=flagsOf(c);
   f.cat.innerHTML=CONFIG.categories.map(k=>`<option value="${k}">${esc(t('c_'+k))}</option>`).join('');f.cat.value=c.cat;fillSub(f,c.cat,c.sub);
   $$('#dFlags input').forEach(i=>i.checked=fl.includes(i.value));

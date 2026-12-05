@@ -6,7 +6,7 @@ let UI={es:{}},LIST=[],editing=null,exPages=[],ctx=null;
 const say=(id,m,ok)=>{const e=$(id);e.textContent=m;e.className=ok?'ok':'err'};
 const csv=s=>s.split(',').map(x=>x.trim()).filter(Boolean),hs=s=>s.split(/[\s,]+/).filter(Boolean),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const fchecked=()=>$$('#flagBox input:checked').map(i=>i.value);
-function fillSub(){const f=F(),v=f.sub.value;f.sub.innerHTML='<option value="">—</option>'+(CONFIG.subs[f.cat.value]||[]).map(s=>`<option value="${s.id}">${esc(s.es||s.en)}</option>`).join('');f.sub.value=v;man()}
+function fillSub(){const f=F(),v=f.sub.value;f.sub.innerHTML='<option value="">— Sin subcategoría —</option>'+(CONFIG.subs[f.cat.value]||[]).map(s=>`<option value="${s.id}">${esc(s.es||s.en)}</option>`).join('');f.sub.value=v;man()}
 const man=()=>{$('#manageBtn').disabled=!(F().kind.value==='collection'&&F().sub.value)};
 function vidUI(){const k=F().kind.value,on=fchecked();$$('#vidBox [data-k]').forEach(d=>d.hidden=!(k==='video'&&on.includes(d.dataset.k)))}
 function kindUI(){$('#grpRead').hidden=F().kind.value!=='read';vidUI();man()}
@@ -29,7 +29,7 @@ function setCtx(c){ctx=c;const f=F();$('#ctxBar').hidden=!c;f.cat.disabled=f.sub
   if(c){f.cat.value=c.cat;fillSub();f.sub.value=c.sub;if(f.kind.value==='collection')f.kind.value='read';kindUI();
     $('#ctxTxt').textContent=`Cargando material en: ${UI.es['c_'+c.cat]||c.cat} › ${subName(c.cat,c.sub,'es')}`;f.cat.disabled=f.sub.disabled=true;f.scrollIntoView({behavior:'smooth'})}
   draw()}
-async function connect(e){e.preventDefault();const g=e.target;GH.save({owner:g.owner.value.trim(),repo:g.repo.value.trim(),branch:g.branch.value.trim()||'main',token:g.token.value.trim()});
+async function connect(e){e.preventDefault();const g=e.target;GH.save({owner:g.owner.value.trim(),repo:g.repo.value.trim(),branch:g.branch.value.trim()||'main',token:g.token.value.replace(/[\s"']/g,'')});
   try{await GH.readDB();say('#ghMsg',`Conectado a ${G.owner}/${G.repo} ✔`,1);list()}catch(x){say('#ghMsg','No se pudo conectar: '+x.message)}}
 function resetForm(){const f=F(),k=[f.kind.value,f.cat.value,f.sub.value];f.reset();f.kind.value=k[0];f.cat.value=k[1];fillSub();f.sub.value=k[2];exPages=[];drawPages();kindUI()}
 async function pub(e){e.preventDefault();const f=e.target,b=$('#saveBtn');
