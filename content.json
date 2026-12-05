@@ -1,0 +1,9 @@
+{"cards":[
+{"id":"c1","cat":"movies","sub":"","lang":"mix","title":{"en":"Snow White and the Seven Dwarfs (1937)","es":"Blancanieves y los siete enanitos (1937)"},"desc":{"en":"Disney's first full-length animated feature.","es":"El primer largometraje animado de Disney."},"link":"","video":""},
+{"id":"c2","cat":"movies","sub":"","lang":"mix","title":{"en":"The Aristocats (1970)","es":"Los Aristogatos (1970)"},"desc":{"en":"Sample card: replace with your own text.","es":"Tarjeta de ejemplo: reemplazala con tu texto."},"link":"","video":""},
+{"id":"c3","cat":"shorts","sub":"mickey","lang":"en","title":{"en":"Steamboat Willie (1928)","es":"Steamboat Willie (1928)"},"desc":{"en":"Premiered November 18, 1928.","es":"Se estrenó el 18 de noviembre de 1928."},"link":"","video":""},
+{"id":"c4","cat":"shorts","sub":"silly","lang":"en","title":{"en":"The Skeleton Dance (1929)","es":"La danza de los esqueletos (1929)"},"desc":{"en":"A classic Silly Symphony.","es":"Una Silly Symphony clásica."},"link":"","video":""},
+{"id":"c5","cat":"shorts","sub":"educational","lang":"mix","title":{"en":"Donald in Mathmagic Land (1959)","es":"Donald en el país de las matemáticas (1959)"},"desc":{"en":"An educational short starring Donald Duck.","es":"Un corto educativo con el Pato Donald."},"link":"","video":""}
+],
+"facts":[{"en":"Toy Story (1995) was the first entirely computer-animated feature film.","es":"Toy Story (1995) fue el primer largometraje totalmente animado por computadora."},{"en":"Add your own weird and fun facts here.","es":"Agregá acá tus propias curiosidades."}],
+"gallery":[{"src":"images/gallery/1.jpg","alt":{"en":"Photo 1","es":"Foto 1"}},{"src":"images/gallery/2.jpg","alt":{"en":"Photo 2","es":"Foto 2"}},{"src":"images/gallery/3.jpg","alt":{"en":"Photo 3","es":"Foto 3"}}]}
