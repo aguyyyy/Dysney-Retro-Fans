@@ -44,3 +44,5 @@ dialog{border:2px solid var(--gold);border-radius:16px;width:min(92%,480px);padd
 footer{text-align:center;padding:1.6rem 1rem;margin-top:2rem;color:var(--mut);border-top:2px solid var(--gold)}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.side{height:auto;position:sticky;z-index:6;border-right:0;border-bottom:2px solid var(--gold);padding:.7rem 1rem}.menu{display:inline-block}.side-body{display:none;max-height:75vh;overflow:auto}body.menu .side-body{display:flex}.chips{flex-direction:row;flex-wrap:wrap}.chips button{width:auto}section{padding:1.2rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}section::before,.card::after,figure::after{animation:none}#toast{transition:none}}
+.card .cover{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;margin-top:.7rem}
+.card .meta{font-size:.85rem}.card details img{width:100%;border-radius:8px;margin-top:.5rem}.card summary{cursor:pointer;color:var(--gold2);font-weight:800}

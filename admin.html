@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Admin | Dysney Retro Fans</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="admin.css"></head>
+<body><header class="adminhead"><strong>Admin</strong><span>Panel de administración</span><a class="btn" href="index.html">← Volver a la web</a></header>
+<main>
+<section><h2>1 · Conexión con GitHub</h2>
+<p class="hint">Para publicar desde acá necesitás un token de GitHub. Creálo en: tu foto &gt; Settings &gt; Developer settings &gt; Personal access tokens &gt; Fine-grained tokens &gt; Generate new token. En "Repository access" elegí "Only select repositories" y marcá este repositorio. En "Repository permissions" poné <b>Contents: Read and write</b>. Copiá el token y pegalo abajo. Se guarda solo en este navegador. Los nombres del menú de GitHub pueden variar un poco.</p>
+<form id="ghForm"><div class="two"><div><label>Usuario de GitHub</label><input name="owner" required></div><div><label>Repositorio</label><input name="repo" required></div></div>
+<div class="two"><div><label>Rama</label><input name="branch" value="main" required></div><div><label>Token</label><input name="token" type="password" autocomplete="off" placeholder="github_pat_..."></div></div>
+<div class="row"><button>Guardar y probar conexión</button><button type="button" id="ghClear">Borrar token de este dispositivo</button></div><p id="ghMsg"></p></form></section>
+<section><h2>2 · Subir una entrada</h2>
+<form id="pubForm">
+<label>Portada (JPG, PNG o WebP; se reduce automáticamente)</label><input type="file" name="cover" accept="image/*">
+<label>Imágenes adicionales (opcional). Podés elegir varias a la vez; se publican en ese orden.</label><input type="file" name="pages" accept="image/*" multiple>
+<label>Título en inglés *</label><input name="title_en" required>
+<label>Título en español (si lo dejás vacío se usa el inglés)</label><input name="title_es">
+<div class="two"><div><label>Categoría (se muestra como etiqueta dorada y en la barra lateral) *</label><select name="cat"></select></div>
+<div><label>Subcategoría (solo para Cortometrajes)</label><select name="sub"></select></div></div>
+<div class="two"><div><label>Idioma del contenido (bandera para filtrar)</label><select name="lang"><option value="mix">🇺🇸🇲🇽 Mix</option><option value="en">🇺🇸 English</option><option value="es">🇲🇽 Español</option></select></div>
+<div><label>Año o época (ej. 1937 o años 90)</label><input name="year"></div></div>
+<div class="two"><div><label>Obra de origen (película, serie o corto donde aparece)</label><input name="origin"></div>
+<div><label>Personajes (separados por comas)</label><input name="characters" placeholder="Mickey, Minnie"></div></div>
+<label>Etiquetas visibles (separadas por comas)</label><input name="tags" placeholder="Clásico, Navidad, Música">
+<label>Hashtags (solo SEO / Google; NO se muestran al público)</label><input name="hashtags" placeholder="#disneyretro #cartoonclasico">
+<label>Video de YouTube (opcional)</label><input name="video" placeholder="https://www.youtube.com/watch?v=...">
+<label>Enlace externo (opcional)</label><input name="link" placeholder="https://...">
+<label>Descripción en inglés</label><textarea name="desc_en" rows="4"></textarea>
+<label>Descripción en español (si la dejás vacía se usa la inglesa)</label><textarea name="desc_es" rows="4"></textarea>
+<p><button>Publicar</button></p><p id="pubMsg" aria-live="polite"></p></form></section>
+<section><h2>3 · Entradas publicadas</h2><p class="hint">Reordená o borrá entradas. Borrar no elimina las imágenes del repositorio.</p><div id="list"></div></section>
+</main><script src="config.js"></script><script src="admin.js"></script></body></html>

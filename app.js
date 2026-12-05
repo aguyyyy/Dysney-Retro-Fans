@@ -19,7 +19,7 @@ async function init(){
   $('#randBtn').onclick=randFact;$('#adminBtn').onclick=()=>admin?setAdmin(false):$('#loginDlg').showModal();
   $('#loginForm').onsubmit=login;$('#addBtn').onclick=()=>openDlg();$('#expBtn').onclick=exportJSON;$('#impFile').onchange=importJSON;
   $('#resetBtn').onclick=()=>{try{localStorage.removeItem('dr_db')}catch(e){}location.reload()};
-  $$('.side nav a').forEach(x=>x.onclick=()=>document.body.classList.remove('menu'));$('#menuBtn').onclick=()=>document.body.classList.toggle('menu');$('#cardForm').onsubmit=saveCard;$('#memForm').onsubmit=sendMem;$('#cards').onclick=cardClick;setLang(lang);
+  $$('.side nav a').forEach(x=>x.onclick=()=>document.body.classList.remove('menu'));$('#menuBtn').onclick=()=>document.body.classList.toggle('menu');$('#cardForm').onsubmit=saveCard;$('#memForm').onsubmit=sendMem;$('#cards').onclick=cardClick;seo();setLang(lang);
 }
 function setLang(l){lang=l;put('dr_lang',l);document.documentElement.lang=l;
   $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$$('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));
@@ -31,7 +31,7 @@ function render(){
   $$('#flagChips button').forEach(b=>b.classList.toggle('on',b.dataset.flag===flag));
   chips($('#catChips'),CONFIG.categories,cat,'c_',k=>{cat=k;sub='all';render();go()});
   $('#subChips').hidden=cat!=='shorts';if(cat==='shorts')chips($('#subChips'),CONFIG.shortsSubs,sub,'s_',k=>{sub=k;render();go()});
-  const hit=c=>!q||[c.title.en,c.title.es,c.desc.en,c.desc.es].join(' ').toLowerCase().includes(q);
+  const hit=c=>!q||[c.title.en,c.title.es,c.desc.en,c.desc.es,c.origin,c.characters,c.year,...(c.tags||[])].join(' ').toLowerCase().includes(q);
   const list=DB.cards.filter(c=>(flag==='all'||c.lang===flag)&&(cat==='all'||c.cat===cat)&&(cat!=='shorts'||sub==='all'||c.sub===sub)&&hit(c));
   $('#cards').innerHTML=list.map(card).join('')||`<p>${esc(t('empty'))}</p>`;
   $('#factList').innerHTML=DB.facts.map(f=>`<li>${esc(tr(f))}</li>`).join('');
@@ -40,8 +40,11 @@ function render(){
 const go=()=>{document.body.classList.remove('menu');$('#classics').scrollIntoView({behavior:'smooth'})};
 const randFact=()=>{const f=DB.facts[Math.random()*DB.facts.length|0];$('#rand').textContent=f?tr(f):''};
 function embed(u){const m=/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/.exec(u||'');return m?`<iframe loading="lazy" allowfullscreen src="https://www.youtube-nocookie.com/embed/${m[1]}" title="video"></iframe>`:(u?`<a href="${esc(u)}" target="_blank" rel="noopener">▶ video</a>`:'')}
+const cover=c=>c.cover?`<img class="cover" loading="lazy" src="${esc(c.cover)}" alt="${esc(tr(c.title))}">`:'';
+const extra=c=>{const m=[c.year,c.origin,c.characters,(c.tags||[]).join(', ')].filter(Boolean).join(' · ');return(m?`<p class="meta">${esc(m)}</p>`:'')+((c.pages&&c.pages.length)?`<details><summary>${esc(t('pics'))} (${c.pages.length})</summary>${c.pages.map(p=>`<img loading="lazy" src="${esc(p)}" alt="${esc(tr(c.title))}">`).join('')}</details>`:'')};
+function seo(){const k=[...new Set(DB.cards.flatMap(c=>c.hashtags||[]))].join(', ');let m=$('meta[name=keywords]');if(!m){m=document.createElement('meta');m.name='keywords';document.head.appendChild(m)}m.content=k}
 function card(c){const id=esc(c.id),url=encodeURIComponent(location.href.split('#')[0]+'#'+c.id),tx=encodeURIComponent(tr(c.title)+' | Dysney Retro Fans');
-  return `<article class="card" id="${id}" data-cat="${esc(c.cat)}" data-catl="${esc(t('c_'+c.cat))}"><div class="body"><span class="flag">${FL[c.lang]||''}</span><h3>${esc(tr(c.title))}</h3><p>${esc(tr(c.desc))}</p>${embed(c.video)}
+  return `<article class="card" id="${id}" data-cat="${esc(c.cat)}" data-catl="${esc(t('c_'+c.cat))}">${cover(c)}<div class="body"><span class="flag">${FL[c.lang]||''}</span><h3>${esc(tr(c.title))}</h3><p>${esc(tr(c.desc))}</p>${extra(c)}${embed(c.video)}
   ${c.link?`<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(t('open'))}</a>`:''}
   <div class="share"><button class="like ${likes[c.id]?'on':''}" data-like="${id}" aria-label="like">♥</button>
   <a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=${url}&text=${tx}">X</a>
@@ -55,7 +58,7 @@ function cardClick(e){const b=e.target.closest('button');if(!b)return;const d=b.
   else if(d.up||d.down){const id=d.up||d.down,a=i(id),n=a+(d.up?-1:1);if(n>=0&&n<A.length){[A[a],A[n]]=[A[n],A[a]];save()}}}
 function setAdmin(v){admin=v;armed=null;document.body.classList.toggle('admin',v);$('.adminbar').hidden=!v;$('#adminBtn').textContent=v?t('exit'):'Admin';render()}
 function login(e){if(e.submitter&&e.submitter.value==='x')return;e.preventDefault();const f=e.target;
-  if(f.u.value===CONFIG.adminUser&&f.p.value===CONFIG.adminPass){$('#loginMsg').textContent='';f.reset();$('#loginDlg').close();setAdmin(true)}else $('#loginMsg').textContent=t('bad')}
+  if(f.u.value===CONFIG.adminUser&&f.p.value===CONFIG.adminPass){$('#loginMsg').textContent='';f.reset();$('#loginDlg').close();try{sessionStorage.setItem('dr_admin','1')}catch(x){}location.href='admin.html'}else $('#loginMsg').textContent=t('bad')}
 function openDlg(id){editId=id||null;const f=$('#cardForm'),c=DB.cards.find(x=>x.id===id)||{cat:'movies',sub:'',lang:'mix',title:{},desc:{}};
   f.cat.innerHTML=CONFIG.categories.map(k=>`<option value="${k}">${esc(t('c_'+k))}</option>`).join('');
   f.sub.innerHTML='<option value="">—</option>'+CONFIG.shortsSubs.map(k=>`<option value="${k}">${esc(t('s_'+k))}</option>`).join('');

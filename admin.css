@@ -1,0 +1,7 @@
+.adminhead{display:flex;align-items:center;gap:.8rem;padding:.8rem 1.2rem;background:#02040a;border-bottom:2px solid var(--gold)}
+.adminhead strong{font:1.5rem var(--f1);color:var(--gold2)}.adminhead span{color:var(--mut);font-size:.9rem;flex:1}
+label{display:block;font-size:.85rem;color:var(--mut);margin-top:.9rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}@media(max-width:700px){.two{grid-template-columns:1fr}}
+input[type=file]{padding:.5rem}.hint{color:var(--mut);font-size:.9rem}.ok{color:#7be3a8;font-weight:800}
+.item{display:flex;gap:.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:.5rem 0}
+button[disabled]{opacity:.5;cursor:wait}
