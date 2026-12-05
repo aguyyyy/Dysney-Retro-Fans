@@ -46,3 +46,4 @@ footer{text-align:center;padding:1.6rem 1rem;margin-top:2rem;color:var(--mut);bo
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}section::before,.card::after,figure::after{animation:none}#toast{transition:none}}
 .card .cover{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;margin-top:.7rem}
 .card .meta{font-size:.85rem}.card details img{width:100%;border-radius:8px;margin-top:.5rem}.card summary{cursor:pointer;color:var(--gold2);font-weight:800}
+.card .cover{aspect-ratio:3/4}.card .btn{align-self:flex-start}.flag a{text-decoration:none;font-size:1.3rem}

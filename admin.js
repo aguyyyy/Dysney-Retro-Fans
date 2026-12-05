@@ -21,21 +21,31 @@ async function init(){
   f.sub.innerHTML='<option value="">—</option>'+CONFIG.shortsSubs.map(k=>`<option value="${k}">${esc(UI.es['s_'+k]||k)}</option>`).join('');
   const g=$('#ghForm');['owner','repo','branch','token'].forEach(k=>g[k].value=G[k]||'');
   g.onsubmit=connect;$('#ghClear').onclick=()=>{G.token='';g.token.value='';try{localStorage.setItem('dr_gh',JSON.stringify({...G,token:''}))}catch(e){}say('#ghMsg','Token borrado de este dispositivo.',1);list()};
-  f.onsubmit=pub;$('#list').onclick=listClick;list();
+  f.onsubmit=pub;f.kind.onchange=kindUI;kindUI();$('#list').onclick=listClick;list();
 }
 async function connect(e){e.preventDefault();const g=e.target;G={owner:g.owner.value.trim(),repo:g.repo.value.trim(),branch:g.branch.value.trim()||'main',token:g.token.value.trim()};
   try{localStorage.setItem('dr_gh',JSON.stringify(G))}catch(x){}
   try{await readDB();say('#ghMsg',`Conectado a ${G.owner}/${G.repo} ✔`,1);list()}catch(x){say('#ghMsg','No se pudo conectar: '+x.message)}}
+const kindUI=()=>{const v=$('#pubForm').kind.value==='video';$('#grpRead').hidden=v;$('#grpVideo').hidden=!v};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function pub(e){e.preventDefault();const f=e.target,b=f.querySelector('button');
   if(!G.token)return say('#pubMsg','Primero guardá la conexión con GitHub (paso 1).');
+  const kind=f.kind.value,vids={};
+  if(kind==='video')['us','mx','es','ar'].forEach(k=>{const v=f['v_'+k].value.trim();if(v)vids[k]=v});
+  const ks=Object.keys(vids),pg=[...f.pages.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
+  if(kind==='video'&&!ks.length)return say('#pubMsg','Poné al menos una URL de video.');
+  if(kind==='read'&&!pg.length)return say('#pubMsg','Elegí al menos una imagen del contenido.');
   b.disabled=true;
   try{const id='p'+Date.now(),dir='images/posts/'+id+'/',t=f.title_en.value.trim();
-    const o={id,cat:f.cat.value,sub:f.cat.value==='shorts'?f.sub.value:'',lang:f.lang.value,title:{en:t,es:f.title_es.value.trim()||t},desc:{en:f.desc_en.value.trim(),es:f.desc_es.value.trim()||f.desc_en.value.trim()},
-      origin:f.origin.value.trim(),characters:f.characters.value.trim(),year:f.year.value.trim(),tags:csv(f.tags.value),hashtags:hs(f.hashtags.value),link:f.link.value.trim(),video:f.video.value.trim(),cover:'',pages:[]};
-    if(f.cover.files[0]){say('#pubMsg','Subiendo portada...',1);o.cover=dir+'cover.jpg';await put(o.cover,await shrink(f.cover.files[0],900),'Portada: '+t)}
-    const pg=[...f.pages.files];for(let i=0;i<pg.length;i++){say('#pubMsg',`Subiendo imagen ${i+1} de ${pg.length}...`,1);const p=dir+'p'+(i+1)+'.jpg';await put(p,await shrink(pg[i],1400),'Imagen: '+t);o.pages.push(p)}
+    const o={id,kind,cat:f.cat.value,sub:f.cat.value==='shorts'?f.sub.value:'',lang:kind==='video'?(!ks.length?'mix':ks.includes('us')?(ks.length>1?'mix':'en'):'es'):f.lang.value,
+      title:{en:t,es:f.title_es.value.trim()||t},desc:{en:f.desc_en.value.trim(),es:f.desc_es.value.trim()||f.desc_en.value.trim()},
+      origin:f.origin.value.trim(),characters:f.characters.value.trim(),year:f.year.value.trim(),tags:csv(f.tags.value),hashtags:hs(f.hashtags.value),link:f.link.value.trim(),
+      cover:'',pages:[],videos:vids};
+    if(f.cover.files[0]){say('#pubMsg','Subiendo portada...',1);o.cover=dir+'cover.jpg';await put(o.cover,await shrink(f.cover.files[0],900),'Portada: '+t);await wait(700)}
+    if(kind==='read')for(let i=0;i<pg.length;i++){say('#pubMsg',`Subiendo imagen ${i+1} de ${pg.length}...`,1);const p=dir+'p'+String(i+1).padStart(3,'0')+'.jpg';await put(p,await shrink(pg[i],1400),'Imagen: '+t);o.pages.push(p);await wait(700)}
     say('#pubMsg','Actualizando el contenido...',1);await mutate(db=>db.cards.unshift(o),'Nueva entrada: '+t);
-    f.reset();say('#pubMsg','Publicado ✔ Se verá en la web en 1 o 2 minutos (recargá con Ctrl + F5).',1);list()
+    const keep=[f.kind.value,f.cat.value,f.sub.value,f.lang.value];f.reset();[f.kind.value,f.cat.value,f.sub.value,f.lang.value]=keep;kindUI();
+    say('#pubMsg','Publicado ✔ Se verá en la web en 1 o 2 minutos (recargá con Ctrl + F5). Podés cargar la siguiente.',1);list()
   }catch(x){say('#pubMsg','Error: '+x.message)}
   b.disabled=false}
 async function list(){const L=$('#list');if(!G.token){L.textContent='Conectá GitHub (paso 1) para ver las entradas.';return}

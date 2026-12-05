@@ -4,14 +4,14 @@ let UI={},DB={cards:[],facts:[],gallery:[]},flag='all',cat='all',sub='all',q='',
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 let lang=get('dr_lang')||(navigator.language.startsWith('es')?'es':'en');
 try{likes=JSON.parse(get('dr_likes')||'{}')}catch(e){}
-const load=async f=>window.__DATA?window.__DATA[f]:await (await fetch(f)).json();
+const load=async f=>window.__DATA?window.__DATA[f]:await (await fetch(f+'?t='+Date.now(),{cache:'no-store'})).json();
 const t=k=>(UI[lang]&&UI[lang][k])||k,tr=o=>(o&&(o[lang]||o.en||o.es))||'';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2600)};
 const save=()=>{put('dr_db',JSON.stringify(DB));render();toast(t('saved'))};
 const ph=(i,l)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="${COL[i%4]}"/><text x="150" y="160" font-size="20" font-family="sans-serif" text-anchor="middle" fill="#fff">${esc(l)}</text></svg>`);
 async function init(){
-  UI=await load('i18n.json');const s=get('dr_db');DB=s?JSON.parse(s):await load('content.json');
+  UI=await load('i18n.json');DB=await load('content.json');
   $('#fbLink').href=CONFIG.facebook;$('#igLink').href=CONFIG.instagram;
   $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
   $$('#flagChips button').forEach(b=>b.onclick=()=>{flag=b.dataset.flag;render()});
@@ -40,12 +40,15 @@ function render(){
 const go=()=>{document.body.classList.remove('menu');$('#classics').scrollIntoView({behavior:'smooth'})};
 const randFact=()=>{const f=DB.facts[Math.random()*DB.facts.length|0];$('#rand').textContent=f?tr(f):''};
 function embed(u){const m=/(?:v=|youtu\.be\/|embed\/)([\w-]{11})/.exec(u||'');return m?`<iframe loading="lazy" allowfullscreen src="https://www.youtube-nocookie.com/embed/${m[1]}" title="video"></iframe>`:(u?`<a href="${esc(u)}" target="_blank" rel="noopener">▶ video</a>`:'')}
-const cover=c=>c.cover?`<img class="cover" loading="lazy" src="${esc(c.cover)}" alt="${esc(tr(c.title))}">`:'';
-const extra=c=>{const m=[c.year,c.origin,c.characters,(c.tags||[]).join(', ')].filter(Boolean).join(' · ');return(m?`<p class="meta">${esc(m)}</p>`:'')+((c.pages&&c.pages.length)?`<details><summary>${esc(t('pics'))} (${c.pages.length})</summary>${c.pages.map(p=>`<img loading="lazy" src="${esc(p)}" alt="${esc(tr(c.title))}">`).join('')}</details>`:'')};
+const lk=c=>(c.kind==='read'||c.kind==='video')?`ver.html?id=${encodeURIComponent(c.id)}`:'';
+const cover=c=>{if(!c.cover)return'';const im=`<img class="cover" loading="lazy" src="${esc(c.cover)}" alt="${esc(tr(c.title))}">`;return lk(c)?`<a href="${lk(c)}">${im}</a>`:im};
+const goBtn=c=>lk(c)?`<a class="btn" href="${lk(c)}">${esc(t(c.kind==='read'?'read':'watch'))}</a>`:'';
+const flags=c=>c.kind==='video'?`<span class="flag">${Object.keys(CONFIG.flags).filter(k=>c.videos&&c.videos[k]).map(k=>`<a href="${lk(c)}&f=${k}">${CONFIG.flags[k]}</a>`).join(' ')}</span>`:`<span class="flag">${FL[c.lang]||''}</span>`;
+const extra=c=>{const m=[c.year,c.origin,c.characters,(c.tags||[]).join(', ')].filter(Boolean).join(' · ');return m?`<p class="meta">${esc(m)}</p>`:''};
 function seo(){const k=[...new Set(DB.cards.flatMap(c=>c.hashtags||[]))].join(', ');let m=$('meta[name=keywords]');if(!m){m=document.createElement('meta');m.name='keywords';document.head.appendChild(m)}m.content=k}
 function card(c){const id=esc(c.id),url=encodeURIComponent(location.href.split('#')[0]+'#'+c.id),tx=encodeURIComponent(tr(c.title)+' | Dysney Retro Fans');
-  return `<article class="card" id="${id}" data-cat="${esc(c.cat)}" data-catl="${esc(t('c_'+c.cat))}">${cover(c)}<div class="body"><span class="flag">${FL[c.lang]||''}</span><h3>${esc(tr(c.title))}</h3><p>${esc(tr(c.desc))}</p>${extra(c)}${embed(c.video)}
-  ${c.link?`<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(t('open'))}</a>`:''}
+  return `<article class="card" id="${id}" data-cat="${esc(c.cat)}" data-catl="${esc(t('c_'+c.cat))}">${cover(c)}<div class="body">${flags(c)}<h3>${esc(tr(c.title))}</h3><p>${esc(tr(c.desc))}</p>${extra(c)}${embed(c.video)}
+  ${goBtn(c)}${c.link?`<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(t('open'))}</a>`:''}
   <div class="share"><button class="like ${likes[c.id]?'on':''}" data-like="${id}" aria-label="like">♥</button>
   <a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=${url}&text=${tx}">X</a>
   <a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${url}">Facebook</a>

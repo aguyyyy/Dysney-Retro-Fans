@@ -12,19 +12,22 @@
 <div class="row"><button>Guardar y probar conexión</button><button type="button" id="ghClear">Borrar token de este dispositivo</button></div><p id="ghMsg"></p></form></section>
 <section><h2>2 · Subir una entrada</h2>
 <form id="pubForm">
+<label>Tipo de contenido *</label><select name="kind"><option value="read">Lectura: carátula + imágenes (modo normal y webtoon)</option><option value="video">Video: película, corto, serie... (reproductor con banderas)</option></select>
 <label>Portada (JPG, PNG o WebP; se reduce automáticamente)</label><input type="file" name="cover" accept="image/*">
-<label>Imágenes adicionales (opcional). Podés elegir varias a la vez; se publican en ese orden.</label><input type="file" name="pages" accept="image/*" multiple>
+<div id="grpRead"><label>Imágenes del contenido. Elegí todas a la vez; se ordenan por nombre de archivo (ej. 01.jpg, 02.jpg, 03.jpg...).</label><input type="file" name="pages" accept="image/*" multiple></div>
+<div id="grpVideo" hidden><p class="hint">Pegá la URL del video para cada idioma. Completá solo las banderas que tengas: aparecen arriba de la carátula y en el reproductor. Sirven enlaces de YouTube, Vimeo o archivos .mp4/.webm directos.</p>
+<label>🇺🇸 Estados Unidos (video en inglés)</label><input name="v_us" placeholder="https://www.youtube.com/watch?v=...">
+<label>🇲🇽 México</label><input name="v_mx"><label>🇪🇸 España</label><input name="v_es"><label>🇦🇷 Argentina</label><input name="v_ar"></div>
 <label>Título en inglés *</label><input name="title_en" required>
 <label>Título en español (si lo dejás vacío se usa el inglés)</label><input name="title_es">
 <div class="two"><div><label>Categoría (se muestra como etiqueta dorada y en la barra lateral) *</label><select name="cat"></select></div>
 <div><label>Subcategoría (solo para Cortometrajes)</label><select name="sub"></select></div></div>
-<div class="two"><div><label>Idioma del contenido (bandera para filtrar)</label><select name="lang"><option value="mix">🇺🇸🇲🇽 Mix</option><option value="en">🇺🇸 English</option><option value="es">🇲🇽 Español</option></select></div>
+<div class="two"><div><label>Idioma del contenido (para filtrar; en Video se calcula solo según las banderas)</label><select name="lang"><option value="mix">🇺🇸🇲🇽 Mix</option><option value="en">🇺🇸 English</option><option value="es">🇲🇽 Español</option></select></div>
 <div><label>Año o época (ej. 1937 o años 90)</label><input name="year"></div></div>
 <div class="two"><div><label>Obra de origen (película, serie o corto donde aparece)</label><input name="origin"></div>
 <div><label>Personajes (separados por comas)</label><input name="characters" placeholder="Mickey, Minnie"></div></div>
 <label>Etiquetas visibles (separadas por comas)</label><input name="tags" placeholder="Clásico, Navidad, Música">
 <label>Hashtags (solo SEO / Google; NO se muestran al público)</label><input name="hashtags" placeholder="#disneyretro #cartoonclasico">
-<label>Video de YouTube (opcional)</label><input name="video" placeholder="https://www.youtube.com/watch?v=...">
 <label>Enlace externo (opcional)</label><input name="link" placeholder="https://...">
 <label>Descripción en inglés</label><textarea name="desc_en" rows="4"></textarea>
 <label>Descripción en español (si la dejás vacía se usa la inglesa)</label><textarea name="desc_es" rows="4"></textarea>
