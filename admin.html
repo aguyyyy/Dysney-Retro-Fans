@@ -7,8 +7,8 @@
 <main>
 <section><h2>1 · Conexión con GitHub</h2>
 <p class="hint">Para publicar y modificar desde acá necesitás un token de GitHub. Creálo en: tu foto &gt; Settings &gt; Developer settings &gt; Personal access tokens &gt; Fine-grained tokens &gt; Generate new token. En "Repository access" elegí "Only select repositories" y marcá este repositorio. En "Repository permissions" poné <b>Contents: Read and write</b>. Copiá el token y pegalo abajo. Se guarda solo en este navegador. Los nombres del menú de GitHub pueden variar un poco.</p>
-<form id="ghForm"><div class="two"><div><label>Usuario de GitHub</label><input name="owner" required></div><div><label>Repositorio</label><input name="repo" required></div></div>
-<div class="two"><div><label>Rama</label><input name="branch" value="main" required></div><div><label>Token</label><input name="token" type="password" autocomplete="off" placeholder="github_pat_..."></div></div>
+<form id="ghForm"><div class="two"><div><label>Usuario de GitHub</label><input name="owner" required autocomplete="off" readonly onfocus="this.removeAttribute('readonly')"></div><div><label>Repositorio</label><input name="repo" required autocomplete="off" readonly onfocus="this.removeAttribute('readonly')"></div></div>
+<div class="two"><div><label>Rama</label><input name="branch" value="main" required></div><div><label>Token</label><input name="token" type="password" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" placeholder="github_pat_..."></div></div>
 <div class="row"><button>Guardar y probar conexión</button><button type="button" id="ghClear">Borrar token de este dispositivo</button></div><p id="ghMsg"></p></form></section>
 <section><h2>2 · Subir o modificar una entrada</h2>
 <p id="ctxBar" class="ctx" hidden><span id="ctxTxt"></span><button type="button" id="ctxOff">Salir de esta subcategoría</button></p>

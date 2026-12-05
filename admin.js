@@ -17,6 +17,7 @@ async function init(){
   $('#fCat').innerHTML='<option value="">Todas</option>'+f.cat.innerHTML;
   $('#flagBox').innerHTML=E.map(([k,e])=>`<label class="chk"><input type="checkbox" value="${k}"> ${e} ${nm(k)}</label>`).join('');
   $('#vidBox').innerHTML=E.map(([k,e])=>`<div data-k="${k}" hidden><label>${e} URL del video (${nm(k)}). YouTube, Vimeo, Dailymotion, Google Drive, Archive.org o un .mp4 directo *</label><input data-v="${k}" placeholder="https://..."></div>`).join('');
+  if(G.owner===CONFIG.adminUser||G.token===CONFIG.adminPass)GH.save({owner:location.hostname.endsWith('github.io')?location.hostname.split('.')[0]:'',token:''});
   const g=$('#ghForm');['owner','repo','branch','token'].forEach(k=>g[k].value=G[k]||'');
   g.onsubmit=connect;$('#ghClear').onclick=()=>{GH.save({token:''});g.token.value='';say('#ghMsg','Token borrado de este dispositivo.',1);list()};
   f.onsubmit=pub;f.kind.onchange=kindUI;f.cat.onchange=fillSub;f.sub.onchange=man;$('#flagBox').onchange=vidUI;
@@ -29,7 +30,8 @@ function setCtx(c){ctx=c;const f=F();$('#ctxBar').hidden=!c;f.cat.disabled=f.sub
   if(c){f.cat.value=c.cat;fillSub();f.sub.value=c.sub;if(f.kind.value==='collection')f.kind.value='read';kindUI();
     $('#ctxTxt').textContent=`Cargando material en: ${UI.es['c_'+c.cat]||c.cat} › ${subName(c.cat,c.sub,'es')}`;f.cat.disabled=f.sub.disabled=true;f.scrollIntoView({behavior:'smooth'})}
   draw()}
-async function connect(e){e.preventDefault();const g=e.target;GH.save({owner:g.owner.value.trim(),repo:g.repo.value.trim(),branch:g.branch.value.trim()||'main',token:g.token.value.replace(/[\s"']/g,'')});
+async function connect(e){e.preventDefault();const g=e.target;
+  if(g.token.value.trim()===CONFIG.adminPass||g.owner.value.trim()===CONFIG.adminUser)return say('#ghMsg','El navegador autocompletó tu usuario o clave de ADMIN en estos campos. Acá va tu usuario real de GitHub y el token de GitHub.');GH.save({owner:g.owner.value.trim(),repo:g.repo.value.trim(),branch:g.branch.value.trim()||'main',token:g.token.value.replace(/[\s"']/g,'')});
   try{await GH.readDB();say('#ghMsg',`Conectado a ${G.owner}/${G.repo} ✔`,1);list()}catch(x){say('#ghMsg','No se pudo conectar: '+x.message)}}
 function resetForm(){const f=F(),k=[f.kind.value,f.cat.value,f.sub.value];f.reset();f.kind.value=k[0];f.cat.value=k[1];fillSub();f.sub.value=k[2];exPages=[];drawPages();kindUI()}
 async function pub(e){e.preventDefault();const f=e.target,b=$('#saveBtn');
