@@ -1,4 +1,4 @@
-// Edita aquí tus datos. OJO: esta contraseña es visible en el código; sirve solo para evitar clics accidentales.
+// Edita aquí tus datos. OJO: este archivo es público; el usuario y la clave sirven solo para evitar clics accidentales.
 const CONFIG={
   adminUser:"disni",
   adminPass:"amadeo1",
