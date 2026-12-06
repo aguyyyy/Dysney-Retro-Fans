@@ -9,7 +9,7 @@ const CONFIG={
   flags:{us:"🇺🇸",mx:"🇲🇽",mx2:"🇲🇽",mx3:"🇲🇽",ar:"🇦🇷",es:"🇪🇸"},   // mx = México clásico (antiguo), mx2 = México moderno, mx3 = México moderno brillante
   // Comentarios (giscus): completá estos 4 datos tras configurarlo en https://giscus.app. Si quedan vacíos, no se muestran comentarios.
   giscus:{repo:"",repoId:"",category:"",categoryId:""},
-  categories:["movies","series","songs","characters","shorts"],
+  categories:["movies","series","songs","characters","shorts","specialtv"],
   // Subcategorías de cada categoría. Para agregar una, copiá una línea y cambiá el id (sin espacios) y los nombres.
   subs:{
     movies:[],series:[],songs:[],characters:[],

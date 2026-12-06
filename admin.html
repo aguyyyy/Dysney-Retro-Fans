@@ -18,6 +18,7 @@
 <div class="two"><div><label>Categoría (etiqueta dorada y barra lateral) *</label><select name="cat"></select></div>
 <div><label>Subcategoría (en "Subcategoría" es obligatoria: es la sección a la que lleva la portada)</label><select name="sub"></select>
 <button type="button" id="manageBtn">Gestionar material de esta subcategoría</button></div></div>
+<div class="two"><div><label>Dentro de (opcional): la portada/sección que lo contiene</label><select name="parent"></select></div><div><label>Decoración (para portadas tipo Colección; los de adentro la heredan)</label><select name="theme"><option value="">— Sin decoración / hereda —</option><option value="valentine">Valentine (corazones)</option><option value="halloween">Halloween</option><option value="xmas">Navidad clásica (Parade)</option><option value="xmas80">Navidad años 80 (neón)</option><option value="xmas90">Navidad años 90 (confeti / VHS)</option><option value="xmas00">Navidad años 2000 (brillante)</option><option value="xmas10">Navidad años 2010 (pastel / bokeh)</option><option value="xmas20">Navidad años 2020 (luces cálidas)</option></select></div></div>
 <label>Tipo de contenido *</label><select name="kind">
 <option value="video">Video: portada tipo reproductor + banderas con play (cada una con su URL)</option>
 <option value="read">Lectura: carátula + imágenes (modo normal y webtoon)</option>
@@ -42,6 +43,9 @@
 <label>Categoría</label><select id="sCat"></select><div id="sList"></div>
 <div class="two"><div><label>Nueva subcategoría · nombre en inglés *</label><input id="sEn"></div><div><label>Nombre en español (opcional)</label><input id="sEs"></div></div>
 <p><button type="button" id="sAdd">Agregar subcategoría</button></p><p id="sMsg" aria-live="polite"></p></section>
+<section><h2>2c · Crear la estructura SPECIAL TV</h2>
+<p class="hint">Un clic crea las portadas: Valentine TV, Halloween, Disney Christmas Parade y sus 5 décadas (80s, 90s, 2000s, 2010s, 2020s), cada una con su decoración. No borra nada de lo que ya tenés; si ya existen, no las duplica. Después podés cambiarles la portada, el nombre y el orden. Para publicar un video dentro de una década, usá «Dentro de» en el formulario de arriba.</p>
+<p><button type="button" id="seedBtn">Crear estructura SPECIAL TV</button></p><p id="seedMsg" aria-live="polite"></p></section>
 <section><h2>3 · Entradas publicadas</h2><p class="hint">Editá, reordená o borrá. Borrar quita la entrada del sitio pero deja las imágenes en el repositorio.</p>
 <label>Filtrar por categoría</label><select id="fCat"></select><div id="list"></div></section>
 </main><script src="config.js"></script><script src="subs.js"></script><script src="gh.js"></script><script src="admin.js"></script></body></html>

@@ -13,9 +13,20 @@ async function init(){
   $$('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;put('dr_mode',mode);draw()});
   VPT=t;lbInit();draw();
 }
-function collectionHTML(){const it=ALL.filter(c=>c.id!==C.id&&c.cat===C.cat&&c.sub===C.sub&&c.kind!=='collection'),ad=isAdm();
-  const add=ad?`<p><a class="btn" href="admin.html?cat=${encodeURIComponent(C.cat)}&sub=${encodeURIComponent(C.sub)}">➕ ${esc(t('addhere'))}</a></p>`:'';
-  return`<section>${add}<div class="grid small">${it.map(c=>`<a class="mini" href="ver.html?id=${encodeURIComponent(c.id)}">${c.cover?`<img loading="lazy" src="${esc(c.cover)}" alt="">`:''}<span><b>${esc(tr(c.title))}</b></span><span>${flagsOf(c).map(k=>CONFIG.flags[k]).join(' ')}${ad?` · <span data-edit="${esc(c.id)}">✎</span>`:''}</span></a>`).join('')||`<p>${esc(t('noitems'))}</p>`}</div></section>`}
+const kidsOf=()=>{const k=ALL.filter(x=>x.parent===C.id);return k.length||!C.sub?k:ALL.filter(c=>c.id!==C.id&&!c.parent&&c.cat===C.cat&&c.sub===C.sub&&c.kind!=='collection')};
+const themeOf=c=>{for(let n=0;c&&n<6;n++,c=ALL.find(x=>x.id===c.parent))if(c.theme)return c.theme;return''};
+const TEMO={valentine:'💘 💌 💘',halloween:'🎃 🦇 👻',xmas:'🎄 ❄️ 🎁',xmas80:'🎄 ✨ 📼',xmas90:'🎁 🎄 📺',xmas00:'❄️ 🎄 💿',xmas10:'⭐ 🎄 🎁',xmas20:'✨ 🎄 🕯️'};
+function crumbs(){const ch=[];for(let c=ALL.find(x=>x.id===C.parent),n=0;c&&n<6;c=ALL.find(x=>x.id===c.parent),n++)ch.unshift(c);
+  const root=C.cat==='specialtv'?`<a href="index.html#special">${esc(t('c_specialtv'))}</a>`:'';
+  const p=[root,...ch.map(c=>`<a href="ver.html?id=${encodeURIComponent(c.id)}">${esc(tr(c.title))}</a>`)].filter(Boolean);
+  return p.length?`<nav class="crumbs">${p.join(' › ')}</nav>`:''}
+async function mvKid(id,dir,del){if(!GH.ready())return alert(t('needgh'));const k=kidsOf(),i=k.findIndex(x=>x.id===id),j=i+dir;
+  if(!del&&(j<0||j>=k.length))return;if(del&&!confirm(t('sure')+'?'))return;const b=!del&&k[j].id;
+  try{const db=await GH.mutate(db=>{const A=db.cards;if(del)db.cards=A.filter(c=>c.id!==id);else{const x=A.findIndex(c=>c.id===id),y=A.findIndex(c=>c.id===b);[A[x],A[y]]=[A[y],A[x]]}},del?'Borrar entrada':'Reordenar');ALL=db.cards;C=ALL.find(c=>c.id===ID);draw()}catch(x){alert('Error: '+x.message)}}
+function collectionHTML(){const it=kidsOf(),ad=isAdm();
+  const add=ad?`<p><a class="btn" href="admin.html?parent=${encodeURIComponent(C.id)}">➕ ${esc(t('addhere'))}</a></p>`:'';
+  const ctl=c=>ad?`<span class="row kctl"><button data-mv="${esc(c.id)}" data-d="-1">↑</button><button data-mv="${esc(c.id)}" data-d="1">↓</button><button data-edit="${esc(c.id)}">✎</button><button data-rm="${esc(c.id)}">🗑</button></span>`:'';
+  return`<section>${add}<div class="grid small">${it.map(c=>`<div class="kid"><a class="mini" href="ver.html?id=${encodeURIComponent(c.id)}">${c.cover?`<img loading="lazy" src="${esc(c.cover)}" alt="">`:''}<span><b>${esc(tr(c.title))}</b></span><span>${flagsOf(c).map(k=>CONFIG.flags[k]).join(' ')}</span></a>${ctl(c)}</div>`).join('')||`<p>${esc(t('noitems'))}</p>`}</div></section>`}
 function endBlock(){const u=encodeURIComponent(location.href.split('#')[0]),x=encodeURIComponent(tr(C.title)+' | Dysney Retro Fans');
   return`<div class="end"><div class="share"><button class="like ${likes[C.id]?'on':''}" id="likeBtn">♥ ${esc(t('like'))}</button><span>${esc(t('share'))}:</span>
   <a class="btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=${u}&text=${x}">X</a>
@@ -39,7 +50,9 @@ function draw(){const A=$('#app');document.documentElement.lang=lang;
     if(C.kind==='collection')body=info+collectionHTML();
     else if(mode==='web')body=info+`<div class="webtoon">${pages.map((p,i)=>`<img loading="lazy" src="${esc(p)}" alt="${i+1}">`).join('')}</div>`+endBlock();
     else body=info+`<section><div class="pages">${pages.map((p,i)=>`<img loading="lazy" data-n="${i}" src="${esc(p)}" alt="${i+1}">`).join('')}</div></section>`+endBlock()}
-  A.innerHTML=body;
+  A.innerHTML=crumbs()+(C.kind==='collection'&&TEMO[themeOf(C)]?`<p class="tbanner">${TEMO[themeOf(C)]}</p>`:'')+body;
+  document.body.className=document.body.className.replace(/\btheme-\S+/g,'').trim()+(themeOf(C)?' theme-'+themeOf(C):'');
+  $$('[data-mv]').forEach(b=>b.onclick=()=>mvKid(b.dataset.mv,+b.dataset.d));$$('[data-rm]').forEach(b=>b.onclick=()=>mvKid(b.dataset.rm,0,true));
   $$('.pages img').forEach(i=>i.onclick=()=>openLB(+i.dataset.n));
     $$('[data-edit]').forEach(s=>s.onclick=e=>{e.preventDefault();location.href='admin.html?edit='+encodeURIComponent(s.dataset.edit)});
   const lb2=$('#likeBtn');if(lb2)lb2.onclick=e=>{likes[C.id]=!likes[C.id];put('dr_likes',JSON.stringify(likes));e.target.classList.toggle('on',likes[C.id])};

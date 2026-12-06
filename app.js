@@ -34,12 +34,13 @@ function chips(el,list,cur,lab,fn){el.innerHTML=['all',...list].map(k=>`<button 
 const go=()=>{document.body.classList.remove('menu');$('#classics').scrollIntoView({behavior:'smooth'})};
 function render(){
   chips($('#flagChips'),Object.keys(CONFIG.flags),flag,k=>k==='all'?t('f_all'):CONFIG.flags[k]+' '+t('fl_'+k),k=>{flag=k;render()});
-  chips($('#catChips'),CONFIG.categories,cat,k=>t('c_'+k),k=>{cat=k;sub='all';render();go()});
+  chips($('#catChips'),CONFIG.categories.filter(k=>k!=='specialtv'),cat,k=>t('c_'+k),k=>{cat=k;sub='all';render();go()});
   const ss=CONFIG.subs[cat]||[];$('#subChips').hidden=!ss.length;
   if(ss.length)chips($('#subChips'),ss.map(s=>s.id),sub,k=>k==='all'?t('s_all'):subName(cat,k,lang),k=>{sub=k;render();go()});
   const hit=c=>!q||[c.title.en,c.title.es,c.desc.en,c.desc.es,c.origin,c.characters,c.year,...(c.tags||[])].join(' ').toLowerCase().includes(q);
-  const list=DB.cards.filter(c=>(flag==='all'||flagsOf(c).includes(flag))&&(cat==='all'||c.cat===cat)&&(sub==='all'||c.sub===sub)&&hit(c));
+  const list=DB.cards.filter(c=>(flag==='all'||flagsOf(c).includes(flag))&&(cat==='all'||c.cat===cat)&&(sub==='all'||c.sub===sub)&&c.cat!=='specialtv'&&!c.parent&&hit(c));
   $('#cards').innerHTML=list.map(card).join('')||`<p>${esc(t('empty'))}</p>`;
+  $('#specialCards').innerHTML=DB.cards.filter(c=>c.cat==='specialtv'&&!c.parent).map(card).join('')||`<p>${esc(t('empty'))}</p>`;
   $('#factList').innerHTML=DB.facts.map(f=>`<li>${esc(tr(f))}</li>`).join('');
   $('#galleryGrid').innerHTML=DB.gallery.map((g,i)=>`<figure><img loading="lazy" src="${esc(g.src)}" alt="${esc(tr(g.alt))}" onerror="this.onerror=null;this.src=ph(${i},this.alt)"><figcaption>${esc(tr(g.alt))}</figcaption></figure>`).join('');
 }
@@ -66,7 +67,7 @@ function cardClick(e){const b=e.target.closest('button');if(!b)return;const d=b.
   if(d.like){likes[d.like]=!likes[d.like];put('dr_likes',JSON.stringify(likes));render()}
   else if(d.edit)openDlg(d.edit);
   else if(d.del){if(armed===d.del){armed=null;persist(db=>{db.cards=db.cards.filter(c=>c.id!==d.del)},'Borrar entrada')}else{armed=d.del;render()}}
-  else if(d.up||d.down){const id=d.up||d.down;persist(db=>{const a=db.cards,i=a.findIndex(c=>c.id===id),n=i+(d.up?-1:1);if(i>=0&&n>=0&&n<a.length)[a[i],a[n]]=[a[n],a[i]]},'Reordenar')}}
+  else if(d.up||d.down){const id=d.up||d.down;persist(db=>{const a=db.cards,g=x=>x.parent?3:x.cat==='specialtv'?1:2,i=a.findIndex(c=>c.id===id),s=d.up?-1:1;let n=i+s;while(n>=0&&n<a.length&&g(a[n])!==g(a[i]))n+=s;if(i>=0&&n>=0&&n<a.length)[a[i],a[n]]=[a[n],a[i]]},'Reordenar')}}
 function fillSub(f,c,v){f.sub.innerHTML=`<option value="">${esc(t('nosub'))}</option>`+(CONFIG.subs[c]||[]).map(s=>`<option value="${s.id}">${esc(s[lang]||s.en)}</option>`).join('');f.sub.value=v||''}
 function openDlg(id){editId=id;const c=DB.cards.find(x=>x.id===id),f=$('#cardForm'),fl=flagsOf(c);
   f.cat.innerHTML=CONFIG.categories.map(k=>`<option value="${k}">${esc(t('c_'+k))}</option>`).join('');f.cat.value=c.cat;fillSub(f,c.cat,c.sub);

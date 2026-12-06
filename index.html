@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="cortos.css"></head>
 <body><div class="layout"><aside class="side"><div class="side-top"><a class="logo" href="#top">DRF</a><button id="menuBtn" class="menu" aria-label="Menu">☰</button></div>
 <div class="side-body"><div class="tools"><button data-lang="en">EN</button><button data-lang="es">ES</button><button id="adminBtn">Admin</button><button id="editBtn" hidden data-i="editmode"></button></div>
-<h4 data-i="side_nav"></h4><nav><a href="#classics" data-i="nav_classics"></a><a href="#facts" data-i="nav_facts"></a><a href="#gallery" data-i="nav_gallery"></a><a href="#community" data-i="nav_community"></a><a href="#soon" data-i="nav_soon"></a></nav>
+<h4 data-i="side_nav"></h4><nav><a href="#classics" data-i="nav_classics"></a><a href="#special" data-i="nav_special"></a><a href="#facts" data-i="nav_facts"></a><a href="#gallery" data-i="nav_gallery"></a><a href="#community" data-i="nav_community"></a><a href="#soon" data-i="nav_soon"></a></nav>
 <h4 data-i="side_cats"></h4><div class="chips" id="catChips"></div><div class="chips" id="subChips" hidden></div>
 <h4 data-i="side_flags"></h4><div class="chips" id="flagChips"></div></div></aside>
 <div class="content"><main id="top">
@@ -16,6 +16,7 @@
 <div class="cta"><a class="btn" href="#classics" data-i="explore"></a><button id="randBtn" data-i="rand"></button></div><p id="rand" class="rand" aria-live="polite"></p></div></section>
 <div class="adminbar" hidden><span data-i="editHint"></span></div>
 <section id="classics"><h2 data-i="nav_classics"></h2><input type="search" id="q" data-ip="search"><div id="cards" class="grid"></div></section>
+<section id="special"><h2 data-i="nav_special"></h2><p data-i="special_p"></p><div id="specialCards" class="grid"></div></section>
 <section id="facts"><h2 data-i="nav_facts"></h2><ul id="factList" class="facts"></ul></section>
 <section id="gallery"><h2 data-i="nav_gallery"></h2><div id="galleryGrid" class="grid small"></div></section>
 <section id="community"><h2 data-i="nav_community"></h2><p data-i="community_p"></p>
