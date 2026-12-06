@@ -12,7 +12,7 @@ const csv=s=>s.split(',').map(x=>x.trim()).filter(Boolean);
 const isAdm=()=>{try{return sessionStorage.getItem('dr_admin')==='1'}catch(e){return false}};
 const ph=(i,l)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="${COL[i%4]}"/><text x="150" y="160" font-size="20" font-family="sans-serif" text-anchor="middle" fill="#fff">${esc(l)}</text></svg>`);
 async function init(){
-  UI=await load('i18n.json');DB=await load('content.json');
+  UI=await load('i18n.json');DB=await load('content.json');if(DB.subs)CONFIG.subs=DB.subs;
   $('#fbLink').href=CONFIG.facebook;$('#igLink').href=CONFIG.instagram;
   $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
   $('#q').oninput=e=>{q=e.target.value.toLowerCase();render()};$('#randBtn').onclick=randFact;

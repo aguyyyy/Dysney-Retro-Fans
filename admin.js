@@ -7,7 +7,7 @@ const say=(id,m,ok)=>{const e=$(id);e.textContent=m;e.className=ok?'ok':'err'};
 const csv=s=>s.split(',').map(x=>x.trim()).filter(Boolean),hs=s=>s.split(/[\s,]+/).filter(Boolean),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const fchecked=()=>$$('#flagBox input:checked').map(i=>i.value);
 function fillSub(){const f=F(),v=f.sub.value;f.sub.innerHTML='<option value="">— Sin subcategoría —</option>'+(CONFIG.subs[f.cat.value]||[]).map(s=>`<option value="${s.id}">${esc(s.es||s.en)}</option>`).join('');f.sub.value=v;man()}
-const man=()=>{$('#manageBtn').disabled=!F().sub.value};
+const man=()=>{const b=$('#manageBtn');b.disabled=false;b.textContent=F().sub.value?'Gestionar material de esta subcategoría':'Gestionar material de una subcategoría (elegí una arriba)'};
 const HINT={read:'Lectura: subí la portada y las imágenes. En la web se podrán leer en modo normal o webtoon.',video:'Video: subí la portada y, más abajo, pegá la URL del video de cada idioma. En la web se verá la portada con las banderas; al tocar una bandera se reproduce su video dentro de tu página.',collection:'Subcategoría: la portada abre una sección con más carátulas. Elegí la subcategoría más abajo; en cuanto la elijas se activa el botón para cargar material ahí.'};
 function kindUI(){const k=F().kind.value;$('#grpRead').hidden=k!=='read';$('#flagRow').hidden=k==='video';$('#vidBox').hidden=k!=='video';$('#kindHint').textContent=HINT[k]||'';man()}
 async function init(){
@@ -21,9 +21,9 @@ async function init(){
   const g=$('#ghForm');['owner','repo','branch','token'].forEach(k=>g[k].value=G[k]||'');
   g.onsubmit=connect;$('#ghClear').onclick=()=>{GH.save({token:''});g.token.value='';say('#ghMsg','Token borrado de este dispositivo.',1);list()};
   f.onsubmit=pub;f.kind.onchange=kindUI;f.cat.onchange=fillSub;f.sub.onchange=man;
-  $('#manageBtn').onclick=()=>setCtx({cat:f.cat.value,sub:f.sub.value});$('#ctxOff').onclick=()=>setCtx(null);$('#editOff').onclick=cancelEdit;
+  $('#manageBtn').onclick=()=>{if(!f.sub.value)return say('#pubMsg','Elegí primero una subcategoría en la lista de arriba.');setCtx({cat:f.cat.value,sub:f.sub.value})};$('#ctxOff').onclick=()=>setCtx(null);$('#editOff').onclick=cancelEdit;
   $('#fCat').onchange=draw;$('#list').onclick=listClick;$('#exPages').onclick=pagesClick;
-  fillSub();kindUI();if(P.get('cat')&&P.get('sub'))setCtx({cat:P.get('cat'),sub:P.get('sub')});
+  fillSub();kindUI();sInit();if(P.get('cat')&&P.get('sub'))setCtx({cat:P.get('cat'),sub:P.get('sub')});
   await list();if(P.get('edit'))loadEdit(P.get('edit'));
 }
 function setCtx(c){ctx=c;const f=F();$('#ctxBar').hidden=!c;f.cat.disabled=f.sub.disabled=false;
@@ -64,7 +64,7 @@ function cancelEdit(){editing=null;const f=F();f.kind.disabled=false;$('#editBar
 function drawPages(){$('#exPages').innerHTML=exPages.length?'<p class="hint">Imágenes actuales (reordenalas o quitalas):</p>'+exPages.map((p,i)=>`<div class="item"><span><img src="${esc(p)}" width="40" alt=""> ${i+1}</span><span class="row"><button type="button" data-a="up" data-i="${i}">↑</button><button type="button" data-a="dn" data-i="${i}">↓</button><button type="button" data-a="rm" data-i="${i}">Quitar</button></span></div>`).join(''):''}
 function pagesClick(e){const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,a=b.dataset.a;if(a==='rm')exPages.splice(i,1);else{const n=i+(a==='up'?-1:1);if(n>=0&&n<exPages.length)[exPages[i],exPages[n]]=[exPages[n],exPages[i]]}drawPages()}
 async function list(){const L=$('#list');if(!GH.ready()){L.textContent='Conectá GitHub (paso 1) para ver las entradas.';return}
-  try{LIST=(await GH.readDB()).db.cards;draw()}catch(x){L.textContent='Error: '+x.message}}
+  try{const d=(await GH.readDB()).db;if(d.subs){CONFIG.subs=d.subs;fillSub();sDraw()}LIST=d.cards;draw()}catch(x){L.textContent='Error: '+x.message}}
 const rows=()=>{const fc=$('#fCat').value;return LIST.filter(c=>(!ctx||(c.cat===ctx.cat&&c.sub===ctx.sub))&&(!fc||c.cat===fc))};
 function draw(){$('#list').innerHTML=rows().map(c=>`<div class="item"><span>${esc(c.title.es||c.title.en)} <small>(${esc(KIND[c.kind]||'—')} · ${esc(UI.es['c_'+c.cat]||c.cat)}${c.sub?' › '+esc(subName(c.cat,c.sub,'es')):''}) ${flagsOf(c).map(k=>CONFIG.flags[k]).join('')}</small></span><span class="row"><button data-e="${esc(c.id)}">Editar</button><button data-m="${esc(c.id)}" data-d="-1">↑</button><button data-m="${esc(c.id)}" data-d="1">↓</button><button data-x="${esc(c.id)}">Borrar</button></span></div>`).join('')||'No hay entradas acá.'}
 async function run(fn,msg){try{say('#pubMsg','Guardando...',1);await GH.mutate(fn,msg);say('#pubMsg','Listo ✔ Se actualiza en la web en 1 o 2 minutos.',1);list()}catch(x){say('#pubMsg','Error: '+x.message)}}
@@ -72,4 +72,25 @@ function listClick(e){const b=e.target.closest('button');if(!b)return;const d=b.
   if(d.e)return loadEdit(d.e);
   if(d.x){if(d.arm!=='1'){d.arm='1';b.textContent='¿Seguro?';return}return run(db=>{db.cards=db.cards.filter(c=>c.id!==d.x)},'Borrar entrada')}
   if(d.m){const ids=rows().map(c=>c.id),n=ids[ids.indexOf(d.m)+Number(d.d)];if(n)run(db=>{const a=db.cards,x=a.findIndex(c=>c.id===d.m),y=a.findIndex(c=>c.id===n);if(x>=0&&y>=0)[a[x],a[y]]=[a[y],a[x]]},'Reordenar')}}
+/* Editor de subcategorías (se guarda en content.json > subs) */
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function sInit(){const s=$('#sCat');s.innerHTML=F().cat.innerHTML;s.onchange=sDraw;$('#sAdd').onclick=sAdd;$('#sList').onclick=sClick;sDraw()}
+function sDraw(){const c=$('#sCat').value,L=CONFIG.subs[c]||[];
+  $('#sList').innerHTML=L.map(x=>`<div class="item"><span class="row"><input data-en="${esc(x.id)}" value="${esc(x.en)}" placeholder="Inglés"><input data-es="${esc(x.id)}" value="${esc(x.es||'')}" placeholder="Español"></span><span class="row"><button type="button" data-sv="${esc(x.id)}">Guardar</button><button type="button" data-sx="${esc(x.id)}">Borrar</button></span></div>`).join('')||'<p class="hint">Esta categoría todavía no tiene subcategorías.</p>'}
+async function sSave(fn,msg){if(!GH.ready())return say('#sMsg','Primero guardá la conexión con GitHub (paso 1).');
+  try{say('#sMsg','Guardando...',1);const c=$('#sCat').value;
+    const db=await GH.mutate(db=>{if(!db.subs)db.subs=JSON.parse(JSON.stringify(CONFIG.subs));if(!db.subs[c])db.subs[c]=[];fn(db.subs[c],db)},msg);
+    CONFIG.subs=db.subs;fillSub();sDraw();say('#sMsg','Listo ✔ Se actualiza en la web en 1 o 2 minutos (recargá con Ctrl + F5).',1)}catch(x){say('#sMsg','Error: '+x.message)}}
+function sAdd(){const en=$('#sEn').value.trim(),es=$('#sEs').value.trim(),id=slug(en);
+  if(!en||!id)return say('#sMsg','Escribí el nombre en inglés.');
+  if((CONFIG.subs[$('#sCat').value]||[]).some(x=>x.id===id))return say('#sMsg','Ya existe una subcategoría con ese nombre.');
+  sSave(a=>{a.push({id,en,es:es||en})},'Agregar subcategoría: '+en).then(()=>{$('#sEn').value=$('#sEs').value=''})}
+function sClick(e){const b=e.target.closest('button');if(!b)return;const d=b.dataset,c=$('#sCat').value;
+  if(d.sv){const en=$(`[data-en="${d.sv}"]`).value.trim(),es=$(`[data-es="${d.sv}"]`).value.trim();if(!en)return say('#sMsg','El nombre en inglés no puede quedar vacío.');
+    return sSave(a=>{const x=a.find(y=>y.id===d.sv);if(x){x.en=en;x.es=es||en}},'Renombrar subcategoría: '+en)}
+  if(d.sx){const n=LIST.filter(x=>x.cat===c&&x.sub===d.sx).length;if(n)return say('#sMsg',`No se puede borrar: tiene ${n} entrada(s). Movelas o borralas primero.`);
+    if(d.arm!=='1'){d.arm='1';b.textContent='¿Seguro?';return}
+    return sSave((a,db)=>{db.subs[c]=a.filter(y=>y.id!==d.sx)},'Borrar subcategoría')}}
+
+
 init();

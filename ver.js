@@ -8,7 +8,7 @@ const t=k=>(UI[lang]&&UI[lang][k])||k,tr=o=>(o&&(o[lang]||o.en||o.es))||'';
 const isAdm=()=>{try{return sessionStorage.getItem('dr_admin')==='1'}catch(e){return false}};
 const ld=async f=>(await fetch(f+'?t='+Date.now(),{cache:'no-store'})).json();
 async function init(){
-  try{UI=await ld('i18n.json');ALL=(await ld('content.json')).cards;C=ALL.find(c=>c.id===ID)}catch(e){}
+  try{UI=await ld('i18n.json');const J=await ld('content.json');if(J.subs)CONFIG.subs=J.subs;ALL=J.cards;C=ALL.find(c=>c.id===ID)}catch(e){}
   $$('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;put('dr_lang',lang);draw()});
   $$('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;put('dr_mode',mode);draw()});
   lbInit();draw();

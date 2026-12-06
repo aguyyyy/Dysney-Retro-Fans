@@ -27,7 +27,7 @@
 <label>Título en español (si lo dejás vacío se usa el inglés)</label><input name="title_es">
 <div class="two"><div><label>Categoría (etiqueta dorada y barra lateral) *</label><select name="cat"></select></div>
 <div><label>Subcategoría (en "Subcategoría" es obligatoria: es la sección a la que lleva la portada)</label><select name="sub"></select>
-<button type="button" id="manageBtn" disabled>Gestionar material de esta subcategoría</button></div></div>
+<button type="button" id="manageBtn">Gestionar material de esta subcategoría</button></div></div>
 <div class="two"><div><label>Año o época (ej. 1937 o años 90)</label><input name="year"></div>
 <div><label>Obra de origen (película, serie o corto donde aparece)</label><input name="origin"></div></div>
 <label>Personajes (separados por comas)</label><input name="characters" placeholder="Mickey, Minnie">
@@ -37,6 +37,11 @@
 <label>Descripción en inglés</label><textarea name="desc_en" rows="4"></textarea>
 <label>Descripción en español (si la dejás vacía se usa la inglesa)</label><textarea name="desc_es" rows="4"></textarea>
 <p><button id="saveBtn">Publicar</button></p><p id="pubMsg" aria-live="polite"></p></form></section>
+<section><h2>2b · Editar subcategorías</h2>
+<p class="hint">Agregá, renombrá o borrá las subcategorías de cada categoría. Los cambios se guardan en <b>content.json</b> (necesitás la conexión del paso 1). No se puede borrar una subcategoría que todavía tenga entradas.</p>
+<label>Categoría</label><select id="sCat"></select><div id="sList"></div>
+<div class="two"><div><label>Nueva subcategoría · nombre en inglés *</label><input id="sEn"></div><div><label>Nombre en español (opcional)</label><input id="sEs"></div></div>
+<p><button type="button" id="sAdd">Agregar subcategoría</button></p><p id="sMsg" aria-live="polite"></p></section>
 <section><h2>3 · Entradas publicadas</h2><p class="hint">Editá, reordená o borrá. Borrar quita la entrada del sitio pero deja las imágenes en el repositorio.</p>
 <label>Filtrar por categoría</label><select id="fCat"></select><div id="list"></div></section>
 </main><script src="config.js"></script><script src="subs.js"></script><script src="gh.js"></script><script src="admin.js"></script></body></html>
