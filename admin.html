@@ -14,20 +14,20 @@
 <p id="ctxBar" class="ctx" hidden><span id="ctxTxt"></span><button type="button" id="ctxOff">Salir de esta subcategoría</button></p>
 <p id="editBar" class="ctx" hidden><span id="editTxt"></span><button type="button" id="editOff">Cancelar edición</button></p>
 <form id="pubForm">
-<label>Tipo de contenido *</label><select name="kind">
-<option value="read">Lectura: carátula + imágenes (modo normal y webtoon)</option>
-<option value="video">Video: carátula + reproductor con banderas</option>
-<option value="collection">Subcategoría: carátula que lleva a una sección con más carátulas</option></select>
-<p id="kindHint" class="hint"></p>
-<label>Portada (JPG, PNG o WebP; se reduce automáticamente). Al modificar, solo elegila si querés reemplazarla.</label><input type="file" name="cover" accept="image/*">
-<div id="grpRead"><div id="exPages"></div><label>Imágenes del contenido. Elegí todas a la vez; se ordenan por nombre de archivo (ej. 01.jpg, 02.jpg...). Al modificar, se agregan al final.</label><input type="file" name="pages" accept="image/*" multiple></div>
-<div id="flagRow"><label>Idiomas / banderas (marcá 1, 2, 3 o 4)</label><div id="flagBox"></div></div>
-<div id="vidBox" hidden></div>
-<label>Título en inglés *</label><input name="title_en" required>
-<label>Título en español (si lo dejás vacío se usa el inglés)</label><input name="title_es">
+<p class="hint"><b>Paso 1:</b> elegí la categoría y la subcategoría (todo se publica dentro de una sección). <b>Paso 2:</b> elegí el tipo. <b>Paso 3:</b> portada y banderas.</p>
 <div class="two"><div><label>Categoría (etiqueta dorada y barra lateral) *</label><select name="cat"></select></div>
 <div><label>Subcategoría (en "Subcategoría" es obligatoria: es la sección a la que lleva la portada)</label><select name="sub"></select>
 <button type="button" id="manageBtn">Gestionar material de esta subcategoría</button></div></div>
+<label>Tipo de contenido *</label><select name="kind">
+<option value="video">Video: portada tipo reproductor + banderas con play (cada una con su URL)</option>
+<option value="read">Lectura: carátula + imágenes (modo normal y webtoon)</option>
+<option value="collection">Subcategoría: carátula que lleva a una sección con más carátulas</option></select>
+<p id="kindHint" class="hint"></p>
+<label>Portada / imagen del reproductor (JPG, PNG o WebP; se reduce automáticamente). Al modificar, solo elegila si querés reemplazarla.</label><input type="file" name="cover" accept="image/*">
+<div id="grpRead"><div id="exPages"></div><label>Imágenes del contenido. Elegí todas a la vez; se ordenan por nombre de archivo (ej. 01.jpg, 02.jpg...). Al modificar, se agregan al final.</label><input type="file" name="pages" accept="image/*" multiple></div>
+<div id="flagRow"><label>Banderas (marcá las que uses). En «Video», al marcar cada bandera aparece su campo de URL: esa bandera será un botón de play que reproduce esa URL en tu página.</label><div id="flagBox"></div></div>
+<label>Título en inglés *</label><input name="title_en" required>
+<label>Título en español (si lo dejás vacío se usa el inglés)</label><input name="title_es">
 <div class="two"><div><label>Año o época (ej. 1937 o años 90)</label><input name="year"></div>
 <div><label>Obra de origen (película, serie o corto donde aparece)</label><input name="origin"></div></div>
 <label>Personajes (separados por comas)</label><input name="characters" placeholder="Mickey, Minnie">

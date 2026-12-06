@@ -8,3 +8,4 @@ button[disabled]{opacity:.5;cursor:wait}
 .ctx{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;background:#2a2208;border:2px solid var(--gold);border-radius:10px;padding:.6rem 1rem;margin:0 0 1rem;color:var(--gold2);font-weight:800}
 #manageBtn{margin-top:.6rem}#manageBtn[disabled]{cursor:not-allowed}
 .secret{-webkit-text-security:disc;text-security:disc}
+.frow{margin:.35rem 0}.frow input[data-v]{width:100%;margin:.15rem 0 .5rem}

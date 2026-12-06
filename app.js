@@ -12,7 +12,7 @@ const csv=s=>s.split(',').map(x=>x.trim()).filter(Boolean);
 const isAdm=()=>{try{return sessionStorage.getItem('dr_admin')==='1'}catch(e){return false}};
 const ph=(i,l)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="${COL[i%4]}"/><text x="150" y="160" font-size="20" font-family="sans-serif" text-anchor="middle" fill="#fff">${esc(l)}</text></svg>`);
 async function init(){
-  UI=await load('i18n.json');DB=await load('content.json');if(DB.subs)CONFIG.subs=DB.subs;
+  UI=await load('i18n.json');VPT=t;DB=await load('content.json');if(DB.subs)CONFIG.subs=DB.subs;
   $('#fbLink').href=CONFIG.facebook;$('#igLink').href=CONFIG.instagram;
   $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
   $('#q').oninput=e=>{q=e.target.value.toLowerCase();render()};$('#randBtn').onclick=randFact;
@@ -45,13 +45,14 @@ function render(){
 }
 const randFact=()=>{const f=DB.facts[Math.random()*DB.facts.length|0];$('#rand').textContent=f?tr(f):''};
 const lk=c=>['read','video','collection'].includes(c.kind)?`ver.html?id=${encodeURIComponent(c.id)}`:'';
-const cover=c=>{if(!c.cover)return'';const im=`<img class="cover" loading="lazy" src="${esc(c.cover)}" alt="${esc(tr(c.title))}">`;return lk(c)?`<a href="${lk(c)}">${im}</a>`:im};
+const hasV=c=>!!vpHTML(c,null);
+const cover=c=>{if(hasV(c))return vpHTML(c,null);if(!c.cover)return'';const im=`<img class="cover" loading="lazy" src="${esc(c.cover)}" alt="${esc(tr(c.title))}">`;return lk(c)?`<a href="${lk(c)}">${im}</a>`:im};
 const goBtn=c=>lk(c)?`<a class="btn" href="${lk(c)}">${esc(t(c.kind==='read'?'read':c.kind==='video'?'watch':'open'))}</a>`:'';
-const flagsHTML=c=>{const ks=flagsOf(c);return ks.length?`<span class="flag">${ks.map(k=>c.kind==='video'?`<a href="${lk(c)}&f=${k}" title="${esc(t('fl_'+k))}">${flagEl(k)}</a>`:`<span title="${esc(t('fl_'+k))}">${flagEl(k)}</span>`).join(' ')}</span>`:''};
+const flagsHTML=c=>{if(hasV(c))return'';const ks=flagsOf(c);return ks.length?`<span class="flag">${ks.map(k=>c.kind==='video'?`<a href="${lk(c)}&f=${k}" title="${esc(t('fl_'+k))}">${flagEl(k)}</a>`:`<span title="${esc(t('fl_'+k))}">${flagEl(k)}</span>`).join(' ')}</span>`:''};
 const extra=c=>{const m=[c.year,c.sub?subName(c.cat,c.sub,lang):'',c.origin,c.characters,(c.tags||[]).join(', ')].filter(Boolean).join(' · ');return m?`<p class="meta">${esc(m)}</p>`:''};
 function seo(){const k=[...new Set(DB.cards.flatMap(c=>c.hashtags||[]))].join(', ');let m=$('meta[name=keywords]');if(!m){m=document.createElement('meta');m.name='keywords';document.head.appendChild(m)}m.content=k}
 function card(c){const id=esc(c.id),url=encodeURIComponent(location.href.split('#')[0].split('?')[0]+'#'+c.id),tx=encodeURIComponent(tr(c.title)+' | Dysney Retro Fans');
-  return `<article class="card" id="${id}" data-cat="${esc(c.cat)}" data-catl="${esc(t('c_'+c.cat))}">${cover(c)}<div class="body">${flagsHTML(c)}<h3>${esc(tr(c.title))}</h3><p>${esc(tr(c.desc))}</p>${extra(c)}
+  return `<article class="card" id="${id}" data-kind="${esc(c.kind||'')}" data-cat="${esc(c.cat)}" data-catl="${esc(t('c_'+c.cat))}">${cover(c)}<div class="body">${flagsHTML(c)}<h3>${esc(tr(c.title))}</h3><p>${esc(tr(c.desc))}</p>${extra(c)}
   ${goBtn(c)}${c.link?`<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(t('open'))}</a>`:''}
   <div class="share"><button class="like ${likes[c.id]?'on':''}" data-like="${id}" aria-label="like">♥</button>
   <a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=${url}&text=${tx}">X</a>
@@ -76,7 +77,7 @@ function openDlg(id){editId=id;const c=DB.cards.find(x=>x.id===id),f=$('#cardFor
   $('#dVids').hidden=c.kind!=='video';Object.keys(CONFIG.flags).forEach(k=>f['v_'+k].value=(c.videos&&c.videos[k])||'');$('#dlg').showModal()}
 function saveCard(e){const f=e.target;if(e.submitter&&e.submitter.value!=='ok')return;
   const c0=DB.cards.find(x=>x.id===editId),fl=$$('#dFlags input:checked').map(i=>i.value),v={};
-  if(c0.kind==='video')fl.forEach(k=>{const x=f['v_'+k].value.trim();if(x)v[k]=x});
+  if(c0.kind==='video')fl.forEach(k=>{const x=unwrap(f['v_'+k].value);if(x)v[k]=x});
   const p={cat:f.cat.value,sub:f.sub.value,flags:fl,title:{en:f.title_en.value,es:f.title_es.value||f.title_en.value},desc:{en:f.desc_en.value,es:f.desc_es.value||f.desc_en.value},year:f.year.value.trim(),origin:f.origin.value.trim(),characters:f.characters.value.trim(),tags:csv(f.tags.value)};
   if(c0.kind==='video')p.videos=v;
   persist(db=>{const c=db.cards.find(x=>x.id===editId);if(c){Object.assign(c,p);delete c.lang}},'Editar: '+p.title.en)}

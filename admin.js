@@ -8,15 +8,15 @@ const csv=s=>s.split(',').map(x=>x.trim()).filter(Boolean),hs=s=>s.split(/[\s,]+
 const fchecked=()=>$$('#flagBox input:checked').map(i=>i.value);
 function fillSub(){const f=F(),v=f.sub.value;f.sub.innerHTML='<option value="">— Sin subcategoría —</option>'+(CONFIG.subs[f.cat.value]||[]).map(s=>`<option value="${s.id}">${esc(s.es||s.en)}</option>`).join('');f.sub.value=v;man()}
 const man=()=>{const b=$('#manageBtn');b.disabled=false;b.textContent=F().sub.value?'Gestionar material de esta subcategoría':'Gestionar material de una subcategoría (elegí una arriba)'};
-const HINT={read:'Lectura: subí la portada y las imágenes. En la web se podrán leer en modo normal o webtoon.',video:'Video: subí la portada y, más abajo, pegá la URL del video de cada idioma. En la web se verá la portada con las banderas; al tocar una bandera se reproduce su video dentro de tu página.',collection:'Subcategoría: la portada abre una sección con más carátulas. Elegí la subcategoría más abajo; en cuanto la elijas se activa el botón para cargar material ahí.'};
-function kindUI(){const k=F().kind.value;$('#grpRead').hidden=k!=='read';$('#flagRow').hidden=k==='video';$('#vidBox').hidden=k!=='video';$('#kindHint').textContent=HINT[k]||'';man()}
+const HINT={read:'Lectura: subí la portada y las imágenes. En la web se podrán leer en modo normal o webtoon.',video:'Video: subí la imagen del reproductor (portada) y marcá las banderas que uses; al marcar cada una aparece su URL. En la web se verá la portada con las banderas en el centro como botones de play: al tocar una, se reproduce su video ahí mismo, en tu página.',collection:'Subcategoría: la portada abre una sección con más carátulas. Elegí la subcategoría más abajo; en cuanto la elijas se activa el botón para cargar material ahí.'};
+function flagUI(){const v=F().kind.value==='video';$$('#flagBox .frow').forEach(r=>{r.querySelector('[data-v]').hidden=!(v&&r.querySelector('input[type=checkbox]').checked)})}
+function kindUI(){const k=F().kind.value;$('#grpRead').hidden=k!=='read';flagUI();$('#kindHint').textContent=HINT[k]||'';man()}
 async function init(){
   try{UI=await (await fetch('i18n.json')).json()}catch(e){}
   const f=F(),E=Object.entries(CONFIG.flags),nm=k=>esc(UI.es['fl_'+k]||k);
   f.cat.innerHTML=CONFIG.categories.map(k=>`<option value="${k}">${esc(UI.es['c_'+k]||k)}</option>`).join('');
   $('#fCat').innerHTML='<option value="">Todas</option>'+f.cat.innerHTML;
-  $('#flagBox').innerHTML=E.map(([k,e])=>`<label class="chk"><input type="checkbox" value="${k}"> ${e} ${nm(k)}</label>`).join('');
-  $('#vidBox').innerHTML='<p class="hint">Pegá solo la URL del video en cada botón que quieras usar y dejá vacíos los demás (si pegás un código embed, se toma la URL sola). Sirve cualquier enlace: YouTube, Vimeo, Dailymotion, Facebook, Streamable, Google Drive, Dropbox, Archive.org o un archivo de video directo (.mp4, .webm). Cada botón es una bandera con play, tiene su propia URL y reproduce su video dentro de tu página.</p>'+E.map(([k,e])=>`<label>${e} ${nm(k)} · URL del video</label><input data-v="${k}" placeholder="https://...">`).join('');
+  $('#flagBox').innerHTML=E.map(([k,e])=>`<div class="frow"><label class="chk"><input type="checkbox" value="${k}"> ${e} ${nm(k)}</label><input data-v="${k}" placeholder="URL del video de ${nm(k)} (https://...)" hidden></div>`).join('');$('#flagBox').onchange=flagUI;
   if(G.owner===CONFIG.adminUser||G.token===CONFIG.adminPass)GH.save({owner:location.hostname.endsWith('github.io')?location.hostname.split('.')[0]:'',token:''});
   const g=$('#ghForm');['owner','repo','branch','token'].forEach(k=>g[k].value=G[k]||'');
   g.onsubmit=connect;$('#ghClear').onclick=()=>{GH.save({token:''});g.token.value='';say('#ghMsg','Token borrado de este dispositivo.',1);list()};
@@ -37,7 +37,7 @@ function resetForm(){const f=F(),k=[f.kind.value,f.cat.value,f.sub.value];f.rese
 async function pub(e){e.preventDefault();const f=e.target,b=$('#saveBtn');
   if(!GH.ready())return say('#pubMsg','Primero guardá la conexión con GitHub (paso 1).');
   const kind=f.kind.value,fl=fchecked(),vids={};
-  if(kind==='video'){Object.keys(CONFIG.flags).forEach(k=>{const v=unwrap($(`[data-v=${k}]`).value);if(v)vids[k]=v});if(!Object.keys(vids).length)return say('#pubMsg','Pegá la URL del video de al menos una bandera.');if(Object.values(vids).some(v=>!/^https?:\/\//i.test(v)))return say('#pubMsg','Las URLs deben empezar con http:// o https://')}
+  if(kind==='video'){if(!fl.length)return say('#pubMsg','Marcá al menos una bandera y pegá su URL.');fl.forEach(k=>{const v=unwrap($(`[data-v=${k}]`).value);if(v)vids[k]=v});const miss=fl.find(k=>!vids[k]);if(miss)return say('#pubMsg','Falta la URL de la bandera: '+(UI.es['fl_'+miss]||miss));if(Object.values(vids).some(v=>!/^https?:\/\//i.test(v)))return say('#pubMsg','Las URLs deben empezar con http:// o https://')}
   if(kind==='collection'&&!f.sub.value)return say('#pubMsg','Elegí la subcategoría a la que lleva esta portada.');
   const pg=[...f.pages.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
   if(kind==='read'&&!pg.length&&!exPages.length)return say('#pubMsg','Elegí al menos una imagen del contenido.');
@@ -58,7 +58,7 @@ function loadEdit(id){const c=LIST.find(x=>x.id===id);if(!c)return;if(ctx)setCtx
   const fl=flagsOf(c);$$('#flagBox input').forEach(i=>i.checked=fl.includes(i.value));
   f.title_en.value=c.title.en||'';f.title_es.value=c.title.es||'';f.year.value=c.year||'';f.origin.value=c.origin||'';f.characters.value=c.characters||'';
   f.tags.value=(c.tags||[]).join(', ');f.hashtags.value=(c.hashtags||[]).join(' ');f.link.value=c.link||'';f.desc_en.value=(c.desc&&c.desc.en)||'';f.desc_es.value=(c.desc&&c.desc.es)||'';
-  $$('#vidBox [data-v]').forEach(i=>i.value=(c.videos&&c.videos[i.dataset.v])||'');exPages=[...(c.pages||[])];drawPages();kindUI();
+  $$('#flagBox [data-v]').forEach(i=>i.value=(c.videos&&c.videos[i.dataset.v])||'');exPages=[...(c.pages||[])];drawPages();kindUI();
   $('#editBar').hidden=false;$('#editTxt').textContent='Editando: '+(c.title.es||c.title.en);$('#saveBtn').textContent='Guardar cambios';f.scrollIntoView({behavior:'smooth'})}
 function cancelEdit(){editing=null;const f=F();f.kind.disabled=false;$('#editBar').hidden=true;$('#saveBtn').textContent='Publicar';resetForm()}
 function drawPages(){$('#exPages').innerHTML=exPages.length?'<p class="hint">Imágenes actuales (reordenalas o quitalas):</p>'+exPages.map((p,i)=>`<div class="item"><span><img src="${esc(p)}" width="40" alt=""> ${i+1}</span><span class="row"><button type="button" data-a="up" data-i="${i}">↑</button><button type="button" data-a="dn" data-i="${i}">↓</button><button type="button" data-a="rm" data-i="${i}">Quitar</button></span></div>`).join(''):''}
