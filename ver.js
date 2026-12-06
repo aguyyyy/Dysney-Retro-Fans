@@ -13,11 +13,9 @@ async function init(){
   $$('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;put('dr_mode',mode);draw()});
   VPT=t;lbInit();draw();
 }
-function playerHTML(){const v=vpHTML(C,playing?fl:null);return v?`<section>${v}</section>`:`<section><p>${esc(t('novid'))}</p></section>`}
-function collectionHTML(){const it=ALL.filter(c=>c.id!==C.id&&c.cat===C.cat&&c.sub===C.sub&&c.kind!=='collection'),ad=isAdm(),vs=it.filter(c=>vpHTML(c,null)),ot=it.filter(c=>!vs.includes(c));
+function collectionHTML(){const it=ALL.filter(c=>c.id!==C.id&&c.cat===C.cat&&c.sub===C.sub&&c.kind!=='collection'),ad=isAdm();
   const add=ad?`<p><a class="btn" href="admin.html?cat=${encodeURIComponent(C.cat)}&sub=${encodeURIComponent(C.sub)}">➕ ${esc(t('addhere'))}</a></p>`:'';
-  const ed=c=>ad?` <span data-edit="${esc(c.id)}">✎</span>`:'';
-  return`<section>${add}${vs.length?`<div class="vgrid">${vs.map(c=>`<div class="vitem"><h3>${esc(tr(c.title))}${ed(c)}</h3>${vpHTML(c,null)}</div>`).join('')}</div>`:''}<div class="grid small">${ot.map(c=>`<a class="mini" href="ver.html?id=${encodeURIComponent(c.id)}">${c.cover?`<img loading="lazy" src="${esc(c.cover)}" alt="">`:''}<span><b>${esc(tr(c.title))}</b></span><span>${flagsOf(c).map(k=>CONFIG.flags[k]).join(' ')}${ed(c)}</span></a>`).join('')||(vs.length?'':`<p>${esc(t('noitems'))}</p>`)}</div></section>`}
+  return`<section>${add}<div class="grid small">${it.map(c=>`<a class="mini" href="ver.html?id=${encodeURIComponent(c.id)}">${c.cover?`<img loading="lazy" src="${esc(c.cover)}" alt="">`:''}<span><b>${esc(tr(c.title))}</b></span><span>${flagsOf(c).map(k=>CONFIG.flags[k]).join(' ')}${ad?` · <span data-edit="${esc(c.id)}">✎</span>`:''}</span></a>`).join('')||`<p>${esc(t('noitems'))}</p>`}</div></section>`}
 function endBlock(){const u=encodeURIComponent(location.href.split('#')[0]),x=encodeURIComponent(tr(C.title)+' | Dysney Retro Fans');
   return`<div class="end"><div class="share"><button class="like ${likes[C.id]?'on':''}" id="likeBtn">♥ ${esc(t('like'))}</button><span>${esc(t('share'))}:</span>
   <a class="btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=${u}&text=${x}">X</a>
@@ -34,13 +32,14 @@ function draw(){const A=$('#app');document.documentElement.lang=lang;
   document.title=tr(C.title)+' | Dysney Retro Fans';$('#ttl').textContent=tr(C.title);
   const m=[C.year,C.sub?subName(C.cat,C.sub,lang):'',C.origin,C.characters,(C.tags||[]).join(', ')].filter(Boolean).join(' · '),rd=C.kind==='read',vd=C.kind==='video';pages=C.pages||[];
   $('#modes').hidden=!rd;$$('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
-  const info=`<section class="info">${C.cover&&!vd?`<img src="${esc(C.cover)}" alt="${esc(tr(C.title))}">`:''}<div><h1>${esc(tr(C.title))}</h1><p>${flagsOf(C).map(k=>CONFIG.flags[k]).join(' ')}</p>${m?`<p class="meta">${esc(m)}</p>`:''}<p>${esc(tr(C.desc))}</p></div></section>`;
+  const det=`<div><h1>${esc(tr(C.title))}</h1><p>${flagsOf(C).map(k=>CONFIG.flags[k]).join(' ')}</p>${m?`<p class="meta">${esc(m)}</p>`:''}<p>${esc(tr(C.desc))}</p></div>`;
   let body;
-  if(vd)body=playerHTML();
-  else if(C.kind==='collection')body=collectionHTML();
-  else if(mode==='web')body=`<div class="webtoon">${pages.map((p,i)=>`<img loading="lazy" src="${esc(p)}" alt="${i+1}">`).join('')}</div>`;
-  else body=`<section><div class="pages">${pages.map((p,i)=>`<img loading="lazy" data-n="${i}" src="${esc(p)}" alt="${i+1}">`).join('')}</div></section>`;
-  A.innerHTML=info+(vd||C.kind==='collection'?body+(vd?endBlock():''):body+endBlock());
+  if(vd)body=`<section class="vlayout"><div class="vleft">${vpHTML(C,playing?fl:null)||`<p>${esc(t('novid'))}</p>`}</div><div class="vright">${det}</div></section>${endBlock()}`;
+  else{const info=`<section class="info">${C.cover?`<img src="${esc(C.cover)}" alt="${esc(tr(C.title))}">`:''}${det}</section>`;
+    if(C.kind==='collection')body=info+collectionHTML();
+    else if(mode==='web')body=info+`<div class="webtoon">${pages.map((p,i)=>`<img loading="lazy" src="${esc(p)}" alt="${i+1}">`).join('')}</div>`+endBlock();
+    else body=info+`<section><div class="pages">${pages.map((p,i)=>`<img loading="lazy" data-n="${i}" src="${esc(p)}" alt="${i+1}">`).join('')}</div></section>`+endBlock()}
+  A.innerHTML=body;
   $$('.pages img').forEach(i=>i.onclick=()=>openLB(+i.dataset.n));
     $$('[data-edit]').forEach(s=>s.onclick=e=>{e.preventDefault();location.href='admin.html?edit='+encodeURIComponent(s.dataset.edit)});
   const lb2=$('#likeBtn');if(lb2)lb2.onclick=e=>{likes[C.id]=!likes[C.id];put('dr_likes',JSON.stringify(likes));e.target.classList.toggle('on',likes[C.id])};

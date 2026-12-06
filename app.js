@@ -12,7 +12,7 @@ const csv=s=>s.split(',').map(x=>x.trim()).filter(Boolean);
 const isAdm=()=>{try{return sessionStorage.getItem('dr_admin')==='1'}catch(e){return false}};
 const ph=(i,l)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="${COL[i%4]}"/><text x="150" y="160" font-size="20" font-family="sans-serif" text-anchor="middle" fill="#fff">${esc(l)}</text></svg>`);
 async function init(){
-  UI=await load('i18n.json');VPT=t;DB=await load('content.json');if(DB.subs)CONFIG.subs=DB.subs;
+  UI=await load('i18n.json');DB=await load('content.json');if(DB.subs)CONFIG.subs=DB.subs;
   $('#fbLink').href=CONFIG.facebook;$('#igLink').href=CONFIG.instagram;
   $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
   $('#q').oninput=e=>{q=e.target.value.toLowerCase();render()};$('#randBtn').onclick=randFact;
@@ -45,10 +45,9 @@ function render(){
 }
 const randFact=()=>{const f=DB.facts[Math.random()*DB.facts.length|0];$('#rand').textContent=f?tr(f):''};
 const lk=c=>['read','video','collection'].includes(c.kind)?`ver.html?id=${encodeURIComponent(c.id)}`:'';
-const hasV=c=>!!vpHTML(c,null);
-const cover=c=>{if(hasV(c))return vpHTML(c,null);if(!c.cover)return'';const im=`<img class="cover" loading="lazy" src="${esc(c.cover)}" alt="${esc(tr(c.title))}">`;return lk(c)?`<a href="${lk(c)}">${im}</a>`:im};
+const cover=c=>{if(!c.cover)return'';const im=`<img class="cover" loading="lazy" src="${esc(c.cover)}" alt="${esc(tr(c.title))}">`;return lk(c)?`<a href="${lk(c)}">${im}</a>`:im};
 const goBtn=c=>lk(c)?`<a class="btn" href="${lk(c)}">${esc(t(c.kind==='read'?'read':c.kind==='video'?'watch':'open'))}</a>`:'';
-const flagsHTML=c=>{if(hasV(c))return'';const ks=flagsOf(c);return ks.length?`<span class="flag">${ks.map(k=>c.kind==='video'?`<a href="${lk(c)}&f=${k}" title="${esc(t('fl_'+k))}">${flagEl(k)}</a>`:`<span title="${esc(t('fl_'+k))}">${flagEl(k)}</span>`).join(' ')}</span>`:''};
+const flagsHTML=c=>{const ks=flagsOf(c);return ks.length?`<span class="flag">${ks.map(k=>c.kind==='video'?`<a href="${lk(c)}&f=${k}" title="${esc(t('fl_'+k))}">${flagEl(k)}</a>`:`<span title="${esc(t('fl_'+k))}">${flagEl(k)}</span>`).join(' ')}</span>`:''};
 const extra=c=>{const m=[c.year,c.sub?subName(c.cat,c.sub,lang):'',c.origin,c.characters,(c.tags||[]).join(', ')].filter(Boolean).join(' · ');return m?`<p class="meta">${esc(m)}</p>`:''};
 function seo(){const k=[...new Set(DB.cards.flatMap(c=>c.hashtags||[]))].join(', ');let m=$('meta[name=keywords]');if(!m){m=document.createElement('meta');m.name='keywords';document.head.appendChild(m)}m.content=k}
 function card(c){const id=esc(c.id),url=encodeURIComponent(location.href.split('#')[0].split('?')[0]+'#'+c.id),tx=encodeURIComponent(tr(c.title)+' | Dysney Retro Fans');
