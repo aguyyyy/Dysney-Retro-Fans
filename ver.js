@@ -19,7 +19,7 @@ const TEMO={valentine:'💘 💌 💘',halloween:'🎃 🦇 👻',xmas:'🎄 ❄
 function crumbs(){const ch=[];for(let c=ALL.find(x=>x.id===C.parent),n=0;c&&n<6;c=ALL.find(x=>x.id===c.parent),n++)ch.unshift(c);
   const root=C.cat==='specialtv'?`<a href="index.html#special">${esc(t('c_specialtv'))}</a>`:'';
   const p=[root,...ch.map(c=>`<a href="ver.html?id=${encodeURIComponent(c.id)}">${esc(tr(c.title))}</a>`)].filter(Boolean);
-  return p.length?`<nav class="crumbs">${p.join(' › ')}</nav>`:''}
+  return p.length?`<nav class="crumbs${C.kind==='video'?' wide':''}">${p.join(' › ')}</nav>`:''}
 async function mvKid(id,dir,del){if(!GH.ready())return alert(t('needgh'));const k=kidsOf(),i=k.findIndex(x=>x.id===id),j=i+dir;
   if(!del&&(j<0||j>=k.length))return;if(del&&!confirm(t('sure')+'?'))return;const b=!del&&k[j].id;
   try{const db=await GH.mutate(db=>{const A=db.cards;if(del)db.cards=A.filter(c=>c.id!==id);else{const x=A.findIndex(c=>c.id===id),y=A.findIndex(c=>c.id===b);[A[x],A[y]]=[A[y],A[x]]}},del?'Borrar entrada':'Reordenar');ALL=db.cards;C=ALL.find(c=>c.id===ID);draw()}catch(x){alert('Error: '+x.message)}}

@@ -19,5 +19,5 @@ const CONFIG={
 /* Lo de abajo no hace falta tocarlo */
 const flagsOf=c=>c.flags||(c.lang==='en'?['us']:c.lang==='es'?['mx','ar','es']:c.lang==='mix'?['us','mx','ar','es']:[]);
 const flagEl=k=>`<span class="fe fe-${k}">${CONFIG.flags[k]}</span>`;
-const unwrap=s=>{s=String(s||'').trim();const m=/<iframe[^>]*\ssrc=["']([^"']+)/i.exec(s);if(m)s=m[1].trim();return s.startsWith('//')?'https:'+s:s};
+const unwrap=s=>{s=String(s||'').trim();const m=/<iframe[^>]*\ssrc=["']([^"']+)/i.exec(s);if(m)s=m[1].trim().replace(/&amp;/g,'&');return s.startsWith('//')?'https:'+s:s};
 const subName=(cat,id,l)=>{const s=(CONFIG.subs[cat]||[]).find(x=>x.id===id);return s?(s[l]||s.en):id};
