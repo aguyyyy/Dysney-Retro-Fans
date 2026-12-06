@@ -37,3 +37,4 @@ section.vlayout{width:min(1500px,calc(100% - 2rem));padding:1.2rem;grid-template
 .fbopen{position:absolute;right:.5rem;bottom:.4rem;z-index:2;background:#000b;color:var(--gold2);padding:.15rem .5rem;border-radius:8px;font-size:.75rem;text-decoration:none}
 @media(max-width:820px){section.vlayout{grid-template-columns:1fr}}
 .mini .btn{align-self:flex-start;margin:.2rem .6rem .6rem;padding:.3rem .9rem;font-size:.8rem}
+.mini.col img{aspect-ratio:var(--col-ratio,3/4)}

@@ -67,6 +67,7 @@ function cardClick(e){const b=e.target.closest('button');if(!b)return;const d=b.
 function fillSub(f,c,v){f.sub.innerHTML=`<option value="">${esc(t('nosub'))}</option>`+(CONFIG.subs[c]||[]).map(s=>`<option value="${s.id}">${esc(s[lang]||s.en)}</option>`).join('');f.sub.value=v||''}
 function openDlg(id){editId=id;const c=DB.cards.find(x=>x.id===id),f=$('#cardForm'),fl=flagsOf(c);
   f.cat.innerHTML=CONFIG.categories.map(k=>`<option value="${k}">${esc(t('c_'+k))}</option>`).join('');f.cat.value=c.cat;fillSub(f,c.cat,c.sub);
+  const pn=x=>{const p=DB.cards.find(y=>y.id===x.parent);return(p?pn(p)+' › ':'')+tr(x.title)};f.parent.innerHTML=`<option value="">— Dentro de: ninguna —</option>`+DB.cards.filter(x=>x.kind==='collection'&&x.id!==c.id).map(x=>`<option value="${esc(x.id)}">${esc(pn(x))}</option>`).join('');f.parent.value=c.parent||'';
   $$('#dFlags input').forEach(i=>i.checked=fl.includes(i.value));
   f.title_en.value=c.title.en||'';f.title_es.value=c.title.es||'';f.year.value=c.year||'';f.origin.value=c.origin||'';f.characters.value=c.characters||'';f.tags.value=(c.tags||[]).join(', ');
   f.desc_en.value=(c.desc&&c.desc.en)||'';f.desc_es.value=(c.desc&&c.desc.es)||'';
@@ -75,7 +76,7 @@ function saveCard(e){const f=e.target;if(e.submitter&&e.submitter.value!=='ok')r
   const c0=DB.cards.find(x=>x.id===editId),fl=$$('#dFlags input:checked').map(i=>i.value),v={};
   if(c0.kind==='video')fl.forEach(k=>{const x=unwrap(f['v_'+k].value);if(x)v[k]=x});
   const p={cat:f.cat.value,sub:f.sub.value,flags:fl,title:{en:f.title_en.value,es:f.title_es.value||f.title_en.value},desc:{en:f.desc_en.value,es:f.desc_es.value||f.desc_en.value},year:f.year.value.trim(),origin:f.origin.value.trim(),characters:f.characters.value.trim(),tags:csv(f.tags.value)};
-  if(c0.kind==='video')p.videos=v;
+  if(c0.kind==='video')p.videos=v;p.parent=f.parent.value;const pp=DB.cards.find(x=>x.id===p.parent);if(pp){p.cat=pp.cat;p.sub=pp.sub||''}
   persist(db=>{const c=db.cards.find(x=>x.id===editId);if(c){Object.assign(c,p);delete c.lang}},'Editar: '+p.title.en)}
 function login(e){if(e.submitter&&e.submitter.value==='x')return;e.preventDefault();const f=e.target;
   if(f.u.value===CONFIG.adminUser&&f.p.value===CONFIG.adminPass){$('#loginMsg').textContent='';f.reset();$('#loginDlg').close();try{sessionStorage.setItem('dr_admin','1')}catch(x){}location.href='admin.html'}else $('#loginMsg').textContent=t('bad')}

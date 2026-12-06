@@ -38,6 +38,7 @@ async function pub(e){e.preventDefault();const f=e.target,b=$('#saveBtn');
   if(!GH.ready())return say('#pubMsg','Primero guardá la conexión con GitHub (paso 1).');
   const kind=f.kind.value,fl=fchecked(),vids={};
   if(kind==='video'){if(!fl.length)return say('#pubMsg','Marcá al menos una bandera y pegá su URL.');fl.forEach(k=>{const v=unwrap($(`[data-v=${k}]`).value);if(v)vids[k]=v});const miss=fl.find(k=>!vids[k]);if(miss)return say('#pubMsg','Falta la URL de la bandera: '+(UI.es['fl_'+miss]||miss));if(Object.values(vids).some(v=>!/^https?:\/\//i.test(v)))return say('#pubMsg','Las URLs deben empezar con http:// o https://')}
+  if(f.cat.value==='specialtv'&&kind!=='collection'&&!f.parent.value)return say('#pubMsg','En SPECIAL TV el contenido va dentro de una portada: elegí en «Dentro de» la década o sección (ej. Disney Christmas Parade › Parade · 90s).');
   if(kind==='collection'&&!f.sub.value&&!f.parent.value&&f.cat.value!=='specialtv')return say('#pubMsg','Elegí la subcategoría a la que lleva esta portada.');
   const pg=[...f.pages.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
   if(kind==='read'&&!pg.length&&!exPages.length)return say('#pubMsg','Elegí al menos una imagen del contenido.');

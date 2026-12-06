@@ -1,6 +1,6 @@
 @property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
 @keyframes spin{to{--a:360deg}}
-:root{--cover-ratio:3/2;--gold:#d4af37;--gold2:#f3d77a;--navy:#0a1430;--blue:#2457c5;--red:#d1342f;--ink:#e8eefc;--mut:#9fb0d8;--line:#3a3115;--f1:"Bowlby One","Arial Black",Impact,sans-serif;--f2:"Nunito","Trebuchet MS",Verdana,sans-serif;color-scheme:dark;box-sizing:border-box}
+:root{--cover-ratio:3/2;--col-ratio:3/4;--gold:#d4af37;--gold2:#f3d77a;--navy:#0a1430;--blue:#2457c5;--red:#d1342f;--ink:#e8eefc;--mut:#9fb0d8;--line:#3a3115;--f1:"Bowlby One","Arial Black",Impact,sans-serif;--f2:"Nunito","Trebuchet MS",Verdana,sans-serif;color-scheme:dark;box-sizing:border-box}
 *,*::before,*::after{box-sizing:inherit}html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);font:1rem/1.6 var(--f2);background:radial-gradient(1100px 600px at 85% -10%,#10286e66,transparent),linear-gradient(180deg,#02040a,#071230 55%,#02040a) fixed;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
 .layout{display:grid;grid-template-columns:270px 1fr;min-height:100vh}.content{min-width:0}
@@ -77,3 +77,4 @@ footer{text-align:center;padding:1.6rem 1rem;margin-top:2rem;color:var(--mut);bo
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:1.2rem;margin:1rem 0 1.4rem}
 .vitem h3{margin:0 0 .5rem;font:1.05rem/1.3 var(--f1);color:var(--gold2)}
 .card .vp{border:0;border-radius:0;box-shadow:none}
+.card[data-kind=collection] .cover{aspect-ratio:var(--col-ratio,3/4)}
