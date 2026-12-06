@@ -1,6 +1,6 @@
 @property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
 @keyframes spin{to{--a:360deg}}
-:root{--gold:#d4af37;--gold2:#f3d77a;--navy:#0a1430;--blue:#2457c5;--red:#d1342f;--ink:#e8eefc;--mut:#9fb0d8;--line:#3a3115;--f1:"Bowlby One","Arial Black",Impact,sans-serif;--f2:"Nunito","Trebuchet MS",Verdana,sans-serif;color-scheme:dark;box-sizing:border-box}
+:root{--cover-ratio:3/2;--gold:#d4af37;--gold2:#f3d77a;--navy:#0a1430;--blue:#2457c5;--red:#d1342f;--ink:#e8eefc;--mut:#9fb0d8;--line:#3a3115;--f1:"Bowlby One","Arial Black",Impact,sans-serif;--f2:"Nunito","Trebuchet MS",Verdana,sans-serif;color-scheme:dark;box-sizing:border-box}
 *,*::before,*::after{box-sizing:inherit}html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);font:1rem/1.6 var(--f2);background:radial-gradient(1100px 600px at 85% -10%,#10286e66,transparent),linear-gradient(180deg,#02040a,#071230 55%,#02040a) fixed;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
 .layout{display:grid;grid-template-columns:270px 1fr;min-height:100vh}.content{min-width:0}
@@ -46,7 +46,7 @@ footer{text-align:center;padding:1.6rem 1rem;margin-top:2rem;color:var(--mut);bo
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}section::before,.card::after,figure::after{animation:none}#toast{transition:none}}
 .card .cover{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;margin-top:.7rem}
 .card .meta{font-size:.85rem}.card details img{width:100%;border-radius:8px;margin-top:.5rem}.card summary{cursor:pointer;color:var(--gold2);font-weight:800}
-.card .cover{aspect-ratio:3/4}.card .btn{align-self:flex-start}.flag a{text-decoration:none;font-size:1.3rem}
+.card .cover{aspect-ratio:var(--cover-ratio,3/2)}.card .btn{align-self:flex-start}.flag a{text-decoration:none;font-size:1.3rem}
 .chk{display:inline-flex;gap:.4rem;align-items:center;margin:.4rem .9rem .4rem 0;color:var(--ink);font-size:.95rem}.chk input{width:auto;margin:0}
 
 /* Banderas: México clásico (antiguo), moderno y moderno brillante */

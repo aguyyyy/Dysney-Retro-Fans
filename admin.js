@@ -71,7 +71,7 @@ function fillParent(){const f=F(),v=f.parent.value||PP;f.parent.innerHTML='<opti
 function applyParent(){const f=F(),p=LIST.find(c=>c.id===f.parent.value);if(p){f.cat.value=p.cat;fillSub();f.sub.value=p.sub||''}}
 let PP=new URLSearchParams(location.search).get('parent')||'';
 function draw(){$('#list').innerHTML=rows().map(c=>`<div class="item"><span>${esc(c.title.es||c.title.en)} <small>(${esc(KIND[c.kind]||'—')} · ${esc(UI.es['c_'+c.cat]||c.cat)}${c.sub?' › '+esc(subName(c.cat,c.sub,'es')):''}) ${flagsOf(c).map(k=>CONFIG.flags[k]).join('')}</small></span><span class="row"><button data-e="${esc(c.id)}">Editar</button><button data-m="${esc(c.id)}" data-d="-1">↑</button><button data-m="${esc(c.id)}" data-d="1">↓</button><button data-x="${esc(c.id)}">Borrar</button></span></div>`).join('')||'No hay entradas acá.'}
-async function run(fn,msg){try{say('#pubMsg','Guardando...',1);await GH.mutate(fn,msg);say('#pubMsg','Listo ✔ Se actualiza en la web en 1 o 2 minutos.',1);list()}catch(x){say('#pubMsg','Error: '+x.message)}}
+async function run(fn,msg){try{say('#listMsg','Guardando...',1);await GH.mutate(fn,msg);say('#listMsg','Listo ✔ Se actualiza en la web en 1 o 2 minutos (recargá con Ctrl + F5).',1);list()}catch(x){say('#listMsg','Error: '+x.message)}}
 function listClick(e){const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.e)return loadEdit(d.e);
   if(d.x){if(d.arm!=='1'){d.arm='1';b.textContent='¿Seguro?';return}return run(db=>{db.cards=db.cards.filter(c=>c.id!==d.x)},'Borrar entrada')}

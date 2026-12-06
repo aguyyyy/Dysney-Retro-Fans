@@ -18,7 +18,7 @@
 .poster::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,#000e)}
 .poster p,.poster .flags{position:relative;margin:0;padding:.3rem 1rem;justify-content:center;text-align:center;font-weight:800}.poster .flags{padding-bottom:1.1rem}
 .mini{display:flex;flex-direction:column;gap:.3rem;text-decoration:none;color:var(--ink);background:#0d1a3a;border:2px solid var(--line);border-radius:10px;overflow:hidden}.mini:hover{border-color:var(--gold)}
-.mini img{width:100%;aspect-ratio:3/4;object-fit:cover}.mini span{padding:0 .6rem}.mini span:last-child{padding-bottom:.6rem}
+.mini img{width:100%;aspect-ratio:var(--cover-ratio,3/2);object-fit:cover}.mini span{padding:0 .6rem}.mini span:last-child{padding-bottom:.6rem}
 
 .flags button.pb{display:flex;align-items:center;gap:.5rem;padding:.55rem .9rem;font-weight:800}
 .flags button.pb .fe{font-size:1.6rem}.flags button.pb b{display:grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--gold);color:#1a1405;font-size:.8rem;padding-left:.1rem}

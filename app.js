@@ -23,7 +23,7 @@ async function init(){
   $('#dFlags').innerHTML=E.map(([k,e])=>`<label class="chk"><input type="checkbox" value="${k}">${flagEl(k)} <small>${esc(t('fl_'+k))}</small></label>`).join('');
   $('#dVids').innerHTML=E.map(([k,e])=>`<input name="v_${k}" placeholder="${e} ${esc(t('fl_'+k))} · URL">`).join('');
   const f=$('#cardForm');f.cat.onchange=e=>fillSub(f,e.target.value,'');f.onsubmit=saveCard;
-  $('#memForm').onsubmit=sendMem;$('#cards').onclick=cardClick;seo();setLang(lang);
+  $('#memForm').onsubmit=sendMem;$('#cards').onclick=cardClick;$('#specialCards').onclick=cardClick;seo();setLang(lang);
 }
 function setLang(l){lang=l;put('dr_lang',l);document.documentElement.lang=l;
   $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$$('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));
