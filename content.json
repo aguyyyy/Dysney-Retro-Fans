@@ -2,7 +2,7 @@
   "cards": [
     {
       "id": "p1796580553010",
-      "cover": "images/posts/p1796580553010/cover1796581410957.jpg",
+      "cover": "images/posts/p1796580553010/cover1796589353819.jpg",
       "pages": [],
       "kind": "video",
       "cat": "specialtv",
@@ -21,7 +21,7 @@
       "origin": "Special TV: Christmas",
       "characters": "",
       "year": "1990",
-      "parent": "",
+      "parent": "parade-90s",
       "theme": "",
       "tags": [
         "Chiristmas"
