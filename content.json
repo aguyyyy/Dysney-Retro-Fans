@@ -183,6 +183,147 @@
       },
       "link": "",
       "video": ""
+    },
+    {
+      "id": "stv-valentine",
+      "kind": "collection",
+      "cat": "specialtv",
+      "sub": "",
+      "flags": [],
+      "title": {
+        "en": "Valentine TV",
+        "es": "Valentine TV"
+      },
+      "desc": {
+        "en": "",
+        "es": ""
+      },
+      "cover": "images/special/valentine.svg",
+      "theme": "valentine"
+    },
+    {
+      "id": "stv-halloween",
+      "kind": "collection",
+      "cat": "specialtv",
+      "sub": "",
+      "flags": [],
+      "title": {
+        "en": "Halloween",
+        "es": "Halloween"
+      },
+      "desc": {
+        "en": "",
+        "es": ""
+      },
+      "cover": "images/special/halloween.svg",
+      "theme": "halloween"
+    },
+    {
+      "id": "stv-parade",
+      "kind": "collection",
+      "cat": "specialtv",
+      "sub": "",
+      "flags": [],
+      "title": {
+        "en": "Disney Christmas Parade",
+        "es": "Disney Christmas Parade"
+      },
+      "desc": {
+        "en": "",
+        "es": ""
+      },
+      "cover": "images/special/parade.svg",
+      "theme": "xmas"
+    },
+    {
+      "id": "parade-80s",
+      "kind": "collection",
+      "cat": "specialtv",
+      "sub": "",
+      "flags": [],
+      "title": {
+        "en": "Parade · 80s",
+        "es": "Parade · Años 80"
+      },
+      "desc": {
+        "en": "",
+        "es": ""
+      },
+      "cover": "images/special/parade-80s.svg",
+      "theme": "xmas80",
+      "parent": "stv-parade"
+    },
+    {
+      "id": "parade-90s",
+      "kind": "collection",
+      "cat": "specialtv",
+      "sub": "",
+      "flags": [],
+      "title": {
+        "en": "Parade · 90s",
+        "es": "Parade · Años 90"
+      },
+      "desc": {
+        "en": "",
+        "es": ""
+      },
+      "cover": "images/special/parade-90s.svg",
+      "theme": "xmas90",
+      "parent": "stv-parade"
+    },
+    {
+      "id": "parade-00s",
+      "kind": "collection",
+      "cat": "specialtv",
+      "sub": "",
+      "flags": [],
+      "title": {
+        "en": "Parade · 2000s",
+        "es": "Parade · Años 2000"
+      },
+      "desc": {
+        "en": "",
+        "es": ""
+      },
+      "cover": "images/special/parade-00s.svg",
+      "theme": "xmas00",
+      "parent": "stv-parade"
+    },
+    {
+      "id": "parade-10s",
+      "kind": "collection",
+      "cat": "specialtv",
+      "sub": "",
+      "flags": [],
+      "title": {
+        "en": "Parade · 2010s",
+        "es": "Parade · Años 2010"
+      },
+      "desc": {
+        "en": "",
+        "es": ""
+      },
+      "cover": "images/special/parade-10s.svg",
+      "theme": "xmas10",
+      "parent": "stv-parade"
+    },
+    {
+      "id": "parade-20s",
+      "kind": "collection",
+      "cat": "specialtv",
+      "sub": "",
+      "flags": [],
+      "title": {
+        "en": "Parade · 2020s",
+        "es": "Parade · Años 2020"
+      },
+      "desc": {
+        "en": "",
+        "es": ""
+      },
+      "cover": "images/special/parade-20s.svg",
+      "theme": "xmas20",
+      "parent": "stv-parade"
     }
   ],
   "facts": [
