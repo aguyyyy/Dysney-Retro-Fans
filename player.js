@@ -10,7 +10,7 @@ function embedURL(u,auto){u=unwrap(u);let m;
   if(m=/drive\.google\.com\/file\/d\/([\w-]+)/.exec(u))return`<iframe src="https://drive.google.com/file/d/${m[1]}/preview" ${AL} allowfullscreen title="video"></iframe>`;
   if(m=/archive\.org\/(?:details|embed)\/([^\/?#]+)/.exec(u))return`<iframe src="https://archive.org/embed/${m[1]}" ${AL} allowfullscreen title="video"></iframe>`;
   if(m=/streamable\.com\/(?:e\/)?(\w+)/.exec(u))return`<iframe src="https://streamable.com/e/${m[1]}" ${AL} allowfullscreen title="video"></iframe>`;
-  if(/facebook\.com\/plugins\/(?:video|post)\.php/i.test(u))return`<iframe src="${esc(u)}" ${AL} allowfullscreen title="video"></iframe>`;
+  if(/facebook\.com\/plugins\/(?:video|post)\.php/i.test(u)){try{const x=new URL(u);x.searchParams.delete('height');x.searchParams.set('width','1280');if(auto)x.searchParams.set('autoplay','true');u=x.href}catch(e){}return`<iframe src="${esc(u)}" ${AL} allowfullscreen title="video"></iframe>`}
   if(/^https?:\/\/(?:[\w-]+\.)?(?:facebook\.com|fb\.watch|fb\.com)\//i.test(u))return`<iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u.replace(/^https?:\/\/(?:m|mbasic|web)\.facebook\.com/i,'https://www.facebook.com'))}&show_text=false&width=1280${auto?'&autoplay=true':''}" ${AL} allowfullscreen title="video"></iframe><a class="fbopen" href="${esc(u)}" target="_blank" rel="noopener">Facebook ↗</a>`;
   if(/dropbox\.com\//i.test(u))u=u.replace(/[?&]dl=0/,'').replace(/(\?|&)raw=1/,'')+(u.includes('?')?'&':'?')+'raw=1';
   return`<video src="${esc(u)}" controls playsinline ${auto?'autoplay':''} onerror="vfail(this)"></video>`}
