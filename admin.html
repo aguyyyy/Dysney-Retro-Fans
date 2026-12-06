@@ -18,10 +18,11 @@
 <option value="read">Lectura: carátula + imágenes (modo normal y webtoon)</option>
 <option value="video">Video: carátula + reproductor con banderas</option>
 <option value="collection">Subcategoría: carátula que lleva a una sección con más carátulas</option></select>
+<p id="kindHint" class="hint"></p>
 <label>Portada (JPG, PNG o WebP; se reduce automáticamente). Al modificar, solo elegila si querés reemplazarla.</label><input type="file" name="cover" accept="image/*">
 <div id="grpRead"><div id="exPages"></div><label>Imágenes del contenido. Elegí todas a la vez; se ordenan por nombre de archivo (ej. 01.jpg, 02.jpg...). Al modificar, se agregan al final.</label><input type="file" name="pages" accept="image/*" multiple></div>
-<label>Idiomas / banderas (marcá 1, 2, 3 o 4). En Video, cada bandera marcada pide la URL de su video.</label><div id="flagBox"></div>
-<div id="vidBox"></div>
+<div id="flagRow"><label>Idiomas / banderas (marcá 1, 2, 3 o 4)</label><div id="flagBox"></div></div>
+<div id="vidBox" hidden></div>
 <label>Título en inglés *</label><input name="title_en" required>
 <label>Título en español (si lo dejás vacío se usa el inglés)</label><input name="title_es">
 <div class="two"><div><label>Categoría (etiqueta dorada y barra lateral) *</label><select name="cat"></select></div>

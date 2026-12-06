@@ -7,20 +7,20 @@ const say=(id,m,ok)=>{const e=$(id);e.textContent=m;e.className=ok?'ok':'err'};
 const csv=s=>s.split(',').map(x=>x.trim()).filter(Boolean),hs=s=>s.split(/[\s,]+/).filter(Boolean),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const fchecked=()=>$$('#flagBox input:checked').map(i=>i.value);
 function fillSub(){const f=F(),v=f.sub.value;f.sub.innerHTML='<option value="">— Sin subcategoría —</option>'+(CONFIG.subs[f.cat.value]||[]).map(s=>`<option value="${s.id}">${esc(s.es||s.en)}</option>`).join('');f.sub.value=v;man()}
-const man=()=>{$('#manageBtn').disabled=!(F().kind.value==='collection'&&F().sub.value)};
-function vidUI(){const k=F().kind.value,on=fchecked();$$('#vidBox [data-k]').forEach(d=>d.hidden=!(k==='video'&&on.includes(d.dataset.k)))}
-function kindUI(){$('#grpRead').hidden=F().kind.value!=='read';vidUI();man()}
+const man=()=>{$('#manageBtn').disabled=!F().sub.value};
+const HINT={read:'Lectura: subí la portada y las imágenes. En la web se podrán leer en modo normal o webtoon.',video:'Video: subí la portada y, más abajo, pegá la URL del video de cada idioma. En la web se verá la portada con las banderas; al tocar una bandera se reproduce su video dentro de tu página.',collection:'Subcategoría: la portada abre una sección con más carátulas. Elegí la subcategoría más abajo; en cuanto la elijas se activa el botón para cargar material ahí.'};
+function kindUI(){const k=F().kind.value;$('#grpRead').hidden=k!=='read';$('#flagRow').hidden=k==='video';$('#vidBox').hidden=k!=='video';$('#kindHint').textContent=HINT[k]||'';man()}
 async function init(){
   try{UI=await (await fetch('i18n.json')).json()}catch(e){}
   const f=F(),E=Object.entries(CONFIG.flags),nm=k=>esc(UI.es['fl_'+k]||k);
   f.cat.innerHTML=CONFIG.categories.map(k=>`<option value="${k}">${esc(UI.es['c_'+k]||k)}</option>`).join('');
   $('#fCat').innerHTML='<option value="">Todas</option>'+f.cat.innerHTML;
   $('#flagBox').innerHTML=E.map(([k,e])=>`<label class="chk"><input type="checkbox" value="${k}"> ${e} ${nm(k)}</label>`).join('');
-  $('#vidBox').innerHTML=E.map(([k,e])=>`<div data-k="${k}" hidden><label>${e} URL del video (${nm(k)}). YouTube, Vimeo, Dailymotion, Google Drive, Archive.org o un .mp4 directo *</label><input data-v="${k}" placeholder="https://..."></div>`).join('');
+  $('#vidBox').innerHTML='<p class="hint">Pegá la URL del video para cada idioma que tengas y dejá vacíos los demás. Sirven enlaces de YouTube, Vimeo, Dailymotion, Google Drive, Archive.org o un .mp4 directo. Cada bandera con URL aparece sobre la portada y reproduce su video dentro de tu página.</p>'+E.map(([k,e])=>`<label>${e} URL del video (${nm(k)})</label><input data-v="${k}" placeholder="https://...">`).join('');
   if(G.owner===CONFIG.adminUser||G.token===CONFIG.adminPass)GH.save({owner:location.hostname.endsWith('github.io')?location.hostname.split('.')[0]:'',token:''});
   const g=$('#ghForm');['owner','repo','branch','token'].forEach(k=>g[k].value=G[k]||'');
   g.onsubmit=connect;$('#ghClear').onclick=()=>{GH.save({token:''});g.token.value='';say('#ghMsg','Token borrado de este dispositivo.',1);list()};
-  f.onsubmit=pub;f.kind.onchange=kindUI;f.cat.onchange=fillSub;f.sub.onchange=man;$('#flagBox').onchange=vidUI;
+  f.onsubmit=pub;f.kind.onchange=kindUI;f.cat.onchange=fillSub;f.sub.onchange=man;
   $('#manageBtn').onclick=()=>setCtx({cat:f.cat.value,sub:f.sub.value});$('#ctxOff').onclick=()=>setCtx(null);$('#editOff').onclick=cancelEdit;
   $('#fCat').onchange=draw;$('#list').onclick=listClick;$('#exPages').onclick=pagesClick;
   fillSub();kindUI();if(P.get('cat')&&P.get('sub'))setCtx({cat:P.get('cat'),sub:P.get('sub')});
@@ -37,13 +37,13 @@ function resetForm(){const f=F(),k=[f.kind.value,f.cat.value,f.sub.value];f.rese
 async function pub(e){e.preventDefault();const f=e.target,b=$('#saveBtn');
   if(!GH.ready())return say('#pubMsg','Primero guardá la conexión con GitHub (paso 1).');
   const kind=f.kind.value,fl=fchecked(),vids={};
-  if(kind==='video'){if(!fl.length)return say('#pubMsg','Marcá al menos una bandera.');fl.forEach(k=>{const v=$(`[data-v=${k}]`).value.trim();if(v)vids[k]=v});if(fl.some(k=>!vids[k]))return say('#pubMsg','Poné la URL de cada bandera marcada.')}
+  if(kind==='video'){Object.keys(CONFIG.flags).forEach(k=>{const v=$(`[data-v=${k}]`).value.trim();if(v)vids[k]=v});if(!Object.keys(vids).length)return say('#pubMsg','Pegá la URL del video de al menos una bandera.');if(Object.values(vids).some(v=>!/^https?:\/\//i.test(v)))return say('#pubMsg','Las URLs deben empezar con http:// o https://')}
   if(kind==='collection'&&!f.sub.value)return say('#pubMsg','Elegí la subcategoría a la que lleva esta portada.');
   const pg=[...f.pages.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
   if(kind==='read'&&!pg.length&&!exPages.length)return say('#pubMsg','Elegí al menos una imagen del contenido.');
   b.disabled=true;
   try{const id=editing||'p'+Date.now(),dir='images/posts/'+id+'/',t=f.title_en.value.trim(),st=Date.now();
-    const patch={kind,cat:f.cat.value,sub:f.sub.value,flags:fl,title:{en:t,es:f.title_es.value.trim()||t},desc:{en:f.desc_en.value.trim(),es:f.desc_es.value.trim()||f.desc_en.value.trim()},
+    const patch={kind,cat:f.cat.value,sub:f.sub.value,flags:kind==='video'?Object.keys(vids):fl,title:{en:t,es:f.title_es.value.trim()||t},desc:{en:f.desc_en.value.trim(),es:f.desc_es.value.trim()||f.desc_en.value.trim()},
       origin:f.origin.value.trim(),characters:f.characters.value.trim(),year:f.year.value.trim(),tags:csv(f.tags.value),hashtags:hs(f.hashtags.value),link:f.link.value.trim(),videos:vids};
     if(f.cover.files[0]){say('#pubMsg','Subiendo portada...',1);patch.cover=dir+'cover'+st+'.jpg';await GH.put(patch.cover,await GH.shrink(f.cover.files[0],900),'Portada: '+t);await wait(700)}
     if(kind==='read'){const np=[];for(let i=0;i<pg.length;i++){say('#pubMsg',`Subiendo imagen ${i+1} de ${pg.length}...`,1);const p=dir+'p'+st+'_'+String(i+1).padStart(3,'0')+'.jpg';await GH.put(p,await GH.shrink(pg[i],1400),'Imagen: '+t);np.push(p);await wait(700)}patch.pages=[...exPages,...np]}
