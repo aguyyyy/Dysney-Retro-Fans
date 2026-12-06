@@ -64,34 +64,6 @@
       }
     },
     {
-      "id": "p1796515167071",
-      "cover": "images/posts/p1796515167071/cover1796515167071.jpg",
-      "pages": [
-        "images/posts/p1796515167071/p1796515167071_001.jpg"
-      ],
-      "kind": "read",
-      "cat": "movies",
-      "sub": "live",
-      "flags": [
-        "us"
-      ],
-      "title": {
-        "en": "Disney Parade",
-        "es": "Disney Parade"
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      },
-      "origin": "Parade",
-      "characters": "",
-      "year": "1997",
-      "tags": [],
-      "hashtags": [],
-      "link": "https://www.youtube.com/watch?v=qZbPg2mVzsE",
-      "videos": {}
-    },
-    {
       "id": "c1",
       "cat": "movies",
       "sub": "",
