@@ -47,17 +47,13 @@ function render(){
 const randFact=()=>{const f=DB.facts[Math.random()*DB.facts.length|0];$('#rand').textContent=f?tr(f):''};
 const lk=c=>['read','video','collection'].includes(c.kind)?`ver.html?id=${encodeURIComponent(c.id)}`:'';
 const cover=c=>{if(!c.cover)return'';const im=`<img class="cover" loading="lazy" src="${esc(c.cover)}" alt="${esc(tr(c.title))}">`;return lk(c)?`<a href="${lk(c)}">${im}</a>`:im};
-const goBtn=c=>lk(c)?`<a class="btn" href="${lk(c)}">${esc(t(c.kind==='read'?'read':c.kind==='video'?'watch':'open'))}</a>`:'';
+const goBtn=c=>lk(c)?`<a class="btn" href="${lk(c)}">${esc(t('view'))}</a>`:'';
 const flagsHTML=c=>{const ks=flagsOf(c);return ks.length?`<span class="flag">${ks.map(k=>c.kind==='video'?`<a href="${lk(c)}&f=${k}" title="${esc(t('fl_'+k))}">${flagEl(k)}</a>`:`<span title="${esc(t('fl_'+k))}">${flagEl(k)}</span>`).join(' ')}</span>`:''};
 const extra=c=>{const m=[c.year,c.sub?subName(c.cat,c.sub,lang):'',c.origin,c.characters,(c.tags||[]).join(', ')].filter(Boolean).join(' · ');return m?`<p class="meta">${esc(m)}</p>`:''};
 function seo(){const k=[...new Set(DB.cards.flatMap(c=>c.hashtags||[]))].join(', ');let m=$('meta[name=keywords]');if(!m){m=document.createElement('meta');m.name='keywords';document.head.appendChild(m)}m.content=k}
 function card(c){const id=esc(c.id),url=encodeURIComponent(location.href.split('#')[0].split('?')[0]+'#'+c.id),tx=encodeURIComponent(tr(c.title)+' | Dysney Retro Fans');
-  return `<article class="card" id="${id}" data-kind="${esc(c.kind||'')}" data-cat="${esc(c.cat)}" data-catl="${esc(t('c_'+c.cat))}">${cover(c)}<div class="body">${flagsHTML(c)}<h3>${esc(tr(c.title))}</h3><p>${esc(tr(c.desc))}</p>${extra(c)}
-  ${goBtn(c)}${c.link?`<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(t('open'))}</a>`:''}
-  <div class="share"><button class="like ${likes[c.id]?'on':''}" data-like="${id}" aria-label="like">♥</button>
-  <a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=${url}&text=${tx}">X</a>
-  <a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${url}">Facebook</a>
-  <a target="_blank" rel="noopener" href="https://www.reddit.com/submit?url=${url}&title=${tx}">Reddit</a></div>
+  return `<article class="card" id="${id}" data-kind="${esc(c.kind||'')}" data-cat="${esc(c.cat)}" data-catl="${esc(t('c_'+c.cat))}">${cover(c)}<div class="body">${flagsHTML(c)}<h3>${esc(tr(c.title))}</h3>
+  ${goBtn(c)}
   <div class="row admin-only"><button data-up="${id}">↑</button><button data-down="${id}">↓</button><button data-edit="${id}">${esc(t('edit'))}</button><button data-del="${id}">${esc(armed===c.id?t('sure'):t('del'))}</button><a class="btn" href="admin.html?edit=${id}">${esc(t('imgs'))}</a></div></div></article>`}
 /* Modo edición dentro de la página (guarda en GitHub con el token del panel) */
 function toggleEdit(){admin=!admin;armed=null;document.body.classList.toggle('admin',admin);$('.adminbar').hidden=!admin;$('#editBtn').classList.toggle('on',admin);render()}

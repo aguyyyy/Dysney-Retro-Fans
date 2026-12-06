@@ -26,7 +26,7 @@ async function mvKid(id,dir,del){if(!GH.ready())return alert(t('needgh'));const 
 function collectionHTML(){const it=kidsOf(),ad=isAdm();
   const add=ad?`<p><a class="btn" href="admin.html?parent=${encodeURIComponent(C.id)}">➕ ${esc(t('addhere'))}</a></p>`:'';
   const ctl=c=>ad?`<span class="row kctl"><button data-mv="${esc(c.id)}" data-d="-1">↑</button><button data-mv="${esc(c.id)}" data-d="1">↓</button><button data-edit="${esc(c.id)}">✎</button><button data-rm="${esc(c.id)}">🗑</button></span>`:'';
-  return`<section>${add}<div class="grid small">${it.map(c=>`<div class="kid"><a class="mini" href="ver.html?id=${encodeURIComponent(c.id)}">${c.cover?`<img loading="lazy" src="${esc(c.cover)}" alt="">`:''}<span><b>${esc(tr(c.title))}</b></span><span>${flagsOf(c).map(k=>CONFIG.flags[k]).join(' ')}</span></a>${ctl(c)}</div>`).join('')||`<p>${esc(t('noitems'))}</p>`}</div></section>`}
+  return`<section>${add}<div class="grid small">${it.map(c=>`<div class="kid"><a class="mini" href="ver.html?id=${encodeURIComponent(c.id)}">${c.cover?`<img loading="lazy" src="${esc(c.cover)}" alt="">`:''}<span><b>${esc(tr(c.title))}</b></span><span>${flagsOf(c).map(flagEl).join(' ')}</span><span class="btn">${esc(t('view'))}</span></a>${ctl(c)}</div>`).join('')||`<p>${esc(t('noitems'))}</p>`}</div></section>`}
 function endBlock(){const u=encodeURIComponent(location.href.split('#')[0]),x=encodeURIComponent(tr(C.title)+' | Dysney Retro Fans');
   return`<div class="end"><div class="share"><button class="like ${likes[C.id]?'on':''}" id="likeBtn">♥ ${esc(t('like'))}</button><span>${esc(t('share'))}:</span>
   <a class="btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=${u}&text=${x}">X</a>
@@ -43,7 +43,7 @@ function draw(){const A=$('#app');document.documentElement.lang=lang;
   document.title=tr(C.title)+' | Dysney Retro Fans';$('#ttl').textContent=tr(C.title);
   const m=[C.year,C.sub?subName(C.cat,C.sub,lang):'',C.origin,C.characters,(C.tags||[]).join(', ')].filter(Boolean).join(' · '),rd=C.kind==='read',vd=C.kind==='video';pages=C.pages||[];
   $('#modes').hidden=!rd;$$('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
-  const det=`<div><h1>${esc(tr(C.title))}</h1><p>${flagsOf(C).map(k=>CONFIG.flags[k]).join(' ')}</p>${m?`<p class="meta">${esc(m)}</p>`:''}<p>${esc(tr(C.desc))}</p></div>`;
+  const det=`<div><h1>${esc(tr(C.title))}</h1><p>${flagsOf(C).map(k=>CONFIG.flags[k]).join(' ')}</p>${m?`<p class="meta">${esc(m)}</p>`:''}<p>${esc(tr(C.desc))}</p>${C.link?`<p><a class="btn" href="${esc(C.link)}" target="_blank" rel="noopener noreferrer">${esc(t('source'))} ↗</a></p>`:''}</div>`;
   let body;
   if(vd)body=`<section class="vlayout"><div class="vleft">${vpHTML(C,playing?fl:null)||`<p>${esc(t('novid'))}</p>`}</div><div class="vright">${det}</div></section>${endBlock()}`;
   else{const info=`<section class="info">${C.cover?`<img src="${esc(C.cover)}" alt="${esc(tr(C.title))}">`:''}${det}</section>`;
