@@ -16,7 +16,7 @@ async function init(){
   f.cat.innerHTML=CONFIG.categories.map(k=>`<option value="${k}">${esc(UI.es['c_'+k]||k)}</option>`).join('');
   $('#fCat').innerHTML='<option value="">Todas</option>'+f.cat.innerHTML;
   $('#flagBox').innerHTML=E.map(([k,e])=>`<label class="chk"><input type="checkbox" value="${k}"> ${e} ${nm(k)}</label>`).join('');
-  $('#vidBox').innerHTML='<p class="hint">Pegá la URL del video para cada idioma que tengas y dejá vacíos los demás. Sirven enlaces de YouTube, Vimeo, Dailymotion, Google Drive, Archive.org o un .mp4 directo. Cada bandera con URL aparece sobre la portada y reproduce su video dentro de tu página.</p>'+E.map(([k,e])=>`<label>${e} URL del video (${nm(k)})</label><input data-v="${k}" placeholder="https://...">`).join('');
+  $('#vidBox').innerHTML='<p class="hint">Pegá solo la URL del video en cada botón que quieras usar y dejá vacíos los demás (si pegás un código embed, se toma la URL sola). Sirve cualquier enlace: YouTube, Vimeo, Dailymotion, Facebook, Streamable, Google Drive, Dropbox, Archive.org o un archivo de video directo (.mp4, .webm). Cada botón es una bandera con play, tiene su propia URL y reproduce su video dentro de tu página.</p>'+E.map(([k,e])=>`<label>${e} ${nm(k)} · URL del video</label><input data-v="${k}" placeholder="https://...">`).join('');
   if(G.owner===CONFIG.adminUser||G.token===CONFIG.adminPass)GH.save({owner:location.hostname.endsWith('github.io')?location.hostname.split('.')[0]:'',token:''});
   const g=$('#ghForm');['owner','repo','branch','token'].forEach(k=>g[k].value=G[k]||'');
   g.onsubmit=connect;$('#ghClear').onclick=()=>{GH.save({token:''});g.token.value='';say('#ghMsg','Token borrado de este dispositivo.',1);list()};
@@ -37,7 +37,7 @@ function resetForm(){const f=F(),k=[f.kind.value,f.cat.value,f.sub.value];f.rese
 async function pub(e){e.preventDefault();const f=e.target,b=$('#saveBtn');
   if(!GH.ready())return say('#pubMsg','Primero guardá la conexión con GitHub (paso 1).');
   const kind=f.kind.value,fl=fchecked(),vids={};
-  if(kind==='video'){Object.keys(CONFIG.flags).forEach(k=>{const v=$(`[data-v=${k}]`).value.trim();if(v)vids[k]=v});if(!Object.keys(vids).length)return say('#pubMsg','Pegá la URL del video de al menos una bandera.');if(Object.values(vids).some(v=>!/^https?:\/\//i.test(v)))return say('#pubMsg','Las URLs deben empezar con http:// o https://')}
+  if(kind==='video'){Object.keys(CONFIG.flags).forEach(k=>{const v=unwrap($(`[data-v=${k}]`).value);if(v)vids[k]=v});if(!Object.keys(vids).length)return say('#pubMsg','Pegá la URL del video de al menos una bandera.');if(Object.values(vids).some(v=>!/^https?:\/\//i.test(v)))return say('#pubMsg','Las URLs deben empezar con http:// o https://')}
   if(kind==='collection'&&!f.sub.value)return say('#pubMsg','Elegí la subcategoría a la que lleva esta portada.');
   const pg=[...f.pages.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
   if(kind==='read'&&!pg.length&&!exPages.length)return say('#pubMsg','Elegí al menos una imagen del contenido.');

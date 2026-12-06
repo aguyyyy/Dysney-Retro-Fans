@@ -6,7 +6,7 @@ const CONFIG={
   email:"tucorreo@ejemplo.com",
   facebook:"https://facebook.com/",
   instagram:"https://instagram.com/",
-  flags:{us:"🇺🇸",mx:"🇲🇽",ar:"🇦🇷",es:"🇪🇸"},
+  flags:{us:"🇺🇸",mx:"🇲🇽",mx2:"🇲🇽",mx3:"🇲🇽",ar:"🇦🇷",es:"🇪🇸"},   // mx = México clásico (antiguo), mx2 = México moderno, mx3 = México moderno brillante
   // Comentarios (giscus): completá estos 4 datos tras configurarlo en https://giscus.app. Si quedan vacíos, no se muestran comentarios.
   giscus:{repo:"",repoId:"",category:"",categoryId:""},
   categories:["movies","series","songs","characters","shorts"],
@@ -18,4 +18,6 @@ const CONFIG={
 };
 /* Lo de abajo no hace falta tocarlo */
 const flagsOf=c=>c.flags||(c.lang==='en'?['us']:c.lang==='es'?['mx','ar','es']:c.lang==='mix'?['us','mx','ar','es']:[]);
+const flagEl=k=>`<span class="fe fe-${k}">${CONFIG.flags[k]}</span>`;
+const unwrap=s=>{s=String(s||'').trim();const m=/<iframe[^>]*\ssrc=["']([^"']+)/i.exec(s);if(m)s=m[1].trim();return s.startsWith('//')?'https:'+s:s};
 const subName=(cat,id,l)=>{const s=(CONFIG.subs[cat]||[]).find(x=>x.id===id);return s?(s[l]||s.en):id};

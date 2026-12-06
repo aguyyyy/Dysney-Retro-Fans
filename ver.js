@@ -14,17 +14,22 @@ async function init(){
   lbInit();draw();
 }
 const AL='allow="autoplay; fullscreen; picture-in-picture"';
-function embedURL(u,auto){let m;
-  if(m=/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/.exec(u))return`<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0${auto?'&autoplay=1':''}" ${AL} allowfullscreen title="video"></iframe>`;
+function vfail(v){const u=v.getAttribute('src')||'';const p=v.parentNode;
+  p.innerHTML=`<iframe src="${esc(u)}" ${AL} allowfullscreen title="video"></iframe><p class="vfail">${esc(t('fail'))} <a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(t('openorig'))}</a></p>`}
+function embedURL(u,auto){u=unwrap(u);let m;
+  if(m=/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/.exec(u))return`<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0${auto?'&autoplay=1':''}" ${AL} allowfullscreen title="video"></iframe>`;
   if(m=/vimeo\.com\/(?:video\/)?(\d+)/.exec(u))return`<iframe src="https://player.vimeo.com/video/${m[1]}${auto?'?autoplay=1':''}" ${AL} allowfullscreen title="video"></iframe>`;
   if(m=/(?:dailymotion\.com\/video\/|dai\.ly\/)(\w+)/.exec(u))return`<iframe src="https://www.dailymotion.com/embed/video/${m[1]}${auto?'?autoplay=1':''}" ${AL} allowfullscreen title="video"></iframe>`;
   if(m=/drive\.google\.com\/file\/d\/([\w-]+)/.exec(u))return`<iframe src="https://drive.google.com/file/d/${m[1]}/preview" ${AL} allowfullscreen title="video"></iframe>`;
   if(m=/archive\.org\/(?:details|embed)\/([^\/?#]+)/.exec(u))return`<iframe src="https://archive.org/embed/${m[1]}" ${AL} allowfullscreen title="video"></iframe>`;
-  if(/\.(mp4|webm|ogg)(\?|$)/i.test(u))return`<video src="${esc(u)}" controls playsinline ${auto?'autoplay':''}></video>`;
-  return`<p style="padding:1rem"><a class="btn" href="${esc(u)}" target="_blank" rel="noopener">▶ ${esc(t('watch'))}</a></p>`}
+  if(m=/streamable\.com\/(?:e\/)?(\w+)/.exec(u))return`<iframe src="https://streamable.com/e/${m[1]}" ${AL} allowfullscreen title="video"></iframe>`;
+  if(/facebook\.com\/(?:watch|.+\/videos\/|reel\/)|fb\.watch\//i.test(u))return`<iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u)}&show_text=false${auto?'&autoplay=true':''}" ${AL} allowfullscreen title="video"></iframe>`;
+  if(/dropbox\.com\//i.test(u))u=u.replace(/[?&]dl=0/,'').replace(/(\?|&)raw=1/,'')+(u.includes('?')?'&':'?')+'raw=1';
+  /* Cualquier otra URL: se intenta como archivo de video directo; si no se puede, se prueba como página incrustada y se ofrece abrir el enlace */
+  return`<video src="${esc(u)}" controls playsinline ${auto?'autoplay':''} onerror="vfail(this)"></video>`}
 function playerHTML(){const ks=Object.keys(CONFIG.flags).filter(k=>C.videos&&C.videos[k]);
   if(!ks.length)return`<section><p>${esc(t('novid'))}</p></section>`;
-  const btns=ks.map(k=>`<button data-f="${k}" class="${playing&&k===fl?'on':''}">${CONFIG.flags[k]} ${esc(t('fl_'+k))}</button>`).join('');
+  const btns=ks.map(k=>`<button data-f="${k}" class="pb ${playing&&k===fl?'on':''}" aria-label="${esc(t('fl_'+k))}">${flagEl(k)}<span>${esc(t('fl_'+k))}</span><b>▶</b></button>`).join('');
   if(playing&&ks.includes(fl))return`<section><div class="player">${embedURL(C.videos[fl],true)}</div><div class="flags" style="margin-top:.9rem">${btns}</div></section>`;
   return`<section><div class="poster"${C.cover?` style="background-image:url('${esc(C.cover)}')"`:''}><p>${esc(t('pick'))}</p><div class="flags">${btns}</div></div></section>`}
 function collectionHTML(){const it=ALL.filter(c=>c.id!==C.id&&c.cat===C.cat&&c.sub===C.sub&&c.kind!=='collection'),ad=isAdm();
