@@ -124,18 +124,31 @@
     {
       "id": "c1",
       "cat": "movies",
-      "sub": "",
-      "lang": "mix",
+      "sub": "video",
       "title": {
         "en": "Snow White and the Seven Dwarfs (1937)",
         "es": "Blancanieves y los siete enanitos (1937)"
       },
       "desc": {
-        "en": "Disney’s first full-length animated feature.",
-        "es": "El primer largometraje animado de Disney."
+        "en": "Lady and the Tramp (1955) - Original version cinema",
+        "es": "Lady and the Tramp (1955) - Original version cinema"
       },
       "link": "",
-      "video": ""
+      "video": "",
+      "kind": "video",
+      "flags": [
+        "mx"
+      ],
+      "origin": "",
+      "characters": "",
+      "year": "",
+      "parent": "",
+      "theme": "",
+      "tags": [],
+      "hashtags": [],
+      "videos": {
+        "mx": "https://archive.org/details/la-dama-y-el-vagabundo-doblaje-1955"
+      }
     },
     {
       "id": "c2",
