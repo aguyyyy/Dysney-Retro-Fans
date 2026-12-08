@@ -37,6 +37,16 @@
 <label>Fuente del video: enlace de donde lo sacaste (opcional; aparece como botón dentro del contenido)</label><input name="link" placeholder="https://...">
 <label>Descripción en inglés</label><textarea name="desc_en" rows="4"></textarea>
 <label>Descripción en español (si la dejás vacía se usa la inglesa)</label><textarea name="desc_es" rows="4"></textarea>
+<div id="grpVideo"><h3 class="sub">Galería del video (debajo del reproductor)</h3>
+<div id="exGal"></div><label>Imágenes de la galería. Elegí todas a la vez; se ordenan por nombre de archivo. Al modificar, se agregan al final. Debajo del video se ven las primeras y el botón azul «Ver más» lleva a todas.</label><input type="file" name="gallery" accept="image/*" multiple>
+<h3 class="sub">Más versiones / bloques en esta misma sección</h3>
+<p class="hint">Lo de arriba es el <b>bloque 1</b>. Si hay otra versión del mismo contenido (no es cuestión de idioma), agregá otro bloque: cada uno tiene su portada, sus banderas con URL, su texto y su propia galería.</p>
+<div id="blocks"></div><p><button type="button" id="addBlock">➕ Agregar otro bloque (video, imágenes y texto)</button></p>
+<h3 class="sub">Sección «Ver más»</h3>
+<p class="hint">Es la sección a la que lleva el botón azul: muestra todas las imágenes de los bloques, estos datos extra y miniaturas de otros videos de la página.</p>
+<label>Más datos en inglés (opcional)</label><textarea name="more_en" rows="3"></textarea>
+<label>Más datos en español (opcional; si queda vacío se usa el inglés)</label><textarea name="more_es" rows="3"></textarea>
+<label>Videos relacionados (opcional). Mantené Ctrl (o Cmd) para elegir varios. Si no elegís ninguno, se muestran automáticamente los de la misma sección.</label><select name="related" multiple size="6"></select></div>
 <p><button id="saveBtn">Publicar</button></p><p id="pubMsg" aria-live="polite"></p></form></section>
 <section><h2>2b · Editar subcategorías</h2>
 <p class="hint">Agregá, renombrá o borrá las subcategorías de cada categoría. Los cambios se guardan en <b>content.json</b> (necesitás la conexión del paso 1). No se puede borrar una subcategoría que todavía tenga entradas.</p>

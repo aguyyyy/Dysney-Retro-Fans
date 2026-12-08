@@ -45,7 +45,7 @@ function draw(){const A=$('#app');document.documentElement.lang=lang;
   $('#modes').hidden=!rd;$$('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
   const det=`<div><h1>${esc(tr(C.title))}</h1><p>${flagsOf(C).map(k=>CONFIG.flags[k]).join(' ')}</p>${m?`<p class="meta">${esc(m)}</p>`:''}<p>${esc(tr(C.desc))}</p>${C.link?`<p><a class="btn" href="${esc(C.link)}" target="_blank" rel="noopener noreferrer">${esc(t('source'))} ↗</a></p>`:''}</div>`;
   let body;
-  if(vd)body=`<section class="vlayout"><div class="vleft">${vpHTML(C,playing?fl:null)||`<p>${esc(t('novid'))}</p>`}</div><div class="vright">${det}</div></section>${endBlock()}`;
+  if(vd)body=videoBody(det)+endBlock();
   else{const info=`<section class="info">${C.cover?`<img src="${esc(C.cover)}" alt="${esc(tr(C.title))}">`:''}${det}</section>`;
     if(C.kind==='collection')body=info+collectionHTML();
     else if(mode==='web')body=info+`<div class="webtoon">${pages.map((p,i)=>`<img loading="lazy" src="${esc(p)}" alt="${i+1}">`).join('')}</div>`+endBlock();
@@ -54,10 +54,28 @@ function draw(){const A=$('#app');document.documentElement.lang=lang;
   document.body.className=document.body.className.replace(/\btheme-\S+/g,'').trim()+(themeOf(C)?' theme-'+themeOf(C):'');
   $$('[data-mv]').forEach(b=>b.onclick=()=>mvKid(b.dataset.mv,+b.dataset.d));$$('[data-rm]').forEach(b=>b.onclick=()=>mvKid(b.dataset.rm,0,true));
   $$('.pages img').forEach(i=>i.onclick=()=>openLB(+i.dataset.n));
+  $$('[data-gk]').forEach(i=>i.onclick=()=>{pages=i.dataset.gk==='all'?ALLG:GALS[+i.dataset.gk];openLB(+i.dataset.n)});
     $$('[data-edit]').forEach(s=>s.onclick=e=>{e.preventDefault();location.href='admin.html?edit='+encodeURIComponent(s.dataset.edit)});
   const lb2=$('#likeBtn');if(lb2)lb2.onclick=e=>{likes[C.id]=!likes[C.id];put('dr_likes',JSON.stringify(likes));e.target.classList.toggle('on',likes[C.id])};
   if($('#comments'))comments();
 }
+/* Video con varios bloques (versiones), galería debajo de cada video y sección «Ver más» */
+let GALS=[],ALLG=[];
+const relOf=()=>{let r=(C.related||[]).map(id=>ALL.find(x=>x.id===id)).filter(Boolean);
+  if(!r.length)r=ALL.filter(c=>c.kind==='video'&&c.id!==C.id&&(C.parent?c.parent===C.parent:(!c.parent&&C.sub&&c.cat===C.cat&&c.sub===C.sub)));return r.slice(0,12)};
+function videoBody(det){
+  const BL=[{label:C.title,gallery:C.gallery||[]},...(C.blocks||[])];GALS=BL.map(b=>b.gallery||[]);ALLG=[].concat(...GALS);
+  const rel=relOf(),more=tr(C.more),hasMore=!!(ALLG.length||more||rel.length),lbl=(b,i)=>tr(b.label)||t('version')+' '+(i+1);
+  const strip=i=>{const g=GALS[i];return(g.length?`<div class="gstrip">${g.slice(0,6).map((p,j)=>`<img loading="lazy" data-gk="${i}" data-n="${j}" src="${esc(p)}" alt="">`).join('')}</div>`:'')+(hasMore?`<p class="gmore"><a class="btn blue" href="#vermas">${esc(t('seemore'))}</a></p>`:'')};
+  const blocks=BL.map((b,i)=>{
+    if(i===0)return`<section class="vlayout vblock"><div class="vleft">${vpHTML(C,playing?fl:null)||`<p>${esc(t('novid'))}</p>`}${strip(0)}</div><div class="vright">${det}</div></section>`;
+    const v=b.videos||{},ps={id:C.id+'__b'+i,kind:'video',cover:b.cover||C.cover,videos:v,flags:b.flags||Object.keys(v)};
+    return`<section class="vlayout vblock"><div class="vleft">${vpHTML(ps,null)||`<p>${esc(t('novid'))}</p>`}${strip(i)}</div><div class="vright"><div><h2 class="vh">${esc(lbl(b,i))}</h2><p>${flagsOf(ps).map(k=>CONFIG.flags[k]).join(' ')}</p><p>${esc(tr(b.desc))}</p></div></div></section>`}).join('');
+  if(!hasMore)return blocks;
+  let off=0;const gal=BL.map((b,i)=>{const g=GALS[i];if(!g.length)return'';const o=off;off+=g.length;
+    return(BL.length>1?`<h3>${esc(lbl(b,i))}</h3>`:'')+`<div class="gall">${g.map((p,j)=>`<img loading="lazy" data-gk="all" data-n="${o+j}" src="${esc(p)}" alt="">`).join('')}</div>`}).join('');
+  const vids=rel.length?`<h3>${esc(t('morevids'))}</h3><div class="grid small">${rel.map(c=>`<a class="mini vthumb" href="ver.html?id=${encodeURIComponent(c.id)}">${c.cover?`<img loading="lazy" src="${esc(c.cover)}" alt="">`:''}<span><b>${esc(tr(c.title))}</b></span><span class="btn">${esc(t('view'))}</span></a>`).join('')}</div>`:'';
+  return blocks+`<section class="vermas" id="vermas"><h2>${esc(t('moretitle'))}</h2>${more?`<p>${esc(more)}</p>`:''}${gal}${vids}</section>`}
 /* Visor a pantalla completa */
 const lb=$('#lb'),im=$('#lbImg'),apply=()=>im.style.transform=`translate(-50%,-50%) translate(${X}px,${Y}px) scale(${Z})`;
 function show(i){if(!pages.length)return;cur=(i+pages.length)%pages.length;Z=1;X=Y=0;im.src=pages[cur];apply();$('#lbCount').textContent=`${cur+1} / ${pages.length}`}

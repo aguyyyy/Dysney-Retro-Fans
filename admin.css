@@ -9,3 +9,7 @@ button[disabled]{opacity:.5;cursor:wait}
 #manageBtn{margin-top:.6rem}#manageBtn[disabled]{cursor:not-allowed}
 .secret{-webkit-text-security:disc;text-security:disc}
 .frow{margin:.35rem 0}.frow input[data-v]{width:100%;margin:.15rem 0 .5rem}
+
+h3.sub{font:1.05rem var(--f1);color:var(--gold2);margin:1.6rem 0 .3rem;padding-top:.8rem;border-top:2px solid var(--line)}
+.blk{border:2px solid var(--gold);border-radius:12px;padding:.4rem 1rem 1rem;margin:1rem 0;background:#081230}
+.blk>.bhead{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}.blk>.bhead b{color:var(--gold2)}

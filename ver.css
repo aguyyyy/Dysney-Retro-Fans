@@ -38,3 +38,13 @@ section.vlayout{width:min(1500px,calc(100% - 2rem));padding:1.2rem;grid-template
 @media(max-width:820px){section.vlayout{grid-template-columns:1fr}}
 .mini .btn{align-self:flex-start;margin:.2rem .6rem .6rem;padding:.3rem .9rem;font-size:.8rem}
 .mini.col img{aspect-ratio:var(--col-ratio,3/4)}
+
+.btn.blue{background:linear-gradient(180deg,#4a8dff,#1e5fe0);color:#fff;border-color:#0f3a94}
+.gstrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.5rem;margin-top:.8rem}
+.gstrip img,.gall img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;border:2px solid var(--line);cursor:zoom-in;display:block}.gstrip img:hover,.gall img:hover{border-color:var(--gold)}
+.gmore{margin:.8rem 0 0}.vblock+.vblock{margin-top:1rem}
+.vright h2.vh{font:1.3rem/1.2 var(--f1);color:var(--gold2);margin:0 0 .4rem;border:0;padding:0}.vright h2.vh::after{display:none}
+.vermas{width:min(1500px,calc(100% - 2rem));scroll-margin-top:4.5rem}
+.vermas h3{font:1.1rem var(--f1);color:var(--gold2);margin:1.2rem 0 .5rem}
+.gall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem}
+.vthumb{position:relative;display:block}.vthumb::after{content:"▶";position:absolute;right:.5rem;top:.5rem;width:1.8rem;height:1.8rem;display:grid;place-items:center;border-radius:50%;background:#000a;color:var(--gold2);font-size:.8rem}

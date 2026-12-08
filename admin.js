@@ -2,7 +2,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 try{if(sessionStorage.getItem('dr_admin')!=='1')location.replace('index.html')}catch(e){}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const G=GH.G,P=new URLSearchParams(location.search),F=()=>$('#pubForm'),KIND={read:'Lectura',video:'Video',collection:'Subcategoría'};
-let UI={es:{}},LIST=[],editing=null,exPages=[],ctx=null;
+let UI={es:{}},LIST=[],editing=null,exPages=[],exGal=[],ctx=null;
 const say=(id,m,ok)=>{const e=$(id);e.textContent=m;e.className=ok?'ok':'err'};
 const csv=s=>s.split(',').map(x=>x.trim()).filter(Boolean),hs=s=>s.split(/[\s,]+/).filter(Boolean),wait=ms=>new Promise(r=>setTimeout(r,ms));
 const fchecked=()=>$$('#flagBox input:checked').map(i=>i.value);
@@ -10,7 +10,7 @@ function fillSub(){const f=F(),v=f.sub.value;f.sub.innerHTML='<option value="">�
 const man=()=>{const b=$('#manageBtn');b.disabled=false;b.textContent=F().sub.value?'Gestionar material de esta subcategoría':'Gestionar material de una subcategoría (elegí una arriba)'};
 const HINT={read:'Lectura: subí la portada y las imágenes. En la web se podrán leer en modo normal o webtoon.',video:'Video: subí la imagen del reproductor (portada) y marcá las banderas que uses; al marcar cada una aparece su URL. En la web se verá la portada con las banderas en el centro como botones de play: al tocar una, se reproduce su video ahí mismo, en tu página.',collection:'Subcategoría: la portada abre una sección con más carátulas. Elegí la subcategoría más abajo; en cuanto la elijas se activa el botón para cargar material ahí.'};
 function flagUI(){const v=F().kind.value==='video';$$('#flagBox .frow').forEach(r=>{r.querySelector('[data-v]').hidden=!(v&&r.querySelector('input[type=checkbox]').checked)})}
-function kindUI(){const k=F().kind.value;$('#grpRead').hidden=k!=='read';flagUI();$('#kindHint').textContent=HINT[k]||'';man()}
+function kindUI(){const k=F().kind.value;$('#grpRead').hidden=k!=='read';$('#grpVideo').hidden=k!=='video';flagUI();$('#kindHint').textContent=HINT[k]||'';man()}
 async function init(){
   try{UI=await (await fetch('i18n.json')).json()}catch(e){}
   const f=F(),E=Object.entries(CONFIG.flags),nm=k=>esc(UI.es['fl_'+k]||k);
@@ -22,6 +22,7 @@ async function init(){
   g.onsubmit=connect;$('#ghClear').onclick=()=>{GH.save({token:''});g.token.value='';say('#ghMsg','Token borrado de este dispositivo.',1);list()};
   f.onsubmit=pub;f.kind.onchange=kindUI;f.cat.onchange=fillSub;f.sub.onchange=man;
   $('#manageBtn').onclick=()=>{if(!f.sub.value)return say('#pubMsg','Elegí primero una subcategoría en la lista de arriba.');setCtx({cat:f.cat.value,sub:f.sub.value})};$('#ctxOff').onclick=()=>setCtx(null);$('#editOff').onclick=cancelEdit;
+  $('#addBlock').onclick=()=>{addBlock();renum()};$('#exGal').onclick=e=>arrClick(e,exGal,drawGal);$('#blocks').onclick=blocksClick;$('#blocks').onchange=e=>{const c=e.target.closest('[data-c]');if(c)$(`[data-bv="${c.dataset.c}"]`,c.closest('.blk')).hidden=!c.checked};
   $('#fCat').onchange=draw;$('#list').onclick=listClick;$('#exPages').onclick=pagesClick;
   fillSub();kindUI();sInit();F().parent.onchange=applyParent;if(P.get('cat')&&P.get('sub'))setCtx({cat:P.get('cat'),sub:P.get('sub')});
   await list();if(P.get('edit'))loadEdit(P.get('edit'));
@@ -33,7 +34,7 @@ function setCtx(c){ctx=c;const f=F();$('#ctxBar').hidden=!c;f.cat.disabled=f.sub
 async function connect(e){e.preventDefault();const g=e.target;
   if(g.token.value.trim()===CONFIG.adminPass||g.owner.value.trim()===CONFIG.adminUser)return say('#ghMsg','El navegador autocompletó tu usuario o clave de ADMIN en estos campos. Acá va tu usuario real de GitHub y el token de GitHub.');GH.save({owner:g.owner.value.trim(),repo:g.repo.value.trim(),branch:g.branch.value.trim()||'main',token:g.token.value.replace(/[\s"']/g,'')});
   try{await GH.readDB();say('#ghMsg',`Conectado a ${G.owner}/${G.repo} ✔`,1);list()}catch(x){say('#ghMsg','No se pudo conectar: '+x.message)}}
-function resetForm(){const f=F(),k=[f.kind.value,f.cat.value,f.sub.value];f.reset();f.kind.value=k[0];f.cat.value=k[1];fillSub();f.sub.value=k[2];exPages=[];drawPages();kindUI()}
+function resetForm(){const f=F(),k=[f.kind.value,f.cat.value,f.sub.value];f.reset();f.kind.value=k[0];f.cat.value=k[1];fillSub();f.sub.value=k[2];exPages=[];drawPages();exGal=[];drawGal();$('#blocks').innerHTML='';kindUI()}
 async function pub(e){e.preventDefault();const f=e.target,b=$('#saveBtn');
   if(!GH.ready())return say('#pubMsg','Primero guardá la conexión con GitHub (paso 1).');
   const kind=f.kind.value,fl=fchecked(),vids={};
@@ -42,12 +43,25 @@ async function pub(e){e.preventDefault();const f=e.target,b=$('#saveBtn');
   if(kind==='collection'&&!f.sub.value&&!f.parent.value&&f.cat.value!=='specialtv')return say('#pubMsg','Elegí la subcategoría a la que lleva esta portada.');
   const pg=[...f.pages.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
   if(kind==='read'&&!pg.length&&!exPages.length)return say('#pubMsg','Elegí al menos una imagen del contenido.');
+  const bl=kind==='video'?$$('#blocks .blk').map(readBlock):[];
+  for(let i=0;i<bl.length;i++){const x=bl[i];if(!Object.keys(x.vids).length&&!x.miss.length)return say('#pubMsg',`Bloque ${i+2}: marcá al menos una bandera y pegá su URL.`);
+    if(x.miss.length)return say('#pubMsg',`Bloque ${i+2}: falta la URL de la bandera ${UI.es['fl_'+x.miss[0]]||x.miss[0]}.`);
+    if(Object.values(x.vids).some(v=>!/^https?:\/\//i.test(v)))return say('#pubMsg',`Bloque ${i+2}: las URLs deben empezar con http:// o https://`)}
   b.disabled=true;
   try{const id=editing||'p'+Date.now(),dir='images/posts/'+id+'/',t=f.title_en.value.trim(),st=Date.now();
     const patch={kind,cat:f.cat.value,sub:f.sub.value,flags:kind==='video'?Object.keys(vids):fl,title:{en:t,es:f.title_es.value.trim()||t},desc:{en:f.desc_en.value.trim(),es:f.desc_es.value.trim()||f.desc_en.value.trim()},
       origin:f.origin.value.trim(),characters:f.characters.value.trim(),year:f.year.value.trim(),parent:f.parent.value,theme:kind==='collection'?f.theme.value:'',tags:csv(f.tags.value),hashtags:hs(f.hashtags.value),link:f.link.value.trim(),videos:vids};
     if(f.cover.files[0]){say('#pubMsg','Subiendo portada...',1);patch.cover=dir+'cover'+st+'.jpg';await GH.put(patch.cover,await GH.shrink(f.cover.files[0],900),'Portada: '+t);await wait(700)}
     if(kind==='read'){const np=[];for(let i=0;i<pg.length;i++){say('#pubMsg',`Subiendo imagen ${i+1} de ${pg.length}...`,1);const p=dir+'p'+st+'_'+String(i+1).padStart(3,'0')+'.jpg';await GH.put(p,await GH.shrink(pg[i],1400),'Imagen: '+t);np.push(p);await wait(700)}patch.pages=[...exPages,...np]}
+    if(kind==='video'){
+      const gp=[...f.gallery.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true})),ng=[];
+      for(let i=0;i<gp.length;i++){say('#pubMsg',`Subiendo galería ${i+1} de ${gp.length}...`,1);const p=dir+'g'+st+'_'+String(i+1).padStart(3,'0')+'.jpg';await GH.put(p,await GH.shrink(gp[i],1400),'Galería: '+t);ng.push(p);await wait(700)}
+      patch.gallery=[...exGal,...ng];const out=[];
+      for(let bi=0;bi<bl.length;bi++){const x=bl[bi];let cv=x.el._cover||'';
+        if(x.cover){say('#pubMsg',`Subiendo portada del bloque ${bi+2}...`,1);cv=dir+'b'+st+'_'+(bi+1)+'_cover.jpg';await GH.put(cv,await GH.shrink(x.cover,900),'Portada bloque: '+t);await wait(700)}
+        const nb=[];for(let gi=0;gi<x.gal.length;gi++){say('#pubMsg',`Bloque ${bi+2}: subiendo imagen ${gi+1} de ${x.gal.length}...`,1);const p=dir+'b'+st+'_'+(bi+1)+'_g'+String(gi+1).padStart(3,'0')+'.jpg';await GH.put(p,await GH.shrink(x.gal[gi],1400),'Galería bloque: '+t);nb.push(p);await wait(700)}
+        out.push({label:x.label,cover:cv,flags:Object.keys(x.vids),videos:x.vids,desc:x.desc,gallery:[...x.el._gal,...nb]})}
+      patch.blocks=out;patch.more={en:f.more_en.value.trim(),es:f.more_es.value.trim()||f.more_en.value.trim()};patch.related=[...f.related.selectedOptions].map(o=>o.value)}
     say('#pubMsg','Guardando el contenido...',1);
     await GH.mutate(db=>{if(editing){const c=db.cards.find(x=>x.id===editing);if(c){Object.assign(c,patch);delete c.lang}}else db.cards.unshift({id,cover:'',pages:[],...patch})},(editing?'Editar: ':'Nueva entrada: ')+t);
     const was=editing;if(was)cancelEdit();else resetForm();
@@ -59,13 +73,15 @@ function loadEdit(id){const c=LIST.find(x=>x.id===id);if(!c)return;if(ctx)setCtx
   const fl=flagsOf(c);$$('#flagBox input').forEach(i=>i.checked=fl.includes(i.value));
   f.title_en.value=c.title.en||'';f.title_es.value=c.title.es||'';f.year.value=c.year||'';f.origin.value=c.origin||'';f.characters.value=c.characters||'';
   f.tags.value=(c.tags||[]).join(', ');f.hashtags.value=(c.hashtags||[]).join(' ');f.link.value=c.link||'';f.desc_en.value=(c.desc&&c.desc.en)||'';f.desc_es.value=(c.desc&&c.desc.es)||'';
-  $$('#flagBox [data-v]').forEach(i=>i.value=(c.videos&&c.videos[i.dataset.v])||'');exPages=[...(c.pages||[])];drawPages();kindUI();
+  $$('#flagBox [data-v]').forEach(i=>i.value=(c.videos&&c.videos[i.dataset.v])||'');exPages=[...(c.pages||[])];drawPages();
+  exGal=[...(c.gallery||[])];drawGal();$('#blocks').innerHTML='';(c.blocks||[]).forEach(addBlock);renum();
+  f.more_en.value=(c.more&&c.more.en)||'';f.more_es.value=(c.more&&c.more.es)||'';fillRelated();[...f.related.options].forEach(o=>o.selected=(c.related||[]).includes(o.value));kindUI();
   $('#editBar').hidden=false;$('#editTxt').textContent='Editando: '+(c.title.es||c.title.en);$('#saveBtn').textContent='Guardar cambios';f.scrollIntoView({behavior:'smooth'})}
 function cancelEdit(){editing=null;const f=F();f.kind.disabled=false;$('#editBar').hidden=true;$('#saveBtn').textContent='Publicar';resetForm()}
 function drawPages(){$('#exPages').innerHTML=exPages.length?'<p class="hint">Imágenes actuales (reordenalas o quitalas):</p>'+exPages.map((p,i)=>`<div class="item"><span><img src="${esc(p)}" width="40" alt=""> ${i+1}</span><span class="row"><button type="button" data-a="up" data-i="${i}">↑</button><button type="button" data-a="dn" data-i="${i}">↓</button><button type="button" data-a="rm" data-i="${i}">Quitar</button></span></div>`).join(''):''}
 function pagesClick(e){const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,a=b.dataset.a;if(a==='rm')exPages.splice(i,1);else{const n=i+(a==='up'?-1:1);if(n>=0&&n<exPages.length)[exPages[i],exPages[n]]=[exPages[n],exPages[i]]}drawPages()}
 async function list(){const L=$('#list');if(!GH.ready()){L.textContent='Conectá GitHub (paso 1) para ver las entradas.';return}
-  try{const d=(await GH.readDB()).db;if(d.subs){CONFIG.subs=d.subs;fillSub();sDraw()}LIST=d.cards;fillParent();draw()}catch(x){L.textContent='Error: '+x.message}}
+  try{const d=(await GH.readDB()).db;if(d.subs){CONFIG.subs=d.subs;fillSub();sDraw()}LIST=d.cards;fillParent();fillRelated();draw()}catch(x){L.textContent='Error: '+x.message}}
 const rows=()=>{const fc=$('#fCat').value;return LIST.filter(c=>(!ctx||(c.cat===ctx.cat&&c.sub===ctx.sub))&&(!fc||c.cat===fc))};
 const pName=c=>{const p=LIST.find(x=>x.id===c.parent);return (p?pName(p)+' › ':'')+(c.title.es||c.title.en)};
 function fillParent(){const f=F(),v=f.parent.value||PP;f.parent.innerHTML='<option value="">— Ninguna (queda en el inicio) —</option>'+LIST.filter(c=>c.kind==='collection'&&c.id!==editing).map(c=>`<option value="${esc(c.id)}">${esc(pName(c))}</option>`).join('');f.parent.value=v||'';if(PP&&f.parent.value===PP){applyParent();PP=''}}
@@ -77,6 +93,34 @@ function listClick(e){const b=e.target.closest('button');if(!b)return;const d=b.
   if(d.e)return loadEdit(d.e);
   if(d.x){if(d.arm!=='1'){d.arm='1';b.textContent='¿Seguro?';return}return run(db=>{db.cards=db.cards.filter(c=>c.id!==d.x)},'Borrar entrada')}
   if(d.m){const ids=rows().map(c=>c.id),n=ids[ids.indexOf(d.m)+Number(d.d)];if(n)run(db=>{const a=db.cards,x=a.findIndex(c=>c.id===d.m),y=a.findIndex(c=>c.id===n);if(x>=0&&y>=0)[a[x],a[y]]=[a[y],a[x]]},'Reordenar')}}
+/* Galería, bloques extra y videos relacionados (solo tipo Video) */
+const galItems=a=>a.length?'<p class="hint">Imágenes actuales (reordenalas o quitalas):</p>'+a.map((p,i)=>`<div class="item"><span><img src="${esc(p)}" width="40" alt=""> ${i+1}</span><span class="row"><button type="button" data-a="up" data-i="${i}">↑</button><button type="button" data-a="dn" data-i="${i}">↓</button><button type="button" data-a="rm" data-i="${i}">Quitar</button></span></div>`).join(''):'';
+const drawGal=()=>{$('#exGal').innerHTML=galItems(exGal)};
+function arrClick(e,arr,redraw){const b=e.target.closest('button[data-a]');if(!b)return;const i=+b.dataset.i,a=b.dataset.a;if(a==='rm')arr.splice(i,1);else{const n=i+(a==='up'?-1:1);if(n>=0&&n<arr.length)[arr[i],arr[n]]=[arr[n],arr[i]]}redraw()}
+function fillRelated(){const s=F().related,v=[...s.selectedOptions].map(o=>o.value);s.innerHTML=LIST.filter(c=>c.kind==='video'&&c.id!==editing).map(c=>`<option value="${esc(c.id)}">${esc(pName(c))}</option>`).join('');[...s.options].forEach(o=>o.selected=v.includes(o.value))}
+const renum=()=>$$('#blocks .blk').forEach((e,i)=>e.querySelector('[data-n]').textContent='Bloque '+(i+2));
+function addBlock(b){b=b&&b.nodeType?{}:(b||{});const el=document.createElement('div');el.className='blk';el._gal=[...(b.gallery||[])];el._cover=b.cover||'';
+  const vs=b.videos||{},nm=k=>esc(UI.es['fl_'+k]||k),lb=b.label||{};
+  el.innerHTML=`<div class="bhead"><b data-n></b><span class="row"><button type="button" data-b="up">↑</button><button type="button" data-b="dn">↓</button><button type="button" data-b="rm">Quitar bloque</button></span></div>
+  <label>Nombre de esta versión en español (ej. «Versión remasterizada»)</label><input data-f="label_es" value="${esc(lb.es||'')}">
+  <label>Nombre en inglés (si queda vacío se usa el español)</label><input data-f="label_en" value="${esc(lb.en||'')}">
+  <label>Portada del bloque (horizontal 3:2).${b.cover?' Ya tiene una: elegí otra solo si querés reemplazarla.':''}</label><input type="file" data-f="cover" accept="image/*">
+  <label>Banderas de este bloque (al marcar cada una aparece su URL)</label>
+  ${Object.entries(CONFIG.flags).map(([k,e])=>`<div class="frow"><label class="chk"><input type="checkbox" data-c="${k}" ${vs[k]?'checked':''}> ${e} ${nm(k)}</label><input data-bv="${k}" value="${esc(vs[k]||'')}" placeholder="URL del video de ${nm(k)} (https://...)" ${vs[k]?'':'hidden'}></div>`).join('')}
+  <label>Descripción en español</label><textarea data-f="desc_es" rows="3">${esc(b.desc&&b.desc.es||'')}</textarea>
+  <label>Descripción en inglés (si queda vacía se usa la española)</label><textarea data-f="desc_en" rows="3">${esc(b.desc&&b.desc.en||'')}</textarea>
+  <div data-gal></div><label>Imágenes de la galería de este bloque (elegí varias; se ordenan por nombre)</label><input type="file" data-f="gallery" accept="image/*" multiple>`;
+  $('#blocks').appendChild(el);drawBG(el)}
+const drawBG=el=>{el.querySelector('[data-gal]').innerHTML=galItems(el._gal)};
+function blocksClick(e){const b=e.target.closest('button');if(!b)return;const el=b.closest('.blk');
+  if(b.dataset.a)return arrClick(e,el._gal,()=>drawBG(el));
+  const a=b.dataset.b;if(a==='rm'){if(confirm('¿Quitar este bloque? (se aplica al publicar)')){el.remove();renum()}}
+  else if(a==='up'&&el.previousElementSibling){el.parentNode.insertBefore(el,el.previousElementSibling);renum()}
+  else if(a==='dn'&&el.nextElementSibling){el.parentNode.insertBefore(el.nextElementSibling,el);renum()}}
+function readBlock(el){const g=n=>el.querySelector(`[data-f=${n}]`),vids={},miss=[];
+  $$('[data-c]:checked',el).forEach(c=>{const v=unwrap($(`[data-bv="${c.dataset.c}"]`,el).value);v?vids[c.dataset.c]=v:miss.push(c.dataset.c)});
+  const les=g('label_es').value.trim(),len=g('label_en').value.trim(),des=g('desc_es').value.trim(),den=g('desc_en').value.trim();
+  return{el,vids,miss,label:{es:les||len,en:len||les},desc:{es:des||den,en:den||des},cover:g('cover').files[0]||null,gal:[...g('gallery').files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}))}}
 /* Editor de subcategorías (se guarda en content.json > subs) */
 const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 async function seed(){if(!GH.ready())return say('#seedMsg','Primero guardá la conexión con GitHub (paso 1).');
