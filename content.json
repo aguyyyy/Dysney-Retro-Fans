@@ -174,7 +174,33 @@
       "hashtags": [],
       "videos": {
         "mx": "https://archive.org/details/la-dama-y-el-vagabundo-doblaje-1955"
-      }
+      },
+      "gallery": [],
+      "blocks": [
+        {
+          "label": {
+            "es": "Lady and the Tramp (1955) - TV/VHS version",
+            "en": "Lady and the Tramp (1955) - TV/VHS version"
+          },
+          "cover": "",
+          "flags": [
+            "mx"
+          ],
+          "videos": {
+            "mx": "https://archive.org/details/lady-and-the-tramp-spanish-vhs-betamax-version"
+          },
+          "desc": {
+            "es": "",
+            "en": ""
+          },
+          "gallery": []
+        }
+      ],
+      "more": {
+        "en": "",
+        "es": ""
+      },
+      "related": []
     },
     {
       "id": "c2",
