@@ -1,6 +1,36 @@
 {
   "cards": [
     {
+      "id": "p1796738509442",
+      "cover": "images/posts/p1796738509442/cover1796738509442.jpg",
+      "pages": [],
+      "kind": "video",
+      "cat": "specialtv",
+      "sub": "walt-disney-christmas-parade",
+      "flags": [
+        "us"
+      ],
+      "title": {
+        "en": "1992 Walt Disney World Christmas Day Parade",
+        "es": "1992 Walt Disney World Christmas Day Parade"
+      },
+      "desc": {
+        "en": "Was a live television special broadcast on ABC on December 25, 1992, celebrating the parade's 10th anniversary. Hosted by Joan Lunden and Regis Philbin, with additional appearances by Ed McMahon, Leanza Cornett, and John Davidson.\n\nThe program featured celebrity guests including Betty White, Cheech Marin, Richard Karn, and Jodi Benson, alongside classic Disney characters.\n\n Highlights included the television premiere of Aladdin's Royal Caravan, a celebration of Splash Mountain's opening, a behind-the-scenes preview of Aladdin, and a Beauty and the Beast performance from Disney-MGM Studios.",
+        "es": "Was a live television special broadcast on ABC on December 25, 1992, celebrating the parade's 10th anniversary. Hosted by Joan Lunden and Regis Philbin, with additional appearances by Ed McMahon, Leanza Cornett, and John Davidson.\n\nThe program featured celebrity guests including Betty White, Cheech Marin, Richard Karn, and Jodi Benson, alongside classic Disney characters.\n\n Highlights included the television premiere of Aladdin's Royal Caravan, a celebration of Splash Mountain's opening, a behind-the-scenes preview of Aladdin, and a Beauty and the Beast performance from Disney-MGM Studios."
+      },
+      "origin": "",
+      "characters": "",
+      "year": "1992",
+      "parent": "parade-90s",
+      "theme": "",
+      "tags": [],
+      "hashtags": [],
+      "link": "https://www.facebook.com/share/v/1EaLe6xdMR/",
+      "videos": {
+        "us": "https://archive.org/details/Walt_Disney_World_Very_Merry_Christmas_Parade_-_1992-ZkmMwW05ji8"
+      }
+    },
+    {
       "id": "p1796580553010",
       "cover": "images/posts/p1796580553010/cover1796589353819.jpg",
       "pages": [],
