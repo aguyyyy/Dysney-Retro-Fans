@@ -1,6 +1,47 @@
 {
   "cards": [
     {
+      "id": "p1796824651450",
+      "cover": "images/posts/p1796824651450/cover1796824651450.jpg",
+      "pages": [],
+      "kind": "video",
+      "cat": "specialtv",
+      "sub": "walt-disney-christmas-parade",
+      "flags": [
+        "us"
+      ],
+      "title": {
+        "en": "1994 - Walt Disney World Very Merry Christmas Parade",
+        "es": "1994 - Walt Disney World Very Merry Christmas Parade"
+      },
+      "desc": {
+        "en": "- Was a two-hour Christmas television special broadcast by ABC on December 25, 1994.\nHosts and Special Guests: Joan Lunden and Regis Philbin hosted from Walt Disney World, while Jonathan Taylor Thomas presented segments from Disneyland.\nSpecial appearances included Nancy Kerrigan, Margaret Cho, Bill and Hillary Clinton, and classic Disney characters voiced by their original performers.\n\nMain Highlights: The broadcast featured Christmas parades from both Magic Kingdom in Florida and Disneyland in California, with appearances inspired by The Lion King and Indiana Jones Adventure.\n\nHighlights included toy soldier marches, toy factory floats, a Polar Express train featuring Roger Rabbit, the Penn State marching band, and a massive Tuba Christmas gathering in front of Cinderella Castle.\n\nThe special also offered a preview of Disney's upcoming animated film Pocahontas, behind-the-scenes segments at The Twilight Zone Tower of Terror, and coverage of the opening of Planet Hollywood.",
+        "es": "- Was a two-hour Christmas television special broadcast by ABC on December 25, 1994.\nHosts and Special Guests: Joan Lunden and Regis Philbin hosted from Walt Disney World, while Jonathan Taylor Thomas presented segments from Disneyland.\nSpecial appearances included Nancy Kerrigan, Margaret Cho, Bill and Hillary Clinton, and classic Disney characters voiced by their original performers.\n\nMain Highlights: The broadcast featured Christmas parades from both Magic Kingdom in Florida and Disneyland in California, with appearances inspired by The Lion King and Indiana Jones Adventure.\n\nHighlights included toy soldier marches, toy factory floats, a Polar Express train featuring Roger Rabbit, the Penn State marching band, and a massive Tuba Christmas gathering in front of Cinderella Castle.\n\nThe special also offered a preview of Disney's upcoming animated film Pocahontas, behind-the-scenes segments at The Twilight Zone Tower of Terror, and coverage of the opening of Planet Hollywood."
+      },
+      "origin": "",
+      "characters": "",
+      "year": "1994",
+      "parent": "parade-90s",
+      "theme": "",
+      "tags": [],
+      "hashtags": [],
+      "link": "",
+      "videos": {
+        "us": "https://youtu.be/A4bVH00EdOU?si=ewd76duVxlvcfmje&t=11"
+      },
+      "gallery": [
+        "images/posts/p1796824651450/g1796824651450_001.jpg",
+        "images/posts/p1796824651450/g1796824651450_002.jpg",
+        "images/posts/p1796824651450/g1796824651450_003.jpg"
+      ],
+      "blocks": [],
+      "more": {
+        "en": "",
+        "es": ""
+      },
+      "related": []
+    },
+    {
       "id": "p1796823867813",
       "cover": "images/posts/p1796823867813/cover1796823867813.jpg",
       "pages": [],
