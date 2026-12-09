@@ -1,6 +1,43 @@
 {
   "cards": [
     {
+      "id": "p1796825413426",
+      "cover": "images/posts/p1796825413426/cover1796825413426.jpg",
+      "pages": [],
+      "kind": "video",
+      "cat": "specialtv",
+      "sub": "",
+      "flags": [
+        "us"
+      ],
+      "title": {
+        "en": "1995 - Walt Disney World Very Merry Christmas Parade",
+        "es": "1995 - Walt Disney World Very Merry Christmas Parade"
+      },
+      "desc": {
+        "en": "- A live Christmas television special broadcast by ABC on December 25, 1995, from Main Street, U.S.A. and Disney-MGM Studios at Walt Disney World in Florida. Hosted by Regis Philbin and Joan Lunden, it featured television guests Ben Savage and Rider Strong (Boy Meets World), as well as musical appearances by Disney voice actors Jodi Benson, Richard White and Brad Kane.\n\nHighlights included Mickey Mouse opening the parade alongside Minnie, Pocahontas and Santa Claus; the television debut of the Toy Story parade featuring Woody and Buzz Lightyear; and festive floats, a toy train, Goofy dressed as Santa with his elves, and a marching band performance by West Orange High School.",
+        "es": "- A live Christmas television special broadcast by ABC on December 25, 1995, from Main Street, U.S.A. and Disney-MGM Studios at Walt Disney World in Florida. Hosted by Regis Philbin and Joan Lunden, it featured television guests Ben Savage and Rider Strong (Boy Meets World), as well as musical appearances by Disney voice actors Jodi Benson, Richard White and Brad Kane.\n\nHighlights included Mickey Mouse opening the parade alongside Minnie, Pocahontas and Santa Claus; the television debut of the Toy Story parade featuring Woody and Buzz Lightyear; and festive floats, a toy train, Goofy dressed as Santa with his elves, and a marching band performance by West Orange High School."
+      },
+      "origin": "",
+      "characters": "",
+      "year": "1995",
+      "parent": "parade-90s",
+      "theme": "",
+      "tags": [],
+      "hashtags": [],
+      "link": "",
+      "videos": {
+        "us": "https://archive.org/details/Disney_s_Very_Merry_Christmas_Parade_1995-ncfNslABxsU"
+      },
+      "gallery": [],
+      "blocks": [],
+      "more": {
+        "en": "",
+        "es": ""
+      },
+      "related": []
+    },
+    {
       "id": "p1796745771201",
       "cover": "images/posts/p1796745771201/cover1796745771201.jpg",
       "pages": [],
