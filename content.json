@@ -1,6 +1,43 @@
 {
   "cards": [
     {
+      "id": "p1796844584967",
+      "cover": "images/posts/p1796844584967/cover1796844584968.jpg",
+      "pages": [],
+      "kind": "video",
+      "cat": "specialtv",
+      "sub": "walt-disney-christmas-parade",
+      "flags": [
+        "us"
+      ],
+      "title": {
+        "en": "1996 - Walt Disney World Very Merry Christmas Parade",
+        "es": "1996 - Walt Disney World Very Merry Christmas Parade"
+      },
+      "desc": {
+        "en": "- Was a Christmas television special broadcast on ABC on December 25, 1996, and filmed mainly at Magic Kingdom. \n\nCelebrating Walt Disney World's 25th anniversary, it featured Cinderella Castle decorated as a giant birthday cake. Hosted by Suzanne Somers and Jerry Van Dyke.\n\n The program included musical performances, celebrity appearances, and a special Christmas greeting from President Bill Clinton and First Lady Hillary Clinton.",
+        "es": "- Was a Christmas television special broadcast on ABC on December 25, 1996, and filmed mainly at Magic Kingdom. \n\nCelebrating Walt Disney World's 25th anniversary, it featured Cinderella Castle decorated as a giant birthday cake. Hosted by Suzanne Somers and Jerry Van Dyke.\n\n The program included musical performances, celebrity appearances, and a special Christmas greeting from President Bill Clinton and First Lady Hillary Clinton."
+      },
+      "origin": "",
+      "characters": "",
+      "year": "1996",
+      "parent": "parade-90s",
+      "theme": "",
+      "tags": [],
+      "hashtags": [],
+      "link": "",
+      "videos": {
+        "us": "https://youtu.be/wJIMD3oV2Pw?si=14huk8SmQVGrY7Yz&t=7"
+      },
+      "gallery": [],
+      "blocks": [],
+      "more": {
+        "en": "",
+        "es": ""
+      },
+      "related": []
+    },
+    {
       "id": "p1796825413426",
       "cover": "images/posts/p1796825413426/cover1796825413426.jpg",
       "pages": [],
