@@ -1,6 +1,45 @@
 {
   "cards": [
     {
+      "id": "p1796823867813",
+      "cover": "images/posts/p1796823867813/cover1796823867813.jpg",
+      "pages": [],
+      "kind": "video",
+      "cat": "specialtv",
+      "sub": "",
+      "flags": [
+        "us"
+      ],
+      "title": {
+        "en": "1993 - Walt Disney World Very Merry Christmas Parade",
+        "es": "1993 - Walt Disney World Very Merry Christmas Parade"
+      },
+      "desc": {
+        "en": "- A Christmas television special broadcast by ABC on December 25, 1993, from Walt Disney World in Florida. Hosted by Regis Philbin and Joan Lunden, it featured special guests Kathie Lee Gifford, Robby Benson, John Davidson and Bill Nye.\n\nThe Magic Kingdom parade featured Mickey and Minnie Mouse, accompanied by a 225-member Ohio State marching band. Highlights included Cinderella's pumpkin carriage with six Shetland ponies, floats featuring Sleeping Beauty, Snow White and Frosty the Snowman, Winnie the Pooh, and a musical performance by Goofy and Scrooge McDuck.\n\nThe special also included segments from other areas of the resort, such as Aladdin's Royal Caravan at Disney-MGM Studios, as well as previews of attractions including Tower of Terror and Splashtacular at EPCOT Center",
+        "es": "- A Christmas television special broadcast by ABC on December 25, 1993, from Walt Disney World in Florida. Hosted by Regis Philbin and Joan Lunden, it featured special guests Kathie Lee Gifford, Robby Benson, John Davidson and Bill Nye.\n\nThe Magic Kingdom parade featured Mickey and Minnie Mouse, accompanied by a 225-member Ohio State marching band. Highlights included Cinderella's pumpkin carriage with six Shetland ponies, floats featuring Sleeping Beauty, Snow White and Frosty the Snowman, Winnie the Pooh, and a musical performance by Goofy and Scrooge McDuck.\n\nThe special also included segments from other areas of the resort, such as Aladdin's Royal Caravan at Disney-MGM Studios, as well as previews of attractions including Tower of Terror and Splashtacular at EPCOT Center"
+      },
+      "origin": "",
+      "characters": "",
+      "year": "1993",
+      "parent": "parade-90s",
+      "theme": "",
+      "tags": [],
+      "hashtags": [],
+      "link": "https://web.facebook.com/share/v/1DTgKya99c/",
+      "videos": {
+        "us": "https://archive.org/details/Disney_s_Very_Merry_Christmas_Parade_1993-Q1KoTq-amZM"
+      },
+      "gallery": [
+        "images/posts/p1796823867813/g1796823867813_001.jpg"
+      ],
+      "blocks": [],
+      "more": {
+        "en": "",
+        "es": ""
+      },
+      "related": []
+    },
+    {
       "id": "p1796746434794",
       "cover": "images/posts/p1796746434794/cover1796746434794.jpg",
       "pages": [],
