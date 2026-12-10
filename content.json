@@ -1,6 +1,49 @@
 {
   "cards": [
     {
+      "id": "p1796930766471",
+      "cover": "images/posts/p1796930766471/cover1796930766471.jpg",
+      "pages": [],
+      "kind": "video",
+      "cat": "specialtv",
+      "sub": "",
+      "flags": [
+        "us"
+      ],
+      "title": {
+        "en": "1997 - Walt Disney World Very Merry Christmas Parade",
+        "es": "1997 - Walt Disney World Very Merry Christmas Parade"
+      },
+      "desc": {
+        "en": ". A Magical Walt Disney World Christmas.\n- Aired on ABC on December 25, 1998, featuring a two-hour holiday broadcast from Walt Disney World Resort in Florida, with the main parade taking place at Magic Kingdom.\n\nHosts and Special Guests:\nCaroline Rhea (Sabrina, the Teenage Witch) and Richard Kind (Spin City) hosted the program. Musical and celebrity appearances included NSYNC at Epcot, Martina McBride at Magic Kingdom, Justin Cooper at Disney's Animal Kingdom, Wayne Brady aboard the \"Disney Magic\" cruise ship, and Donny Osmond at Disney-MGM Studios.\n\nMagic Kingdom Parade:\nLed by Mickey Mouse and Pluto, the parade featured Minnie Mouse, Donald Duck, Goofy, Chip and Dale, Snow White and the Seven Dwarfs, toy soldiers, and several royal couples, including Cinderella and Prince Charming, and Sleeping Beauty and Prince Phillip. Other highlights drew inspiration from Beauty and the Beast, The Lion King, and Victorian-era Christmas imagery reminiscent of \"A Christmas Carol\".\nMarching bands from University High School in Orlando and Loganville Middle School in Georgia also took part in the festivities.",
+        "es": ". A Magical Walt Disney World Christmas.\n- Aired on ABC on December 25, 1998, featuring a two-hour holiday broadcast from Walt Disney World Resort in Florida, with the main parade taking place at Magic Kingdom.\n\nHosts and Special Guests:\nCaroline Rhea (Sabrina, the Teenage Witch) and Richard Kind (Spin City) hosted the program. Musical and celebrity appearances included NSYNC at Epcot, Martina McBride at Magic Kingdom, Justin Cooper at Disney's Animal Kingdom, Wayne Brady aboard the \"Disney Magic\" cruise ship, and Donny Osmond at Disney-MGM Studios.\n\nMagic Kingdom Parade:\nLed by Mickey Mouse and Pluto, the parade featured Minnie Mouse, Donald Duck, Goofy, Chip and Dale, Snow White and the Seven Dwarfs, toy soldiers, and several royal couples, including Cinderella and Prince Charming, and Sleeping Beauty and Prince Phillip. Other highlights drew inspiration from Beauty and the Beast, The Lion King, and Victorian-era Christmas imagery reminiscent of \"A Christmas Carol\".\nMarching bands from University High School in Orlando and Loganville Middle School in Georgia also took part in the festivities."
+      },
+      "origin": "",
+      "characters": "",
+      "year": "1997",
+      "parent": "parade-90s",
+      "theme": "",
+      "tags": [],
+      "hashtags": [],
+      "link": "",
+      "videos": {
+        "us": "https://youtu.be/qZbPg2mVzsE?si=16Q8aYzgrYEw5dwC&t=7"
+      },
+      "gallery": [
+        "images/posts/p1796930766471/g1796930766471_001.jpg",
+        "images/posts/p1796930766471/g1796930766471_002.jpg",
+        "images/posts/p1796930766471/g1796930766471_003.jpg",
+        "images/posts/p1796930766471/g1796930766471_004.jpg",
+        "images/posts/p1796930766471/g1796930766471_005.jpg"
+      ],
+      "blocks": [],
+      "more": {
+        "en": "",
+        "es": ""
+      },
+      "related": []
+    },
+    {
       "id": "p1796844584967",
       "cover": "images/posts/p1796844584967/cover1796844584968.jpg",
       "pages": [],
