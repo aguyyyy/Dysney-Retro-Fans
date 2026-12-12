@@ -45,14 +45,15 @@ function render(){
   $('#galleryGrid').innerHTML=DB.gallery.map((g,i)=>`<figure><img loading="lazy" src="${esc(g.src)}" alt="${esc(tr(g.alt))}" onerror="this.onerror=null;this.src=ph(${i},this.alt)"><figcaption>${esc(tr(g.alt))}</figcaption></figure>`).join('');
 }
 const randFact=()=>{const f=DB.facts[Math.random()*DB.facts.length|0];$('#rand').textContent=f?tr(f):''};
-const lk=c=>['read','video','collection'].includes(c.kind)?`ver.html?id=${encodeURIComponent(c.id)}`:'';
-const cover=c=>{if(!c.cover)return'';const im=`<img class="cover" loading="lazy" src="${esc(c.cover)}" alt="${esc(tr(c.title))}">`;return lk(c)?`<a href="${lk(c)}">${im}</a>`:im};
+const lk=c=>c.soon&&!isAdm()?'':['read','video','collection'].includes(c.kind)?`ver.html?id=${encodeURIComponent(c.id)}`:'';
+const soonTag=c=>c.soon?`<span class="soon-tag">${esc(t('soon'))}</span>`:'';
+const cover=c=>{if(!c.cover)return soonTag(c);const im=`<img class="cover" loading="lazy" src="${esc(c.cover)}" alt="${esc(tr(c.title))}">`;return `<div class="cwrap">${lk(c)?`<a href="${lk(c)}">${im}</a>`:im}${soonTag(c)}</div>`};
 const goBtn=c=>lk(c)?`<a class="btn" href="${lk(c)}">${esc(t('view'))}</a>`:'';
-const flagsHTML=c=>{const ks=flagsOf(c);return ks.length?`<span class="flag">${ks.map(k=>c.kind==='video'?`<a href="${lk(c)}&f=${k}" title="${esc(t('fl_'+k))}">${flagEl(k)}</a>`:`<span title="${esc(t('fl_'+k))}">${flagEl(k)}</span>`).join(' ')}</span>`:''};
+const flagsHTML=c=>{const ks=flagsOf(c);return ks.length?`<span class="flag">${ks.map(k=>c.kind==='video'&&lk(c)?`<a href="${lk(c)}&f=${k}" title="${esc(t('fl_'+k))}">${flagEl(k)}</a>`:`<span title="${esc(t('fl_'+k))}">${flagEl(k)}</span>`).join(' ')}</span>`:''};
 const extra=c=>{const m=[c.year,c.sub?subName(c.cat,c.sub,lang):'',c.origin,c.characters,(c.tags||[]).join(', ')].filter(Boolean).join(' · ');return m?`<p class="meta">${esc(m)}</p>`:''};
 function seo(){const k=[...new Set(DB.cards.flatMap(c=>c.hashtags||[]))].join(', ');let m=$('meta[name=keywords]');if(!m){m=document.createElement('meta');m.name='keywords';document.head.appendChild(m)}m.content=k}
 function card(c){const id=esc(c.id),url=encodeURIComponent(location.href.split('#')[0].split('?')[0]+'#'+c.id),tx=encodeURIComponent(tr(c.title)+' | Dysney Retro Fans');
-  return `<article class="card" id="${id}" data-kind="${esc(c.kind||'')}" data-cat="${esc(c.cat)}" data-catl="${esc(t('c_'+c.cat))}">${cover(c)}<div class="body">${flagsHTML(c)}<h3>${esc(tr(c.title))}</h3>
+  return `<article class="card${c.soon?' is-soon':''}" id="${id}" data-kind="${esc(c.kind||'')}" data-cat="${esc(c.cat)}" data-catl="${esc(t('c_'+c.cat))}">${cover(c)}<div class="body">${flagsHTML(c)}<h3>${esc(tr(c.title))}</h3>
   ${goBtn(c)}
   <div class="row admin-only"><button data-up="${id}">↑</button><button data-down="${id}">↓</button><button data-edit="${id}">${esc(t('edit'))}</button><button data-del="${id}">${esc(armed===c.id?t('sure'):t('del'))}</button><a class="btn" href="admin.html?edit=${id}">${esc(t('imgs'))}</a></div></div></article>`}
 /* Modo edición dentro de la página (guarda en GitHub con el token del panel) */
@@ -67,7 +68,7 @@ function cardClick(e){const b=e.target.closest('button');if(!b)return;const d=b.
 function fillSub(f,c,v){f.sub.innerHTML=`<option value="">${esc(t('nosub'))}</option>`+(CONFIG.subs[c]||[]).map(s=>`<option value="${s.id}">${esc(s[lang]||s.en)}</option>`).join('');f.sub.value=v||''}
 function openDlg(id){editId=id;const c=DB.cards.find(x=>x.id===id),f=$('#cardForm'),fl=flagsOf(c);
   f.cat.innerHTML=CONFIG.categories.map(k=>`<option value="${k}">${esc(t('c_'+k))}</option>`).join('');f.cat.value=c.cat;fillSub(f,c.cat,c.sub);
-  const pn=x=>{const p=DB.cards.find(y=>y.id===x.parent);return(p?pn(p)+' › ':'')+tr(x.title)};f.parent.innerHTML=`<option value="">— Dentro de: ninguna —</option>`+DB.cards.filter(x=>x.kind==='collection'&&x.id!==c.id).map(x=>`<option value="${esc(x.id)}">${esc(pn(x))}</option>`).join('');f.parent.value=c.parent||'';
+  const pn=(x,n=0)=>{const p=n<8&&x.parent&&x.parent!==x.id?DB.cards.find(y=>y.id===x.parent):null;return(p?pn(p,n+1)+' › ':'')+tr(x.title)};f.parent.innerHTML=`<option value="">— Dentro de: ninguna —</option>`+DB.cards.filter(x=>x.kind==='collection'&&x.id!==c.id).map(x=>`<option value="${esc(x.id)}">${esc(pn(x))}</option>`).join('');f.parent.value=c.parent||'';
   $$('#dFlags input').forEach(i=>i.checked=fl.includes(i.value));
   f.title_en.value=c.title.en||'';f.title_es.value=c.title.es||'';f.year.value=c.year||'';f.origin.value=c.origin||'';f.characters.value=c.characters||'';f.tags.value=(c.tags||[]).join(', ');
   f.desc_en.value=(c.desc&&c.desc.en)||'';f.desc_es.value=(c.desc&&c.desc.es)||'';
