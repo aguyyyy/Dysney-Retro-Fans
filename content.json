@@ -7,9 +7,7 @@
       "kind": "collection",
       "cat": "specialtv",
       "sub": "",
-      "flags": [
-        "us"
-      ],
+      "flags": [],
       "title": {
         "en": ".",
         "es": "."
@@ -26,7 +24,8 @@
       "tags": [],
       "hashtags": [],
       "link": "",
-      "videos": {}
+      "videos": {},
+      "soon": false
     },
     {
       "id": "p1796930766471",
