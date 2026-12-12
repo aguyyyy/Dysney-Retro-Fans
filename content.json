@@ -339,12 +339,13 @@
       "origin": "Pelicula",
       "characters": "",
       "year": "1949",
-      "parent": "p1796746434794",
+      "parent": "stv-halloween",
       "theme": "halloween",
       "tags": [],
       "hashtags": [],
       "link": "",
-      "videos": {}
+      "videos": {},
+      "soon": false
     },
     {
       "id": "c1",
