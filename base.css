@@ -78,3 +78,10 @@ footer{text-align:center;padding:1.6rem 1rem;margin-top:2rem;color:var(--mut);bo
 .vitem h3{margin:0 0 .5rem;font:1.05rem/1.3 var(--f1);color:var(--gold2)}
 .card .vp{border:0;border-radius:0;box-shadow:none}
 .card[data-kind=collection] .cover{aspect-ratio:var(--col-ratio,3/4)}
+
+/* Próximamente (portada spoiler, no clickeable) */
+.cwrap{position:relative}.cwrap .cover{margin-top:.7rem}
+.soon-tag{position:absolute;left:0;right:0;bottom:0;padding:.45rem .6rem;text-align:center;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#000b;color:var(--gold2,#ffd54a);pointer-events:none}
+.card.is-soon .cover,.mini.soon img{filter:saturate(.6) brightness(.85)}
+.card.is-soon .cover,.mini.soon{cursor:default}
+.mini.soon{pointer-events:none}

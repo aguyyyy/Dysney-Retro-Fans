@@ -46,7 +46,7 @@ function render(){
 }
 const randFact=()=>{const f=DB.facts[Math.random()*DB.facts.length|0];$('#rand').textContent=f?tr(f):''};
 const lk=c=>c.soon&&!isAdm()?'':['read','video','collection'].includes(c.kind)?`ver.html?id=${encodeURIComponent(c.id)}`:'';
-const soonTag=c=>c.soon?`<span class="soon-tag">${esc(t('soon'))}</span>`:'';
+const soonTag=c=>'';
 const cover=c=>{if(!c.cover)return soonTag(c);const im=`<img class="cover" loading="lazy" src="${esc(c.cover)}" alt="${esc(tr(c.title))}">`;return `<div class="cwrap">${lk(c)?`<a href="${lk(c)}">${im}</a>`:im}${soonTag(c)}</div>`};
 const goBtn=c=>lk(c)?`<a class="btn" href="${lk(c)}">${esc(t('view'))}</a>`:'';
 const flagsHTML=c=>{const ks=flagsOf(c);return ks.length?`<span class="flag">${ks.map(k=>c.kind==='video'&&lk(c)?`<a href="${lk(c)}&f=${k}" title="${esc(t('fl_'+k))}">${flagEl(k)}</a>`:`<span title="${esc(t('fl_'+k))}">${flagEl(k)}</span>`).join(' ')}</span>`:''};

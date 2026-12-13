@@ -23,10 +23,10 @@ function crumbs(){const ch=[];for(let c=ALL.find(x=>x.id===C.parent),n=0;c&&n<6;
 async function mvKid(id,dir,del){if(!GH.ready())return alert(t('needgh'));const k=kidsOf(),i=k.findIndex(x=>x.id===id),j=i+dir;
   if(!del&&(j<0||j>=k.length))return;if(del&&!confirm(t('sure')+'?'))return;const b=!del&&k[j].id;
   try{const db=await GH.mutate(db=>{const A=db.cards;if(del)db.cards=A.filter(c=>c.id!==id);else{const x=A.findIndex(c=>c.id===id),y=A.findIndex(c=>c.id===b);[A[x],A[y]]=[A[y],A[x]]}},del?'Borrar entrada':'Reordenar');ALL=db.cards;C=ALL.find(c=>c.id===ID);draw()}catch(x){alert('Error: '+x.message)}}
-function collectionHTML(){const it=kidsOf(),ad=isAdm();
+function collectionHTML(){const ad=isAdm(),it=kidsOf();
   const add=ad?`<p><a class="btn" href="admin.html?parent=${encodeURIComponent(C.id)}">➕ ${esc(t('addhere'))}</a></p>`:'';
   const ctl=c=>ad?`<span class="row kctl"><button data-mv="${esc(c.id)}" data-d="-1">↑</button><button data-mv="${esc(c.id)}" data-d="1">↓</button><button data-edit="${esc(c.id)}">✎</button><button data-rm="${esc(c.id)}">🗑</button></span>`:'';
-  return`<section>${add}<div class="grid small">${it.map(c=>`<div class="kid"><a class="mini${c.kind==='collection'?' col':''}" href="ver.html?id=${encodeURIComponent(c.id)}">${c.cover?`<img loading="lazy" src="${esc(c.cover)}" alt="">`:''}<span><b>${esc(tr(c.title))}</b></span><span>${flagsOf(c).map(flagEl).join(' ')}</span><span class="btn">${esc(t('view'))}</span></a>${ctl(c)}</div>`).join('')||`<p>${esc(t('noitems'))}</p>`}</div></section>`}
+  return`<section>${add}<div class="grid small">${it.map(c=>c.soon&&!ad?`<div class="kid"><div class="mini soon${c.kind==='collection'?' col':''}"><div class="cwrap">${c.cover?`<img loading="lazy" src="${esc(c.cover)}" alt="">`:''}</div><span><b>${esc(tr(c.title))}</b></span></div></div>`:`<div class="kid"><a class="mini${c.kind==='collection'?' col':''}" href="ver.html?id=${encodeURIComponent(c.id)}">${c.cover?`<img loading="lazy" src="${esc(c.cover)}" alt="">`:''}<span><b>${esc(tr(c.title))}</b></span><span>${flagsOf(c).map(flagEl).join(' ')}</span><span class="btn">${esc(t('view'))}</span></a>${ctl(c)}</div>`).join('')||`<p>${esc(t('noitems'))}</p>`}</div></section>`}
 function endBlock(){const u=encodeURIComponent(location.href.split('#')[0]),x=encodeURIComponent(tr(C.title)+' | Dysney Retro Fans');
   return`<div class="end"><div class="share"><button class="like ${likes[C.id]?'on':''}" id="likeBtn">♥ ${esc(t('like'))}</button><span>${esc(t('share'))}:</span>
   <a class="btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=${u}&text=${x}">X</a>
@@ -39,6 +39,7 @@ function comments(){const g=CONFIG.giscus,box=$('#comments');
 function draw(){const A=$('#app');document.documentElement.lang=lang;
   $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$('#back').textContent=t('back');
   $$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  if(C&&C.soon&&!isAdm()){document.title='Dysney Retro Fans';$('#ttl').textContent='';$('#modes').hidden=true;A.innerHTML=`<section><p style="text-align:center;font-size:1.3rem">⏳ ${esc(t('soon'))}</p></section>`;return}
   if(!C){A.innerHTML=`<section><p>${esc(t('nf'))}</p></section>`;$('#modes').hidden=true;return}
   document.title=tr(C.title)+' | Dysney Retro Fans';$('#ttl').textContent=tr(C.title);
   const m=[C.year,C.sub?subName(C.cat,C.sub,lang):'',C.origin,C.characters,(C.tags||[]).join(', ')].filter(Boolean).join(' · '),rd=C.kind==='read',vd=C.kind==='video';pages=C.pages||[];
@@ -62,7 +63,7 @@ function draw(){const A=$('#app');document.documentElement.lang=lang;
 /* Video con varios bloques (versiones), galería debajo de cada video y sección «Ver más» */
 let GALS=[],ALLG=[];
 const relOf=()=>{let r=(C.related||[]).map(id=>ALL.find(x=>x.id===id)).filter(Boolean);
-  if(!r.length)r=ALL.filter(c=>c.kind==='video'&&c.id!==C.id&&(C.parent?c.parent===C.parent:(!c.parent&&C.sub&&c.cat===C.cat&&c.sub===C.sub)));return r.slice(0,12)};
+  if(!r.length)r=ALL.filter(c=>c.kind==='video'&&c.id!==C.id&&(C.parent?c.parent===C.parent:(!c.parent&&C.sub&&c.cat===C.cat&&c.sub===C.sub)));return r.filter(c=>!c.soon||isAdm()).slice(0,12)};
 function videoBody(det){
   const BL=[{label:C.title,gallery:C.gallery||[]},...(C.blocks||[])];GALS=BL.map(b=>b.gallery||[]);ALLG=[].concat(...GALS);
   const rel=relOf(),more=tr(C.more),hasMore=!!(ALLG.length||more||rel.length),lbl=(b,i)=>tr(b.label)||t('version')+' '+(i+1);
