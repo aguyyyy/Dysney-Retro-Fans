@@ -558,11 +558,20 @@
         "es": "Disney Christmas Parade"
       },
       "desc": {
-        "en": "",
-        "es": ""
+        "en": "is an American television special that airs on Christmas Day annually on ABC, airing live and taped, primarily inside the Magic Kingdom theme park at Walt Disney World in Orlando, Florida, on select days approximately one month prior to Christmas Day.",
+        "es": "is an American television special that airs on Christmas Day annually on ABC, airing live and taped, primarily inside the Magic Kingdom theme park at Walt Disney World in Orlando, Florida, on select days approximately one month prior to Christmas Day."
       },
       "cover": "images/special/parade.svg",
-      "theme": "xmas"
+      "theme": "xmas",
+      "origin": "",
+      "characters": "",
+      "year": "",
+      "parent": "",
+      "tags": [],
+      "hashtags": [],
+      "link": "",
+      "videos": {},
+      "soon": false
     },
     {
       "id": "parade-80s",
