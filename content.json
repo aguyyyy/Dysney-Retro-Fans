@@ -602,12 +602,20 @@
         "es": "Parade · Años 90"
       },
       "desc": {
-        "en": "",
-        "es": ""
+        "en": "During the 1990s, Disney’s Christmas parade was known as \"The Walt Disney World Very Merry Christmas Parade\", an annual holiday broadcast featuring festive parades, classic characters, celebrity guests, and special segments from Disney parks.\n\n- Format and name: Throughout the 1980s and 1990s, the program combined parades from Magic Kingdom and other Disney parks with musical performances, celebrity appearances, and Disney highlights.\n- Network change: In 1996, the broadcast moved from CBS to ABC following Disney’s acquisition of Capital Cities/ABC.\n\n\"Notable editions\":\n- 1990: Hosted by Joan Lunden, Alan Thicke, and Regis Philbin, with appearances from Disneyland and guests including Amy Grant and Jaleel White.\n- 1991: Celebrated Walt Disney World’s 20th anniversary with Joan Lunden, Regis Philbin, and Mayim Bialik, alongside segments featuring Beauty and the Beast and Spectral Magic.\n- 1994: Featured the Magic Kingdom parade and The Lion King segments from Disneyland, hosted by Joan Lunden, Regis Philbin, and Jonathan Taylor Thomas.\n- 1996: Marked Walt Disney World’s 25th anniversary, hosted by Suzanne Somers and Jerry Van Dyke, and featured a new parade segment inspired by Toy Story.",
+        "es": "During the 1990s, Disney’s Christmas parade was known as \"The Walt Disney World Very Merry Christmas Parade\", an annual holiday broadcast featuring festive parades, classic characters, celebrity guests, and special segments from Disney parks.\n\n- Format and name: Throughout the 1980s and 1990s, the program combined parades from Magic Kingdom and other Disney parks with musical performances, celebrity appearances, and Disney highlights.\n- Network change: In 1996, the broadcast moved from CBS to ABC following Disney’s acquisition of Capital Cities/ABC.\n\n\"Notable editions\":\n- 1990: Hosted by Joan Lunden, Alan Thicke, and Regis Philbin, with appearances from Disneyland and guests including Amy Grant and Jaleel White.\n- 1991: Celebrated Walt Disney World’s 20th anniversary with Joan Lunden, Regis Philbin, and Mayim Bialik, alongside segments featuring Beauty and the Beast and Spectral Magic.\n- 1994: Featured the Magic Kingdom parade and The Lion King segments from Disneyland, hosted by Joan Lunden, Regis Philbin, and Jonathan Taylor Thomas.\n- 1996: Marked Walt Disney World’s 25th anniversary, hosted by Suzanne Somers and Jerry Van Dyke, and featured a new parade segment inspired by Toy Story."
       },
       "cover": "images/special/parade-90s.svg",
       "theme": "xmas90",
-      "parent": "stv-parade"
+      "parent": "stv-parade",
+      "origin": "",
+      "characters": "",
+      "year": "",
+      "tags": [],
+      "hashtags": [],
+      "link": "",
+      "videos": {},
+      "soon": false
     },
     {
       "id": "parade-00s",
