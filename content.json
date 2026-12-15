@@ -692,45 +692,45 @@
   ],
   "gallery": [
     {
-      "src": "images/gallery/1.jpg",
+      "src": "images/gallery/r1797343311704_1.jpg",
       "alt": {
-        "en": "Your photo 1",
-        "es": "Tu foto 1"
+        "en": "Dumbo (1941) - Bill Peet ",
+        "es": ""
       }
     },
     {
       "src": "images/gallery/2.jpg",
       "alt": {
-        "en": "Your photo 2",
-        "es": "Tu foto 2"
+        "en": "",
+        "es": ""
       }
     },
     {
       "src": "images/gallery/3.jpg",
       "alt": {
-        "en": "Your photo 3",
-        "es": "Tu foto 3"
+        "en": "",
+        "es": ""
       }
     },
     {
       "src": "images/gallery/4.jpg",
       "alt": {
-        "en": "Your photo 4",
-        "es": "Tu foto 4"
+        "en": "",
+        "es": ""
       }
     },
     {
       "src": "images/gallery/5.jpg",
       "alt": {
-        "en": "Your photo 5",
-        "es": "Tu foto 5"
+        "en": "",
+        "es": ""
       }
     },
     {
       "src": "images/gallery/6.jpg",
       "alt": {
-        "en": "Your photo 6",
-        "es": "Tu foto 6"
+        "en": "",
+        "es": ""
       }
     }
   ],
