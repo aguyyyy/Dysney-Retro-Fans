@@ -4,15 +4,15 @@
 <meta name="description" content="Retro Disney classics, trivia and nostalgia in English and Spanish. Clásicos, curiosidades y nostalgia de Disney. Unofficial fan site.">
 <meta property="og:title" content="Dysney Retro Fans"><meta property="og:description" content="Clásicos, curiosidades y nostalgia en inglés y español">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@400;700;800&display=swap">
-<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="cortos.css"></head>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@400;700;800&family=Cinzel:wght@500;700&family=Orbitron:wght@900&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="cortos.css"><link rel="stylesheet" href="theme-anime.css"></head>
 <body><div class="layout"><aside class="side"><div class="side-top"><a class="logo" href="#top">DRF</a><button id="menuBtn" class="menu" aria-label="Menu">☰</button></div>
 <div class="side-body"><div class="tools"><button data-lang="en">EN</button><button data-lang="es">ES</button><button id="adminBtn">Admin</button><button id="editBtn" hidden data-i="editmode"></button></div>
 <h4 data-i="side_nav"></h4><nav><a href="#classics" data-i="nav_classics"></a><a href="#special" data-i="nav_special"></a><a href="#facts" data-i="nav_facts"></a><a href="#gallery" data-i="nav_gallery"></a><a href="#community" data-i="nav_community"></a><a href="#soon" data-i="nav_soon"></a></nav>
 <h4 data-i="side_cats"></h4><div class="chips" id="catChips"></div><div class="chips" id="subChips" hidden></div>
 <h4 data-i="side_flags"></h4><div class="chips" id="flagChips"></div></div></aside>
 <div class="content"><main id="top">
-<section class="hero"><div><h1>Dysney Retro Fans</h1><p data-i="tagline"></p>
+<section class="hero"><div class="fx" aria-hidden="true"><i class="sp"></i><i class="sun"></i><i class="gr"></i></div><div><h1>Dysney Retro Fans</h1><p data-i="tagline"></p>
 <div class="cta"><a class="btn" href="#classics" data-i="explore"></a><button id="randBtn" data-i="rand"></button></div><p id="rand" class="rand" aria-live="polite"></p></div></section>
 <div class="adminbar" hidden><span data-i="editHint"></span></div>
 <section id="classics"><h2 data-i="nav_classics"></h2><input type="search" id="q" data-ip="search"><div id="cards" class="grid"></div></section>
@@ -34,4 +34,4 @@
 <div id="dVids"></div>
 <div class="row"><button value="ok" data-i="save"></button><button value="x" formnovalidate data-i="cancel"></button></div></form></dialog>
 <div id="toast" role="status"></div>
-<script src="config.js"></script><script src="subs.js"></script><script src="gh.js"></script><script src="app.js"></script></body></html>
+<script src="config.js"></script><script src="subs.js"></script><script src="gh.js"></script><script src="app.js"></script><script src="snow.js" defer></script></body></html>

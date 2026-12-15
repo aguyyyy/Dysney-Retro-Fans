@@ -1,0 +1,10 @@
+Subir a la RAIZ del repositorio (junto a base.css, app.js, etc.) y reemplazar los existentes:
+
+  index.html        (reemplaza al actual: solo agrega capa decorativa de portada, fuentes, CSS nuevo y snow.js)
+  ver.html          (reemplaza al actual: solo agrega fuentes, CSS nuevo y snow.js)
+  theme-anime.css   (NUEVO: todo el estilo visual)
+  snow.js           (NUEVO: nieve en diciembre y enero + botón ❄)
+
+No se tocó: content.json, i18n.json, images/, app.js, ver.js, player.js, config.js, base.css, admin.*.
+Probar la nieve fuera de temporada: index.html?nieve=1
+Volver al estilo anterior: quitar la línea <link ... theme-anime.css> de index.html y ver.html.

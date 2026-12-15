@@ -1,0 +1,84 @@
+/* ===== Estilo "Anime de lujo": portada neón + sidebar/menú/secciones/galería dorados =====
+   Solo capa visual. No toca contenido (content.json, imágenes, enlaces, categorías, JS).
+   Se carga DESPUÉS de base.css. Para volver al estilo anterior, quitá el <link> a este archivo. */
+:root{--gold:#f2c25b;--gold2:#ffe3a1;--line:#3b2c15;--ink:#f3ecdc;--mut:#b9ac90;--neon:#3be8ff;--neon2:#ff4fd8;
+--f1:"Cinzel","Times New Roman",serif;--f2:"Inter","Segoe UI",Roboto,sans-serif;--f3:"Orbitron","Arial Black",sans-serif}
+body{background:radial-gradient(1000px 600px at 85% -10%,#2a0f3a88,transparent),linear-gradient(180deg,#07040f,#0d0719 55%,#07040f) fixed}
+.layout{grid-template-columns:260px 1fr}
+
+/* ---- Sidebar (estilo A) ---- */
+.side{background:linear-gradient(180deg,#0d0719,#07040f);border-right:1px solid #f2c25b59;padding:1.6rem 1.3rem;gap:.2rem}
+.logo{font:700 1.7rem var(--f1);letter-spacing:.35em;color:var(--gold);text-shadow:none;text-align:center;display:block;padding-bottom:.9rem;background:linear-gradient(90deg,transparent,var(--gold),transparent) bottom/100% 1px no-repeat}
+.side h4{font:500 .72rem var(--f1);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:1.2rem 0 .3rem}
+.side nav{counter-reset:n}
+.side nav a{counter-increment:n;display:flex;gap:.8rem;align-items:baseline;padding:.7rem .3rem;border:0;border-bottom:1px solid #f2c25b1f;border-radius:0;font:500 .86rem var(--f1);letter-spacing:.14em;text-transform:uppercase;color:#d9cdb2}
+.side nav a::before{content:counter(n,decimal-leading-zero);font:400 .7rem var(--f2);letter-spacing:0;color:var(--gold)}
+.side nav a:hover{background:linear-gradient(90deg,#f2c25b1f,transparent);color:var(--gold);border-color:#f2c25b66}
+.tools{justify-content:center;gap:.5rem;margin:.9rem 0 .2rem}
+.tools button{background:none;color:var(--gold);border:1px solid #f2c25b80;border-radius:0;clip-path:none;padding:.3rem .9rem;font:600 .75rem var(--f2);letter-spacing:.2em}
+.tools button.on,.tools button:hover{background:var(--gold);color:#07040f}
+.chips{gap:.35rem}
+.chips button{background:none;border:1px solid #f2c25b4d;border-radius:0;clip-path:none;box-shadow:none;color:#d9cdb2;font:500 .78rem var(--f1);letter-spacing:.12em;text-transform:uppercase;padding:.4rem .7rem}
+.chips button.on,.chips button:hover{background:linear-gradient(90deg,#f2c25b33,transparent);border-color:var(--gold);color:var(--gold)}
+
+/* ---- Botones ---- */
+button,.btn{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#b8661f);color:#07040f;border:0;border-radius:0;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);padding:.55rem 1.4rem;font:700 .8rem var(--f1);letter-spacing:.2em;text-transform:uppercase}
+.like.on{background:var(--red);color:#fff}
+
+/* ---- Títulos de sección ---- */
+h2{font:700 1.3rem var(--f1);letter-spacing:.25em;text-transform:uppercase;color:var(--gold);border-bottom:0;padding-bottom:.9rem;margin-bottom:1.2rem}
+h2::after{width:100%;height:1px;left:0;bottom:0;background:linear-gradient(90deg,var(--gold),transparent)}
+
+/* ---- Secciones enmarcadas ---- */
+section{background:#0c0718c9;border-radius:4px;box-shadow:0 12px 40px #000a;backdrop-filter:blur(4px)}
+section::before,.card::after,figure::after{padding:1px}
+
+/* ---- Portada neón (estilo C) ---- */
+.hero{width:100%;max-width:none;margin:0;border-radius:0;min-height:72vh;display:flex;align-items:center;justify-content:flex-start;text-align:left;padding:3rem clamp(1.4rem,6vw,5rem);overflow:hidden;background:radial-gradient(circle at 75% 15%,#2a1260,#07071a 65%);box-shadow:none;border-bottom:1px solid #3be8ff80}
+.hero::before{display:none}
+.hero>div:not(.fx){position:relative;z-index:2;max-width:34rem}
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fx i{position:absolute;display:block}
+.fx .sp{inset:0;background:repeating-linear-gradient(115deg,#ffffff0a 0 2px,transparent 2px 26px)}
+.fx .sun{right:clamp(1rem,9vw,9rem);top:9%;width:clamp(170px,27vw,320px);aspect-ratio:1;border-radius:50%;background:linear-gradient(180deg,#ffe14a,#ff4fa3 55%,#7b2ff7);box-shadow:0 0 90px 20px #ff4fd88c;overflow:hidden}
+.fx .sun::after{content:"";position:absolute;inset:55% 0 0;background:repeating-linear-gradient(180deg,transparent 0 10px,#150a2e 10px 16px)}
+.fx .gr{left:-20%;right:-20%;bottom:-10px;height:34%;background:repeating-linear-gradient(90deg,#3be8ff99 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,#3be8ff99 0 1px,transparent 1px 40px);transform:perspective(260px) rotateX(62deg);transform-origin:bottom}
+.hero h1{font:900 clamp(2.2rem,6.5vw,4.6rem)/1.05 var(--f3);letter-spacing:.06em;text-shadow:none;margin:0 0 .5rem;color:transparent;background:linear-gradient(90deg,#fff,var(--neon) 45%,var(--neon2));-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 14px #3be8ff99)}
+.hero p{font:500 1.1rem/1.5 var(--f2);color:#cfd2f7;margin:.8rem 0 1.6rem;max-width:30rem}
+.cta{justify-content:flex-start}
+.hero .btn{background:linear-gradient(90deg,var(--neon),#7b2ff7);color:#07071a;box-shadow:0 0 24px #3be8ff88}
+.hero #randBtn{background:none;color:var(--neon2);border:1px solid var(--neon2);clip-path:none;box-shadow:none}
+.rand{background:#07071acc;border:1px solid var(--neon);border-radius:0;color:#e8eaff}
+
+/* ---- Tarjetas y galería (estilo A) ---- */
+.card,figure,.tile{background:#100a1f;border-radius:0;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);box-shadow:none}
+.card::before{background:none;border:1px solid #f2c25b80;border-radius:0;color:var(--gold);font:600 .68rem var(--f1);letter-spacing:.2em;text-transform:uppercase}
+.card h3{font:700 .95rem/1.35 var(--f1);letter-spacing:.06em;color:#fff6e0}
+.card .cover,figure img{filter:saturate(1.05)}.card:hover .cover,figure:hover img{filter:saturate(1.25) brightness(1.06)}
+.card .cover,figure img{transition:filter .25s}
+figcaption{font:500 .72rem var(--f1);letter-spacing:.14em;text-transform:uppercase}
+.facts li{background:#100a1f;border-left:2px solid var(--gold);border-radius:0;font-weight:500}
+.tile{border:1px dashed #f2c25b80;font:600 .9rem var(--f1);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.vp{border:1px solid #f2c25b80;border-radius:0}.vtab{border-radius:0}
+.vbtn .vc b{background:var(--gold)}
+input,textarea,select{border-radius:0;background:#07040f;border:1px solid #f2c25b4d}
+input:focus,textarea:focus{border-color:var(--gold)}
+dialog{border-radius:0;border:1px solid var(--gold);background:#0c0718}
+footer{border-top:1px solid #f2c25b59;font-size:.85rem}
+#toast{border-radius:0;font-family:var(--f1)}
+
+/* ---- Página de lectura/video (ver.html) ---- */
+.topbar{background:#07040f;border-bottom:1px solid #f2c25b66}
+.topbar strong{font:700 1rem var(--f1);letter-spacing:.12em}
+.info h1{font-family:var(--f1)}.poster,.player{border-radius:0}
+
+/* ---- Nieve (solo dic/ene, ver snow.js) ---- */
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
+.snowbtn{padding:.3rem .7rem!important;letter-spacing:0!important}
+
+@media(max-width:900px){.layout{grid-template-columns:1fr}.hero{min-height:62vh;padding:2rem 1.2rem}.fx .sun{opacity:.55}.logo{text-align:left;background:none;padding:0}}
+@media(prefers-reduced-motion:reduce){#snow{display:none}}
+
+/* ---- Retoques ---- */
+[hidden]{display:none!important}
+#toast:not(.show){visibility:hidden}
