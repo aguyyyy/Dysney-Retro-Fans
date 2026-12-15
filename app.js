@@ -16,8 +16,7 @@ async function init(){
   $('#fbLink').href=CONFIG.facebook;$('#igLink').href=CONFIG.instagram;
   $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
   $('#q').oninput=e=>{q=e.target.value.toLowerCase();render()};$('#randBtn').onclick=randFact;
-  $('#adminBtn').onclick=()=>isAdm()?location.href='admin.html':$('#loginDlg').showModal();
-  $('#editBtn').hidden=!isAdm();$('#editBtn').onclick=toggleEdit;$('#loginForm').onsubmit=login;
+  $('#editBtn').hidden=!isAdm();$('#editBtn').onclick=toggleEdit;
   $$('.side nav a').forEach(x=>x.onclick=()=>document.body.classList.remove('menu'));$('#menuBtn').onclick=()=>document.body.classList.toggle('menu');
   const E=Object.entries(CONFIG.flags);
   $('#dFlags').innerHTML=E.map(([k,e])=>`<label class="chk"><input type="checkbox" value="${k}">${flagEl(k)} <small>${esc(t('fl_'+k))}</small></label>`).join('');
@@ -79,8 +78,6 @@ function saveCard(e){const f=e.target;if(e.submitter&&e.submitter.value!=='ok')r
   const p={cat:f.cat.value,sub:f.sub.value,flags:fl,title:{en:f.title_en.value,es:f.title_es.value||f.title_en.value},desc:{en:f.desc_en.value,es:f.desc_es.value||f.desc_en.value},year:f.year.value.trim(),origin:f.origin.value.trim(),characters:f.characters.value.trim(),tags:csv(f.tags.value)};
   if(c0.kind==='video')p.videos=v;p.parent=f.parent.value;const pp=DB.cards.find(x=>x.id===p.parent);if(pp){p.cat=pp.cat;p.sub=pp.sub||''}
   persist(db=>{const c=db.cards.find(x=>x.id===editId);if(c){Object.assign(c,p);delete c.lang}},'Editar: '+p.title.en)}
-function login(e){if(e.submitter&&e.submitter.value==='x')return;e.preventDefault();const f=e.target;
-  if(f.u.value===CONFIG.adminUser&&f.p.value===CONFIG.adminPass){$('#loginMsg').textContent='';f.reset();$('#loginDlg').close();try{sessionStorage.setItem('dr_admin','1')}catch(x){}location.href='admin.html'}else $('#loginMsg').textContent=t('bad')}
 function sendMem(e){e.preventDefault();const f=e.target;
   if(CONFIG.formAction){fetch(CONFIG.formAction,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(()=>{f.reset();toast('✔')}).catch(()=>toast('Error'))}
   else location.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent('Disney memory')}&body=${encodeURIComponent(f.name.value+': '+f.memory.value)}`}

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@400;700;800&family=Cinzel:wght@500;700&family=Orbitron:wght@900&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="cortos.css"><link rel="stylesheet" href="theme-anime.css?v=6"></head>
 <body><div class="layout"><aside class="side"><div class="side-top"><a class="logo" href="#top">DRF</a><button id="menuBtn" class="menu" aria-label="Menu">☰</button></div>
-<div class="side-body"><div class="tools"><button data-lang="en">EN</button><button data-lang="es">ES</button><button id="adminBtn">Admin</button><button id="editBtn" hidden data-i="editmode"></button></div>
+<div class="side-body"><div class="tools"><button data-lang="en">EN</button><button data-lang="es">ES</button><button id="editBtn" hidden data-i="editmode"></button></div>
 <h4 data-i="side_nav"></h4><nav><a href="#classics" data-i="nav_classics"></a><a href="#special" data-i="nav_special"></a><a href="#facts" data-i="nav_facts"></a><a href="#gallery" data-i="nav_gallery"></a><a href="#community" data-i="nav_community"></a><a href="#soon" data-i="nav_soon"></a></nav>
 <h4 data-i="side_cats"></h4><div class="chips" id="catChips"></div><div class="chips" id="subChips" hidden></div>
 <h4 data-i="side_flags"></h4><div class="chips" id="flagChips"></div></div></aside>
@@ -25,7 +25,6 @@
 <section id="soon"><h2 data-i="nav_soon"></h2><div class="grid"><div class="tile" data-i="soon1"></div><div class="tile" data-i="soon2"></div><div class="tile" data-i="soon3"></div></div></section>
 </main>
 <footer><p data-i="disclaimer"></p></footer></div></div>
-<dialog id="loginDlg"><form id="loginForm" method="dialog"><h3 data-i="login"></h3><input name="u" autocomplete="username" data-ip="user"><input name="p" type="password" autocomplete="current-password" data-ip="pass"><p id="loginMsg" class="err"></p><div class="row"><button value="ok" data-i="enter"></button><button value="x" formnovalidate data-i="cancel"></button></div></form></dialog>
 <dialog id="dlg"><form id="cardForm" method="dialog"><h3 data-i="edit"></h3>
 <select name="cat"></select><select name="sub"></select><select name="parent" title="Dentro de"></select><div id="dFlags" class="row"></div>
 <input name="title_en" placeholder="Title (EN)" required><input name="title_es" placeholder="Título (ES)">

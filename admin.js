@@ -1,5 +1,9 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-try{if(sessionStorage.getItem('dr_admin')!=='1')location.replace('index.html')}catch(e){}
+let LOCKED=false;try{LOCKED=sessionStorage.getItem('dr_admin')!=='1'}catch(e){}
+if(LOCKED){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:9999;background:#fff;display:grid;place-items:center';
+o.innerHTML='<form style="display:grid;gap:10px;width:min(320px,90vw);font:16px sans-serif"><h3 style="margin:0">Acceso de administrador</h3><input name="u" autocomplete="username" placeholder="Usuario" style="padding:10px"><input name="p" type="password" autocomplete="current-password" placeholder="Clave" style="padding:10px"><p style="color:#c00;margin:0;min-height:1.2em"></p><button style="padding:10px">Entrar</button><a href="index.html" style="text-align:center">← Volver a la web</a></form>';
+document.body.appendChild(o);const f=o.querySelector('form');
+f.onsubmit=e=>{e.preventDefault();if(f.u.value===CONFIG.adminUser&&f.p.value===CONFIG.adminPass){try{sessionStorage.setItem('dr_admin','1')}catch(x){}location.reload()}else f.querySelector('p').textContent='Datos incorrectos'}}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const G=GH.G,P=new URLSearchParams(location.search),F=()=>$('#pubForm'),KIND={read:'Lectura',video:'Video',collection:'Subcategoría'};
 let UI={es:{}},LIST=[],editing=null,exPages=[],exGal=[],ctx=null;
@@ -146,4 +150,4 @@ function sClick(e){const b=e.target.closest('button');if(!b)return;const d=b.dat
     return sSave((a,db)=>{db.subs[c]=a.filter(y=>y.id!==d.sx)},'Borrar subcategoría')}}
 
 
-init();
+if(!LOCKED)init();
