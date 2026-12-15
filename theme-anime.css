@@ -83,3 +83,9 @@ footer{border-top:1px solid #f2c25b59;font-size:.85rem}
 /* ---- Retoques ---- */
 [hidden]{display:none!important}
 #toast:not(.show){visibility:hidden}
+
+/* ---- Páginas SPECIAL TV (Christmas Parade, etc.): menos espacio sobrante arriba ---- */
+html body[class*=theme-] #app{padding-top:1.9rem}               /* antes 3.4rem; lo justo para despejar las luces */
+body[class*=theme-] .crumbs{margin-top:.3rem}
+body[class*=theme-] .tbanner{margin:.1rem 0 .6rem;font-size:1.7rem;line-height:1.2}
+body[class*=theme-] .tbanner+section,body[class*=theme-] .crumbs+section{margin-top:.8rem}
