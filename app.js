@@ -82,3 +82,20 @@ function sendMem(e){e.preventDefault();const f=e.target;
   if(CONFIG.formAction){fetch(CONFIG.formAction,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(()=>{f.reset();toast('✔')}).catch(()=>toast('Error'))}
   else location.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent('Disney memory')}&body=${encodeURIComponent(f.name.value+': '+f.memory.value)}`}
 init();
+
+/* Galería de la página principal: clic en la imagen = ampliar (flechas/Esc/clic fuera para navegar y cerrar) */
+(()=>{let box,img,cap,cur=0,list=[];
+const build=()=>{if(box)return;box=document.createElement('div');
+box.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:16px;box-sizing:border-box';
+box.innerHTML='<button data-a="x" aria-label="Cerrar" style="position:absolute;top:12px;right:16px;font-size:28px;background:none;border:0;color:#fff;cursor:pointer">✕</button><button data-a="p" aria-label="Anterior" style="position:absolute;left:10px;top:50%;font-size:40px;background:none;border:0;color:#fff;cursor:pointer">‹</button><button data-a="n" aria-label="Siguiente" style="position:absolute;right:10px;top:50%;font-size:40px;background:none;border:0;color:#fff;cursor:pointer">›</button><img style="max-width:92vw;max-height:80vh;object-fit:contain;border-radius:8px"><div style="color:#fff;text-align:center;font:16px sans-serif"></div>';
+img=box.querySelector('img');cap=box.lastChild;document.body.appendChild(box);
+box.onclick=e=>{const a=e.target.dataset.a;if(a==='p')go(cur-1);else if(a==='n')go(cur+1);else if(a==='x'||e.target===box)close()}};
+const go=i=>{cur=(i+list.length)%list.length;img.src=list[cur].src;cap.textContent=list[cur].alt||''};
+const close=()=>{box.style.display='none';document.body.style.overflow=''};
+document.addEventListener('click',e=>{const t=e.target;if(t.tagName!=='IMG'||!t.closest('#galleryGrid'))return;
+list=[...document.querySelectorAll('#galleryGrid img')].map(x=>({src:x.currentSrc||x.src,alt:x.alt}));
+build();go(list.findIndex(x=>x.src===(t.currentSrc||t.src)));box.style.display='flex';document.body.style.overflow='hidden'});
+document.addEventListener('keydown',e=>{if(!box||box.style.display==='none')return;
+if(e.key==='Escape')close();else if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1)});
+document.addEventListener('DOMContentLoaded',()=>{const g=document.getElementById('galleryGrid');if(g)g.style.cursor='zoom-in'});
+})();
