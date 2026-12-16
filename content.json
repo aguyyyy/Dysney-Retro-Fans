@@ -1,6 +1,44 @@
 {
   "cards": [
     {
+      "id": "p1797389533021",
+      "cover": "images/posts/p1797389533021/cover1797389533021.jpg",
+      "pages": [],
+      "kind": "video",
+      "cat": "specialtv",
+      "sub": "",
+      "flags": [
+        "us"
+      ],
+      "title": {
+        "en": "1998 - The Walt Disney World Very Merry Christmas Parade",
+        "es": "1998 - The Walt Disney World Very Merry Christmas Parade"
+      },
+      "desc": {
+        "en": "Was the anual live television broadcast of Disney’s holiday parade from Florida, featuring the Magic Kingdom procession, musical performances, comedy segments, and previews of upcoming park attractions.\n\nHosted by Caroline Rhea and Richard Kind, the special followed Santa Claus’s journey aboard the Disney Magic before his arrival at the park. Mickey Mouse served as Grand Marshal, leading a parade featuring Pluto, toy soldiers, school bands, and floats inspired by classic Disney films such as Snow White and the Seven Dwarfs, Beauty and the Beast, Cinderella, Sleeping Beauty, and The Lion King.\n\nThe broadcast also featured musical performances by *NSYNC at Epcot and Martina McBride at Magic Kingdom, alongside appearances by Wayne Brady, Justin Cooper, and Donny Osmond from different Disney locations. It included previews of attractions and shows such as Buzz Lightyear, Fantasmic!, and the return of the Main Street Electrical Parade, concluding with a traditional Christmas greeting from President Bill Clinton.",
+        "es": "Fue la transmisión en vivo anual de la parada navideña de Disney desde Florida, con la procesión del Magic Kingdom, actuaciones musicales, segmentos de comedia y previas de atracciones del parque que se avecinan.\n\nPresentado por Caroline Rhea y Richard Kind, el programa especial siguió el viaje de Papá Noel a bordo del Disney Magic antes de su llegada al parque. Mickey Mouse sirvió como Gran Marshal, liderando una parada con Pluto, soldados de juguete, bandas escolares y flotadores inspirados en películas clásicas de Disney como Blanca Nieves y los Siete Brujos, La Bella y la Bestia, Cenicienta, La Bella y la Bestia, y el Rey del Lobo.\n\nLa transmisión también incluyó actuaciones musicales de *NSYNC en Epcot y Martina McBride en Magic Kingdom, junto con apariciones de Wayne Brady, Justin Cooper y Donny Osmond de diferentes ubicaciones de Disney. Incluyó previas de atracciones y espectáculos como Buzz Lightyear, Fantasmic!, y el regreso de la Parada Eléctrica de la Calle Principal, concluyendo con un saludo navideño tradicional del presidente Bill Clinton."
+      },
+      "origin": "",
+      "characters": "",
+      "year": "",
+      "parent": "parade-90s",
+      "theme": "",
+      "tags": [],
+      "hashtags": [],
+      "link": "",
+      "videos": {
+        "us": "https://archive.org/details/Walt_Disney_World_Very_Merry_Christmas_Parade_1998-ZDqURZfbH_Y"
+      },
+      "soon": false,
+      "gallery": [],
+      "blocks": [],
+      "more": {
+        "en": "",
+        "es": ""
+      },
+      "related": []
+    },
+    {
       "id": "p1797106512878",
       "cover": "images/posts/p1797106512878/cover1797181721324.jpg",
       "pages": [],
