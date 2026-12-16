@@ -16,7 +16,7 @@ async function init(){
   $('#fbLink').href=CONFIG.facebook;$('#igLink').href=CONFIG.instagram;
   $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
   $('#q').oninput=e=>{q=e.target.value.toLowerCase();render()};$('#randBtn').onclick=randFact;
-  $('#editBtn').hidden=!isAdm();$('#editBtn').onclick=toggleEdit;
+  
   $$('.side nav a').forEach(x=>x.onclick=()=>document.body.classList.remove('menu'));$('#menuBtn').onclick=()=>document.body.classList.toggle('menu');
   const E=Object.entries(CONFIG.flags);
   $('#dFlags').innerHTML=E.map(([k,e])=>`<label class="chk"><input type="checkbox" value="${k}">${flagEl(k)} <small>${esc(t('fl_'+k))}</small></label>`).join('');
@@ -29,10 +29,10 @@ function setLang(l){lang=l;put('dr_lang',l);document.documentElement.lang=l;
   $$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
   document.title=l==='es'?'Dysney Retro Fans | Clásicos y nostalgia de Disney':'Dysney Retro Fans | Retro Disney Classics & Nostalgia';
   $('#rand').textContent='';render();}
-function chips(el,list,cur,lab,fn){el.innerHTML=['all',...list].map(k=>`<button data-k="${k}" class="${k===cur?'on':''}">${esc(lab(k))}</button>`).join('');$$('button',el).forEach(b=>b.onclick=()=>fn(b.dataset.k))}
+function chips(el,list,cur,lab,fn){el.innerHTML=['all',...list].map(k=>`<button data-k="${k}" class="${k===cur?'on':''}">${(v=>v&&v.html?v.html:esc(v))(lab(k))}</button>`).join('');$$('button',el).forEach(b=>b.onclick=()=>fn(b.dataset.k))}
 const go=()=>{document.body.classList.remove('menu');$('#classics').scrollIntoView({behavior:'smooth'})};
 function render(){
-  chips($('#flagChips'),Object.keys(CONFIG.flags),flag,k=>k==='all'?t('f_all'):CONFIG.flags[k]+' '+t('fl_'+k),k=>{flag=k;render()});
+  chips($('#flagChips'),Object.keys(CONFIG.flags),flag,k=>k==='all'?t('f_all'):{html:flagEl(k)+' '+esc(t('fl_'+k))},k=>{flag=k;render()});
   chips($('#catChips'),CONFIG.categories.filter(k=>k!=='specialtv'),cat,k=>t('c_'+k),k=>{cat=k;sub='all';render();go()});
   const ss=CONFIG.subs[cat]||[];$('#subChips').hidden=!ss.length;
   if(ss.length)chips($('#subChips'),ss.map(s=>s.id),sub,k=>k==='all'?t('s_all'):subName(cat,k,lang),k=>{sub=k;render();go()});

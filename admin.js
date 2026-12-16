@@ -20,7 +20,7 @@ async function init(){
   const f=F(),E=Object.entries(CONFIG.flags),nm=k=>esc(UI.es['fl_'+k]||k);
   f.cat.innerHTML=CONFIG.categories.map(k=>`<option value="${k}">${esc(UI.es['c_'+k]||k)}</option>`).join('');
   $('#fCat').innerHTML='<option value="">Todas</option>'+f.cat.innerHTML;
-  $('#flagBox').innerHTML=E.map(([k,e])=>`<div class="frow"><label class="chk"><input type="checkbox" value="${k}"> ${e} ${nm(k)}</label><input data-v="${k}" placeholder="URL del video de ${nm(k)} (https://...)" hidden></div>`).join('');$('#flagBox').onchange=flagUI;
+  $('#flagBox').innerHTML=E.map(([k,e])=>`<div class="frow"><label class="chk"><input type="checkbox" value="${k}"> ${flagEl(k)} ${nm(k)}</label><input data-v="${k}" placeholder="URL del video de ${nm(k)} (https://...)" hidden></div>`).join('');$('#flagBox').onchange=flagUI;
   if(G.owner===CONFIG.adminUser||G.token===CONFIG.adminPass)GH.save({owner:location.hostname.endsWith('github.io')?location.hostname.split('.')[0]:'',token:''});
   const g=$('#ghForm');['owner','repo','branch','token'].forEach(k=>g[k].value=G[k]||'');
   g.onsubmit=connect;$('#ghClear').onclick=()=>{GH.save({token:''});g.token.value='';say('#ghMsg','Token borrado de este dispositivo.',1);list()};
@@ -110,7 +110,7 @@ function addBlock(b){b=b&&b.nodeType?{}:(b||{});const el=document.createElement(
   <label>Nombre en inglés (si queda vacío se usa el español)</label><input data-f="label_en" value="${esc(lb.en||'')}">
   <label>Portada del bloque (horizontal 3:2).${b.cover?' Ya tiene una: elegí otra solo si querés reemplazarla.':''}</label><input type="file" data-f="cover" accept="image/*">
   <label>Banderas de este bloque (al marcar cada una aparece su URL)</label>
-  ${Object.entries(CONFIG.flags).map(([k,e])=>`<div class="frow"><label class="chk"><input type="checkbox" data-c="${k}" ${vs[k]?'checked':''}> ${e} ${nm(k)}</label><input data-bv="${k}" value="${esc(vs[k]||'')}" placeholder="URL del video de ${nm(k)} (https://...)" ${vs[k]?'':'hidden'}></div>`).join('')}
+  ${Object.entries(CONFIG.flags).map(([k,e])=>`<div class="frow"><label class="chk"><input type="checkbox" data-c="${k}" ${vs[k]?'checked':''}> ${flagEl(k)} ${nm(k)}</label><input data-bv="${k}" value="${esc(vs[k]||'')}" placeholder="URL del video de ${nm(k)} (https://...)" ${vs[k]?'':'hidden'}></div>`).join('')}
   <label>Descripción en español</label><textarea data-f="desc_es" rows="3">${esc(b.desc&&b.desc.es||'')}</textarea>
   <label>Descripción en inglés (si queda vacía se usa la española)</label><textarea data-f="desc_en" rows="3">${esc(b.desc&&b.desc.en||'')}</textarea>
   <div data-gal></div><label>Imágenes de la galería de este bloque (elegí varias; se ordenan por nombre)</label><input type="file" data-f="gallery" accept="image/*" multiple>`;
