@@ -14,6 +14,9 @@ async function init(){
   VPT=t;lbInit();draw();
 }
 const kidsOf=()=>{const k=ALL.filter(x=>x.parent===C.id);return k.length||!C.sub?k:ALL.filter(c=>c.id!==C.id&&!c.parent&&c.cat===C.cat&&c.sub===C.sub&&c.kind!=='collection')};
+const FBRE=/^https?:\/\/(?:[\w-]+\.)?(?:facebook\.com|fb\.watch|fb\.com)\//i;
+const srcLink=o=>{if(o.link)return o.link;for(const u of Object.values(o.videos||{})){if(!FBRE.test(u))continue;try{const x=new URL(u);if(/\/plugins\//.test(x.pathname)&&x.searchParams.get('href'))return x.searchParams.get('href')}catch(e){}return u}return''};
+const srcBtn=o=>{const u=srcLink(o);return u?`<p><a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t('source'))} ↗</a></p>`:''};
 const PREV=isAdm()&&/[?&]preview\b/.test(location.search);
 const inSoon=c=>{for(let n=0;c&&n<8;n++,c=ALL.find(x=>x.id===c.parent))if(c.soon)return true;return false};
 const themeOf=c=>{for(let n=0;c&&n<6;n++,c=ALL.find(x=>x.id===c.parent))if(c.theme)return c.theme;return''};
@@ -46,7 +49,7 @@ function draw(){const A=$('#app');document.documentElement.lang=lang;
   document.title=tr(C.title)+' | Dysney Retro Fans';$('#ttl').textContent=tr(C.title);
   const m=[C.year,C.sub?subName(C.cat,C.sub,lang):'',C.origin,C.characters,(C.tags||[]).join(', ')].filter(Boolean).join(' · '),rd=C.kind==='read',vd=C.kind==='video';pages=C.pages||[];
   $('#modes').hidden=!rd;$$('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
-  const det=`<div><h1>${esc(tr(C.title))}</h1><p>${flagsOf(C).map(flagEl).join(' ')}</p>${m?`<p class="meta">${esc(m)}</p>`:''}<p>${esc(tr(C.desc))}</p>${C.link?`<p><a class="btn" href="${esc(C.link)}" target="_blank" rel="noopener noreferrer">${esc(t('source'))} ↗</a></p>`:''}</div>`;
+  const det=`<div><h1>${esc(tr(C.title))}</h1><p>${flagsOf(C).map(flagEl).join(' ')}</p>${m?`<p class="meta">${esc(m)}</p>`:''}<p>${esc(tr(C.desc))}</p>${srcBtn(C)}</div>`;
   let body;
   if(vd)body=videoBody(det)+endBlock();
   else{const info=`<section class="info">${C.cover?`<img src="${esc(C.cover)}" alt="${esc(tr(C.title))}">`:''}${det}</section>`;
@@ -73,7 +76,7 @@ function videoBody(det){
   const blocks=BL.map((b,i)=>{
     if(i===0)return`<section class="vlayout vblock"><div class="vleft">${vpHTML(C,playing?fl:null)||`<p>${esc(t('novid'))}</p>`}${strip(0)}</div><div class="vright">${det}</div></section>`;
     const v=b.videos||{},ps={id:C.id+'__b'+i,kind:'video',cover:b.cover||C.cover,videos:v,flags:b.flags||Object.keys(v)};
-    return`<section class="vlayout vblock"><div class="vleft">${vpHTML(ps,null)||`<p>${esc(t('novid'))}</p>`}${strip(i)}</div><div class="vright"><div><h2 class="vh">${esc(lbl(b,i))}</h2><p>${flagsOf(ps).map(flagEl).join(' ')}</p><p>${esc(tr(b.desc))}</p></div></div></section>`}).join('');
+    return`<section class="vlayout vblock"><div class="vleft">${vpHTML(ps,null)||`<p>${esc(t('novid'))}</p>`}${strip(i)}</div><div class="vright"><div><h2 class="vh">${esc(lbl(b,i))}</h2><p>${flagsOf(ps).map(flagEl).join(' ')}</p><p>${esc(tr(b.desc))}</p>${srcBtn(b)}</div></div></section>`}).join('');
   if(!hasMore)return blocks;
   let off=0;const gal=BL.map((b,i)=>{const g=GALS[i];if(!g.length)return'';const o=off;off+=g.length;
     return(BL.length>1?`<h3>${esc(lbl(b,i))}</h3>`:'')+`<div class="gall">${g.map((p,j)=>`<img loading="lazy" data-gk="all" data-n="${o+j}" src="${esc(p)}" alt="">`).join('')}</div>`}).join('');
