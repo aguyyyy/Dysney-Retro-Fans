@@ -14,6 +14,8 @@ async function init(){
   VPT=t;lbInit();draw();
 }
 const kidsOf=()=>{const k=ALL.filter(x=>x.parent===C.id);return k.length||!C.sub?k:ALL.filter(c=>c.id!==C.id&&!c.parent&&c.cat===C.cat&&c.sub===C.sub&&c.kind!=='collection')};
+const PREV=isAdm()&&/[?&]preview\b/.test(location.search);
+const inSoon=c=>{for(let n=0;c&&n<8;n++,c=ALL.find(x=>x.id===c.parent))if(c.soon)return true;return false};
 const themeOf=c=>{for(let n=0;c&&n<6;n++,c=ALL.find(x=>x.id===c.parent))if(c.theme)return c.theme;return''};
 const TEMO={valentine:'💘 💌 💘',halloween:'🎃 🦇 👻',xmas:'🎄 ❄️ 🎁',xmas80:'🎄 ✨ 📼',xmas90:'🎁 🎄 📺',xmas00:'❄️ 🎄 💿',xmas10:'⭐ 🎄 🎁',xmas20:'✨ 🎄 🕯️'};
 function crumbs(){const ch=[];for(let c=ALL.find(x=>x.id===C.parent),n=0;c&&n<6;c=ALL.find(x=>x.id===c.parent),n++)ch.unshift(c);
@@ -26,7 +28,7 @@ async function mvKid(id,dir,del){if(!GH.ready())return alert(t('needgh'));const 
 function collectionHTML(){const ad=isAdm(),it=kidsOf();
   const add='';
   const ctl=c=>'';
-  return`<section>${add}<div class="grid small">${it.map(c=>c.soon&&!ad?`<div class="kid"><div class="mini soon${c.kind==='collection'?' col':''}"><div class="cwrap">${c.cover?`<img loading="lazy" src="${esc(c.cover)}" alt="">`:''}</div><span><b>${esc(tr(c.title))}</b></span></div></div>`:`<div class="kid"><a class="mini${c.kind==='collection'?' col':''}" href="ver.html?id=${encodeURIComponent(c.id)}">${c.cover?`<img loading="lazy" src="${esc(c.cover)}" alt="">`:''}<span><b>${esc(tr(c.title))}</b></span><span>${flagsOf(c).map(flagEl).join(' ')}</span><span class="btn">${esc(t('view'))}</span></a>${ctl(c)}</div>`).join('')||`<p>${esc(t('noitems'))}</p>`}</div></section>`}
+  return`<section>${add}<div class="grid small">${it.map(c=>c.soon&&!PREV?`<div class="kid"><div class="mini soon${c.kind==='collection'?' col':''}"><div class="cwrap">${c.cover?`<img loading="lazy" src="${esc(c.cover)}" alt="">`:''}</div><span><b>${esc(tr(c.title))}</b></span></div></div>`:`<div class="kid"><a class="mini${c.kind==='collection'?' col':''}" href="ver.html?id=${encodeURIComponent(c.id)}">${c.cover?`<img loading="lazy" src="${esc(c.cover)}" alt="">`:''}<span><b>${esc(tr(c.title))}</b></span><span>${flagsOf(c).map(flagEl).join(' ')}</span><span class="btn">${esc(t('view'))}</span></a>${ctl(c)}</div>`).join('')||`<p>${esc(t('noitems'))}</p>`}</div></section>`}
 function endBlock(){const u=encodeURIComponent(location.href.split('#')[0]),x=encodeURIComponent(tr(C.title)+' | Dysney Retro Fans');
   return`<div class="end"><div class="share"><button class="like ${likes[C.id]?'on':''}" id="likeBtn">♥ ${esc(t('like'))}</button><span>${esc(t('share'))}:</span>
   <a class="btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=${u}&text=${x}">X</a>
@@ -39,7 +41,7 @@ function comments(){const g=CONFIG.giscus,box=$('#comments');
 function draw(){const A=$('#app');document.documentElement.lang=lang;
   $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$('#back').textContent=t('back');
   $$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
-  if(C&&C.soon&&!isAdm()){document.title='Dysney Retro Fans';$('#ttl').textContent='';$('#modes').hidden=true;A.innerHTML=`<section><p style="text-align:center;font-size:1.3rem">⏳ ${esc(t('soon'))}</p></section>`;return}
+  if(C&&inSoon(C)&&!PREV){document.title='Dysney Retro Fans';$('#ttl').textContent='';$('#modes').hidden=true;A.innerHTML=`<section><p style="text-align:center;font-size:1.3rem">⏳ ${esc(t('soon'))}</p></section>`;return}
   if(!C){A.innerHTML=`<section><p>${esc(t('nf'))}</p></section>`;$('#modes').hidden=true;return}
   document.title=tr(C.title)+' | Dysney Retro Fans';$('#ttl').textContent=tr(C.title);
   const m=[C.year,C.sub?subName(C.cat,C.sub,lang):'',C.origin,C.characters,(C.tags||[]).join(', ')].filter(Boolean).join(' · '),rd=C.kind==='read',vd=C.kind==='video';pages=C.pages||[];
@@ -63,7 +65,7 @@ function draw(){const A=$('#app');document.documentElement.lang=lang;
 /* Video con varios bloques (versiones), galería debajo de cada video y sección «Ver más» */
 let GALS=[],ALLG=[];
 const relOf=()=>{let r=(C.related||[]).map(id=>ALL.find(x=>x.id===id)).filter(Boolean);
-  if(!r.length)r=ALL.filter(c=>c.kind==='video'&&c.id!==C.id&&(C.parent?c.parent===C.parent:(!c.parent&&C.sub&&c.cat===C.cat&&c.sub===C.sub)));return r.filter(c=>!c.soon||isAdm()).slice(0,12)};
+  if(!r.length)r=ALL.filter(c=>c.kind==='video'&&c.id!==C.id&&(C.parent?c.parent===C.parent:(!c.parent&&C.sub&&c.cat===C.cat&&c.sub===C.sub)));return r.filter(c=>!inSoon(c)||PREV).slice(0,12)};
 function videoBody(det){
   const BL=[{label:C.title,gallery:C.gallery||[]},...(C.blocks||[])];GALS=BL.map(b=>b.gallery||[]);ALLG=[].concat(...GALS);
   const rel=relOf(),more=tr(C.more),hasMore=!!(ALLG.length||more||rel.length),lbl=(b,i)=>tr(b.label)||t('version')+' '+(i+1);

@@ -51,7 +51,7 @@ footer{text-align:center;padding:1.6rem 1rem;margin-top:2rem;color:var(--mut);bo
 
 /* Banderas: México clásico (antiguo), moderno y moderno brillante */
 .fe{display:inline-block;line-height:1}.fe img{height:1em;width:auto;display:block;border-radius:2px;box-shadow:0 0 0 1px #0004}
-.fe-mx{filter:saturate(1.1) drop-shadow(0 0 2px #fff3b0) drop-shadow(0 0 7px #f2b705) drop-shadow(0 0 14px #f2b70599)}
+.fe-mx{filter:sepia(.3) saturate(1.2) brightness(1.04)}.fe-mx img{box-shadow:0 0 0 1px #d9a520}
 .fe-mx2{filter:saturate(1.25) contrast(1.05)}
 .fe-mx3{filter:saturate(1.4) drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px #1e90ff);animation:feglow 1.6s ease-in-out infinite alternate}
 @keyframes feglow{from{filter:saturate(1.4) drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px #1e90ff)}to{filter:saturate(1.7) drop-shadow(0 0 6px #fff) drop-shadow(0 0 16px #1e90ff)}}
