@@ -71,17 +71,18 @@ const relOf=()=>{let r=(C.related||[]).map(id=>ALL.find(x=>x.id===id)).filter(Bo
   if(!r.length)r=ALL.filter(c=>c.kind==='video'&&c.id!==C.id&&(C.parent?c.parent===C.parent:(!c.parent&&C.sub&&c.cat===C.cat&&c.sub===C.sub)));return r.filter(c=>!inSoon(c)||PREV).slice(0,12)};
 function videoBody(det){
   const BL=[{label:C.title,gallery:C.gallery||[]},...(C.blocks||[])];GALS=BL.map(b=>b.gallery||[]);ALLG=[].concat(...GALS);
-  const rel=relOf(),more=tr(C.more),hasMore=!!(ALLG.length||more||rel.length),lbl=(b,i)=>tr(b.label)||t('version')+' '+(i+1);
+  const rel=relOf(),more=tr(C.more),hasMore=!!(ALLG.length||more),lbl=(b,i)=>tr(b.label)||t('version')+' '+(i+1);
   const strip=i=>{const g=GALS[i];return(g.length?`<div class="gstrip">${g.slice(0,6).map((p,j)=>`<img loading="lazy" data-gk="${i}" data-n="${j}" src="${esc(p)}" alt="">`).join('')}</div>`:'')+(hasMore?`<p class="gmore"><a class="btn blue" href="#vermas">${esc(t('seemore'))}</a></p>`:'')};
   const blocks=BL.map((b,i)=>{
     if(i===0)return`<section class="vlayout vblock"><div class="vleft">${vpHTML(C,playing?fl:null)||`<p>${esc(t('novid'))}</p>`}${strip(0)}</div><div class="vright">${det}</div></section>`;
     const v=b.videos||{},ps={id:C.id+'__b'+i,kind:'video',cover:b.cover||C.cover,videos:v,flags:b.flags||Object.keys(v)};
     return`<section class="vlayout vblock"><div class="vleft">${vpHTML(ps,null)||`<p>${esc(t('novid'))}</p>`}${strip(i)}</div><div class="vright"><div><h2 class="vh">${esc(lbl(b,i))}</h2><p>${flagsOf(ps).map(flagEl).join(' ')}</p><p>${esc(tr(b.desc))}</p>${srcBtn(b)}</div></div></section>`}).join('');
-  if(!hasMore)return blocks;
+  const relHTML=(()=>{if(!rel.length)return'';const g={};rel.forEach(c=>(g[c.cat||'']=g[c.cat||'']||[]).push(c));
+    return`<section class="vrel"><h2>${esc(t('morevids'))}</h2>${Object.keys(g).map(k=>`${k&&Object.keys(g).length>0?`<h3>${esc(t('c_'+k))}</h3>`:''}<div class="grid small">${g[k].map(c=>`<a class="mini vthumb" href="ver.html?id=${encodeURIComponent(c.id)}">${c.cover?`<img loading="lazy" src="${esc(c.cover)}" alt="">`:''}<span><b>${esc(tr(c.title))}</b></span><span class="btn">${esc(t('view'))}</span></a>`).join('')}</div>`).join('')}</section>`})();
+  if(!hasMore)return blocks+relHTML;
   let off=0;const gal=BL.map((b,i)=>{const g=GALS[i];if(!g.length)return'';const o=off;off+=g.length;
     return(BL.length>1?`<h3>${esc(lbl(b,i))}</h3>`:'')+`<div class="gall">${g.map((p,j)=>`<img loading="lazy" data-gk="all" data-n="${o+j}" src="${esc(p)}" alt="">`).join('')}</div>`}).join('');
-  const vids=rel.length?`<h3>${esc(t('morevids'))}</h3><div class="grid small">${rel.map(c=>`<a class="mini vthumb" href="ver.html?id=${encodeURIComponent(c.id)}">${c.cover?`<img loading="lazy" src="${esc(c.cover)}" alt="">`:''}<span><b>${esc(tr(c.title))}</b></span><span class="btn">${esc(t('view'))}</span></a>`).join('')}</div>`:'';
-  return blocks+`<section class="vermas" id="vermas"><h2>${esc(t('moretitle'))}</h2>${more?`<p>${esc(more)}</p>`:''}${gal}${vids}</section>`}
+  return blocks+`<section class="vermas" id="vermas"><h2>${esc(t('moretitle'))}</h2>${more?`<p>${esc(more)}</p>`:''}${gal}</section>`+relHTML}
 /* Visor a pantalla completa */
 const lb=$('#lb'),im=$('#lbImg'),apply=()=>im.style.transform=`translate(-50%,-50%) translate(${X}px,${Y}px) scale(${Z})`;
 function show(i){if(!pages.length)return;cur=(i+pages.length)%pages.length;Z=1;X=Y=0;im.src=pages[cur];apply();$('#lbCount').textContent=`${cur+1} / ${pages.length}`}

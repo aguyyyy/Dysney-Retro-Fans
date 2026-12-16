@@ -85,3 +85,6 @@ footer{text-align:center;padding:1.6rem 1rem;margin-top:2rem;color:var(--mut);bo
 .card.is-soon .cover,.mini.soon img{filter:saturate(.6) brightness(.85)}
 .card.is-soon .cover,.mini.soon{cursor:default}
 .mini.soon{pointer-events:none}
+
+.vend{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:#000 center/cover no-repeat}.vend::before{content:"";position:absolute;inset:0;background:#000b}.vend .btn{position:relative;font-size:1.1rem;cursor:pointer}
+.vrel{margin-top:2rem}.vrel h3{margin:1.2rem 0 .5rem}
