@@ -1,6 +1,44 @@
 {
   "cards": [
     {
+      "id": "p1797540078375",
+      "cover": "images/posts/p1797540078375/cover1797540078375.jpg",
+      "pages": [],
+      "kind": "video",
+      "cat": "specialtv",
+      "sub": "walt-disney-christmas-parade",
+      "flags": [
+        "us"
+      ],
+      "title": {
+        "en": "1984 - Walt Disney World Christmas Day Parade",
+        "es": "1984 - Walt Disney World Christmas Day Parade"
+      },
+      "desc": {
+        "en": "traducelo al ingles\nOn December 25, 1984, ABC broadcast the second edition of the Walt Disney World Very Merry Christmas Parade live from Magic Kingdom in Florida, hosted by Joan Lunden, Bruce Jenner, and Regis Philbin.\n\nThe parade covered 1.2 miles from Frontierland to Main Street, U.S.A., featuring colorful floats and classic Disney characters. One of its main highlights was Cinderella's Crystal Castle, standing 17 feet tall, accompanied by the Fairy Godmother, Prince Charming, and other characters.\n\nThe broadcast also featured musical performances, footage of EPCOT Center, clips from classic Disney animated films, and Christmas greetings from Disneyland and Japan.",
+        "es": "El 25 de diciembre de 1984, ABC transmitió en vivo la segunda edición del Walt Disney World Very Merry Christmas Parade desde Magic Kingdom, Florida, con Joan Lunden, Bruce Jenner y Regis Philbin como presentadores.\n\nEl desfile recorrió 1,2 millas desde Frontierland hasta Main Street, U.S.A., con carrozas y personajes clásicos de Disney. Entre sus principales atractivos destacó el Castillo de Cristal de Cenicienta, de 17 pies de altura, acompañado por el Hada Madrina, el Príncipe Encantador y otros personajes.\n\nLa transmisión también incluyó números musicales, imágenes de EPCOT Center, fragmentos de clásicos animados y saludos navideños desde Disneyland y Japón."
+      },
+      "origin": "",
+      "characters": "",
+      "year": "1984",
+      "parent": "parade-80s",
+      "theme": "",
+      "tags": [],
+      "hashtags": [],
+      "link": "",
+      "videos": {
+        "us": "https://www.youtube.com/watch?v=iOw1QM0r3XM"
+      },
+      "soon": false,
+      "gallery": [],
+      "blocks": [],
+      "more": {
+        "en": "",
+        "es": ""
+      },
+      "related": []
+    },
+    {
       "id": "p1797512942893",
       "cover": "images/posts/p1797512942893/cover1797512942893.jpg",
       "pages": [],
