@@ -570,7 +570,6 @@
       "id": "c2",
       "cat": "movies",
       "sub": "",
-      "lang": "mix",
       "title": {
         "en": "The Aristocats (1970)",
         "es": "Los Aristogatos (1970)"
@@ -580,7 +579,30 @@
         "es": "Tarjeta de ejemplo: reemplazala con tu texto."
       },
       "link": "",
-      "video": ""
+      "video": "",
+      "kind": "video",
+      "flags": [
+        "mx"
+      ],
+      "origin": "",
+      "characters": "",
+      "year": "",
+      "parent": "",
+      "theme": "",
+      "tags": [],
+      "hashtags": [],
+      "videos": {
+        "mx": "https://ok.ru/video/6752820005398"
+      },
+      "soon": false,
+      "cover": "images/posts/c2/cover1797528139638.jpg",
+      "gallery": [],
+      "blocks": [],
+      "more": {
+        "en": "",
+        "es": ""
+      },
+      "related": []
     },
     {
       "id": "c3",
