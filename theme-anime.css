@@ -89,3 +89,9 @@ html body[class*=theme-] #app{padding-top:1.9rem}               /* antes 3.4rem;
 body[class*=theme-] .crumbs{margin-top:.3rem}
 body[class*=theme-] .tbanner{margin:.1rem 0 .6rem;font-size:1.7rem;line-height:1.2}
 body[class*=theme-] .tbanner+section,body[class*=theme-] .crumbs+section{margin-top:.8rem}
+
+/* ===== Rendimiento: sin efectos que redibujen la pantalla todo el tiempo ===== */
+section{backdrop-filter:none!important;box-shadow:0 4px 14px #0008}
+section::before,.card::after,figure::after{animation:none!important}
+body[class*=theme-]::before,body[class*=theme-]::after{animation:none!important;filter:none!important}
+html body,html body[class]{background-attachment:scroll!important}
