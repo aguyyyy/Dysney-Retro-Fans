@@ -1,6 +1,44 @@
 {
   "cards": [
     {
+      "id": "p1797544906371",
+      "cover": "images/posts/p1797544906371/cover1797544906372.jpg",
+      "pages": [],
+      "kind": "video",
+      "cat": "specialtv",
+      "sub": "",
+      "flags": [
+        "us"
+      ],
+      "title": {
+        "en": "1987 - Walt Disney World Very Merry Christmas Parade",
+        "es": "1987 - Walt Disney World Very Merry Christmas Parade"
+      },
+      "desc": {
+        "en": "The broadcast was hosted by Joan Lunden, Regis Philbin, and Alan Thicke, making Thicke's debut on the special. Cinderella served as Grand Marshal, accompanied by a behind-the-scenes segment about the making of her classic animated film.\n\nUnder the theme “Christmas Around America,” the parade celebrated different regions of the United States, featuring Mickey and Minnie dressed in Americana-style outfits, live musical performances, and a children's choir of 12,200 members. The special also included international Christmas greetings and a preview of upcoming Walt Disney World projects, particularly the construction of Disney-MGM Studios.",
+        "es": "La transmisión contó con la conducción de Joan Lunden, Regis Philbin y Alan Thicke, quien debutó en el especial. Cenicienta fue la Gran Mariscal, acompañada de un segmento dedicado a la realización de su película clásica.\n\nBajo la temática «Christmas Around America», el desfile celebró distintas regiones de Estados Unidos, con Mickey y Minnie vestidos al estilo Americana, música en vivo y la participación de un coro infantil de 12.200 integrantes. También incluyó saludos navideños internacionales y un adelanto de los futuros proyectos de Walt Disney World, especialmente la construcción de Disney-MGM Studios."
+      },
+      "origin": "",
+      "characters": "",
+      "year": "1987",
+      "parent": "parade-80s",
+      "theme": "",
+      "tags": [],
+      "hashtags": [],
+      "link": "",
+      "videos": {
+        "us": "https://www.youtube.com/watch?v=xJQW02o7ZkQ"
+      },
+      "soon": false,
+      "gallery": [],
+      "blocks": [],
+      "more": {
+        "en": "",
+        "es": ""
+      },
+      "related": []
+    },
+    {
       "id": "p1797542587061",
       "cover": "images/posts/p1797542587061/cover1797542587061.jpg",
       "pages": [],
