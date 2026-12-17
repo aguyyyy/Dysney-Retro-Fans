@@ -594,7 +594,7 @@
       "videos": {
         "mx": "https://ok.ru/video/6752820005398"
       },
-      "soon": false,
+      "soon": true,
       "cover": "images/posts/c2/cover1797528139638.jpg",
       "gallery": [],
       "blocks": [],
