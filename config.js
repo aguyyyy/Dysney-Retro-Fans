@@ -18,7 +18,7 @@ const CONFIG={
 };
 /* Lo de abajo no hace falta tocarlo */
 const flagsOf=c=>c.flags||(c.lang==='en'?['us']:c.lang==='es'?['mx','ar','es']:c.lang==='mix'?['us','mx','ar','es']:[]);
-const FLAGIMG={mx2:'mx',mx3:'mx'};
-const flagEl=k=>`<span class="fe fe-${k}"><img src="images/flags/${FLAGIMG[k]||k}.svg" alt="" draggable="false"></span>`;
+const FLAGIMG={mx2:'mx',mx3:'mx'},FLAGEXT={bb:'png'};
+const flagEl=k=>`<span class="fe fe-${k}"><img src="images/flags/${FLAGIMG[k]||k}.${FLAGEXT[k]||'svg'}" alt="" draggable="false"></span>`;
 const unwrap=s=>{s=String(s||'').trim();const m=/<iframe[^>]*\ssrc=["']([^"']+)/i.exec(s);if(m)s=m[1].trim().replace(/&amp;/g,'&');return s.startsWith('//')?'https:'+s:s};
 const subName=(cat,id,l)=>{const s=(CONFIG.subs[cat]||[]).find(x=>x.id===id);return s?(s[l]||s.en):id};
