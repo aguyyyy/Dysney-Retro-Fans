@@ -54,7 +54,7 @@
       "sub": "",
       "flags": [
         "us",
-        "mx",
+        "bb",
         "es"
       ],
       "title": {
@@ -75,7 +75,7 @@
       "link": "",
       "videos": {
         "us": "https://www.youtube.com/watch?v=e4Lx5Bmpojw",
-        "mx": "https://www.facebook.com/reel/1646020137225927",
+        "bb": "https://www.facebook.com/reel/1646020137225927",
         "es": "https://www.facebook.com/reel/1808446943524411"
       },
       "soon": false,
