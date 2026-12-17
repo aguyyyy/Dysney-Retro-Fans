@@ -1,6 +1,44 @@
 {
   "cards": [
     {
+      "id": "p1797542587061",
+      "cover": "images/posts/p1797542587061/cover1797542587061.jpg",
+      "pages": [],
+      "kind": "video",
+      "cat": "specialtv",
+      "sub": "",
+      "flags": [
+        "us"
+      ],
+      "title": {
+        "en": "1986 - Walt Disney World Very Merry Christmas Parade",
+        "es": "1986 - Walt Disney World Very Merry Christmas Parade"
+      },
+      "desc": {
+        "en": "On December 25, 1986, ABC broadcast the Walt Disney World Very Merry Christmas Parade live from Magic Kingdom in Florida, hosted by Joan Lunden, Ben Vereen, and Regis Philbin. The approximately 90-minute special celebrated the 15th anniversary of Walt Disney World and paid tribute to Snow White and the Seven Dwarfs, with Snow White serving as the parade’s Grand Marshal.\n\nThe celebration featured floats and classic Disney characters, including Cinderella, Pinocchio, and the cast of The Jungle Book. The parade opened with a marching band made up of more than 500 students. The broadcast also included Christmas greetings to various countries and American military personnel stationed overseas.",
+        "es": "El 25 de diciembre de 1986, ABC transmitió en vivo el Walt Disney World Very Merry Christmas Parade desde Magic Kingdom, Florida, con Joan Lunden, Ben Vereen y Regis Philbin como anfitriones. El especial, de aproximadamente 90 minutos, celebró el 15.º aniversario de Walt Disney World y rindió homenaje a Blancanieves y los siete enanitos, con Blancanieves como Gran Mariscal del desfile.\n\nLa celebración incluyó carrozas y personajes clásicos de Disney, como Cenicienta, Pinocho y los protagonistas de El libro de la selva. La apertura estuvo a cargo de una banda escolar integrada por más de 500 estudiantes. La transmisión también incluyó saludos navideños destinados a distintos países y a militares estadounidenses en el extranjero."
+      },
+      "origin": "",
+      "characters": "",
+      "year": "",
+      "parent": "parade-80s",
+      "theme": "",
+      "tags": [],
+      "hashtags": [],
+      "link": "",
+      "videos": {
+        "us": "https://www.youtube.com/watch?v=xE0msdfO8i4"
+      },
+      "soon": false,
+      "gallery": [],
+      "blocks": [],
+      "more": {
+        "en": "",
+        "es": ""
+      },
+      "related": []
+    },
+    {
       "id": "p1797541546438",
       "cover": "images/posts/p1797541546438/cover1797541546438.jpg",
       "pages": [],
