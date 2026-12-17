@@ -47,12 +47,13 @@
     },
     {
       "id": "p1797451694340",
-      "cover": "",
+      "cover": "images/posts/p1797451694340/cover1797513764213.jpg",
       "pages": [],
       "kind": "video",
       "cat": "shorts",
       "sub": "",
       "flags": [
+        "us",
         "mx",
         "es"
       ],
@@ -61,8 +62,8 @@
         "es": "El Lobo Feroz, Caperucita Roja y Los Tres Cerditos (1934)"
       },
       "desc": {
-        "en": "",
-        "es": ""
+        "en": "The Big Bad Wolf (1934) is a Technicolor animated short from the Silly Symphonies series, directed by Burt Gillett. It was conceived as a sequel to The Three Little Pigs (1933), combining its characters with the classic tale of Little Red Riding Hood.\n\nThe story follows Little Red Riding Hood and the Three Little Pigs as they travel to Grandma’s house, where they encounter the Big Bad Wolf, who tries to deceive them in disguise. Practical Pig eventually steps in to save the day.\n\nThe success of The Three Little Pigs inspired this new adventure, continuing the stories of the three pigs and the wolf.",
+        "es": "The Big Bad Wolf (1934) es un cortometraje de animación en Technicolor de la serie Silly Symphonies, dirigido por Burt Gillett y concebido como secuela de Los tres cerditos (1933), combinando su historia con el cuento de Caperucita Roja.\n\nLa trama sigue a Caperucita y los cerditos músicos durante su camino hacia la casa de la abuela, donde se encuentran con el Lobo Feroz, quien intenta engañarlos mediante un disfraz. Finalmente, Cerdito Práctico interviene para salvarlos.\n\nEl éxito de Los tres cerditos impulsó esta nueva aventura y dio continuidad a las historias del trío de cerditos y el lobo."
       },
       "origin": "",
       "characters": "",
@@ -73,6 +74,7 @@
       "hashtags": [],
       "link": "",
       "videos": {
+        "us": "https://www.youtube.com/watch?v=e4Lx5Bmpojw",
         "mx": "https://www.facebook.com/reel/1646020137225927",
         "es": "https://www.facebook.com/reel/1808446943524411"
       },
