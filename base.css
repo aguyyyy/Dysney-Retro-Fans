@@ -50,12 +50,12 @@ footer{text-align:center;padding:1.6rem 1rem;margin-top:2rem;color:var(--mut);bo
 .chk{display:inline-flex;gap:.4rem;align-items:center;margin:.4rem .9rem .4rem 0;color:var(--ink);font-size:.95rem}.chk input{width:auto;margin:0}
 
 /* Banderas: México clásico (antiguo), moderno y moderno brillante */
-.fe{display:inline-block;line-height:1}.fe img{height:1em;width:auto;display:block;border-radius:2px;box-shadow:0 0 0 1px #0004}
-.fe-mx{filter:sepia(.3) saturate(1.2) brightness(1.04)}.fe-mx img{box-shadow:0 0 0 1px #d9a520}
+.fe{display:inline-block;line-height:1;position:relative}.fe img{height:1em;width:auto;display:block;border-radius:2px;box-shadow:0 0 0 1px #0004}
+.fe-mx::after,.fe-mx3::after{content:"";position:absolute;inset:0;border-radius:2px;pointer-events:none}
+.fe-mx::after{background:#c98a2b;mix-blend-mode:color;opacity:.4}.fe-mx img{box-shadow:0 0 0 1px #c98a2b}
 .fe-mx2{filter:saturate(1.25) contrast(1.05)}
-.fe-mx3{filter:saturate(1.4) drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px #1e90ff);animation:feglow 1.6s ease-in-out infinite alternate}
-@keyframes feglow{from{filter:saturate(1.4) drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px #1e90ff)}to{filter:saturate(1.7) drop-shadow(0 0 6px #fff) drop-shadow(0 0 16px #1e90ff)}}
-@media(prefers-reduced-motion:reduce){.fe-mx3{animation:none}}
+.fe-mx3::after{background:linear-gradient(135deg,#2f6bff,#8b3dff);mix-blend-mode:color;opacity:.65}.fe-mx3 img{box-shadow:0 0 0 1px #6f58ff}
+.fe-la img{box-shadow:0 0 0 2px #1e5bff}
 
 /* Reproductor: portada con banderas-play en el centro; al tocar una, se reproduce ahí mismo */
 .vp{border:2px solid var(--gold);border-radius:14px;overflow:hidden;background:#05070f;box-shadow:0 6px 22px #000a}
