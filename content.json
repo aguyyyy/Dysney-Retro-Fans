@@ -1,6 +1,51 @@
 {
   "cards": [
     {
+      "id": "p1797512942893",
+      "cover": "images/posts/p1797512942893/cover1797512942893.jpg",
+      "pages": [],
+      "kind": "video",
+      "cat": "specialtv",
+      "sub": "",
+      "flags": [
+        "us"
+      ],
+      "title": {
+        "en": "1983 - Walt Disney World Very Merry Christmas Parade",
+        "es": "1983 - Walt Disney World Very Merry Christmas Parade"
+      },
+      "desc": {
+        "en": "On December 25, 1983, ABC broadcast the first Walt Disney World Very Merry Christmas Parade live from Magic Kingdom in Florida. The 90-minute special marked the beginning of a Christmas television tradition that would continue for more than four decades.\n\nHosted by Joan Lunden and Mike Douglas, the broadcast also featured a special appearance by Carol Lawrence from EPCOT Center, showcasing the holiday celebrations at World Showcase. It was directed by Chico Hernandez, with a script by Doug Cody and narration by Dick Tufeld.",
+        "es": "El 25 de diciembre de 1983, ABC transmitió en vivo desde Magic Kingdom (Florida) el primer Walt Disney World Very Merry Christmas Parade. El especial, de 90 minutos, dio inicio a una tradición televisiva navideña que se prolongaría durante más de cuatro décadas.\n\nFue presentado por Joan Lunden y Mike Douglas, con una participación especial de Carol Lawrence desde EPCOT Center, donde mostró las celebraciones del World Showcase. La dirección estuvo a cargo de Chico Hernandez, con guion de Doug Cody y narración de Dick Tufeld."
+      },
+      "origin": "",
+      "characters": "",
+      "year": "1983",
+      "parent": "parade-80s",
+      "theme": "",
+      "tags": [],
+      "hashtags": [
+        "#DisneyChristmasParade",
+        "#christmas",
+        "#waltdisney",
+        "#desfiledisney"
+      ],
+      "link": "",
+      "videos": {
+        "us": "https://youtu.be/wVzbPQncPhk?si=ZqEL9TRNsZxSmZYI&t=7"
+      },
+      "soon": false,
+      "gallery": [
+        "images/posts/p1797512942893/g1797512942893_001.jpg"
+      ],
+      "blocks": [],
+      "more": {
+        "en": "",
+        "es": ""
+      },
+      "related": []
+    },
+    {
       "id": "p1797451694340",
       "cover": "",
       "pages": [],
