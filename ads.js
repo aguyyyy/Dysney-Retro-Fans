@@ -3,8 +3,8 @@
    Para apagarla por completo: cambiá enabled:true por enabled:false. */
 (function(){
 const ADS={enabled:true,
-  desktop:{w:300,h:250,key:'8092c4a5cf4f4381e77b742633410abf',src:'https://bancadeltempoidea.org/22/8092c4a5cf4f4381e77b742633410abf'},
-  mobile:{w:320,h:50,key:'83e836739905455206fcecd4a98ad312',src:'https://bancadeltempoidea.org/22/83e836739905455206fcecd4a98ad312'}};
+  desktop:{w:300,h:250,key:'675137dbc5c3cbdc026e5248c65ddb7c',src:'https://bancadeltempoidea.org/22/675137dbc5c3cbdc026e5248c65ddb7c'},
+  mobile:{w:320,h:50,key:'737267d2a824d02c30b43aef85f380ff',src:'https://bancadeltempoidea.org/22/737267d2a824d02c30b43aef85f380ff'}};
 if(!ADS.enabled||/admin\.html/.test(location.pathname))return;
 const KEY='drf_ad_closed';let closed=false;try{closed=sessionStorage.getItem(KEY)==='1'}catch(e){}
 if(closed)return;
