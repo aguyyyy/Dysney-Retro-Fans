@@ -95,3 +95,9 @@ section{backdrop-filter:none!important;box-shadow:0 4px 14px #0008}
 section::before,.card::after,figure::after{animation:none!important}
 body[class*=theme-]::before,body[class*=theme-]::after{animation:none!important;filter:none!important}
 html body,html body[class]{background-attachment:scroll!important}
+
+/* ===== Arreglo de bloques grises: menos capas para la tarjeta gráfica ===== */
+body[class*=theme-]::after{display:none!important}
+body[class*=theme-]::before{position:absolute!important;filter:none!important}
+body[class*=theme-] #snow{display:none!important}
+section::before,.card::after,figure::after{display:none!important}
