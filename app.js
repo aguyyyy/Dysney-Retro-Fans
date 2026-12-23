@@ -27,7 +27,7 @@ async function init(){
 function setLang(l){lang=l;put('dr_lang',l);document.documentElement.lang=l;
   $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$$('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));
   $$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
-  document.title=l==='es'?'Dysney Retro Fans | Clásicos y nostalgia de Disney':'Dysney Retro Fans | Retro Disney Classics & Nostalgia';
+  document.title=l==='es'?'Retro Fans | Clásicos y nostalgia de Disney':'Retro Fans | Retro Disney Classics & Nostalgia';
   $('#rand').textContent='';render();}
 function chips(el,list,cur,lab,fn){el.innerHTML=['all',...list].map(k=>`<button data-k="${k}" class="${k===cur?'on':''}">${(v=>v&&v.html?v.html:esc(v))(lab(k))}</button>`).join('');$$('button',el).forEach(b=>b.onclick=()=>fn(b.dataset.k))}
 const go=()=>{document.body.classList.remove('menu');$('#classics').scrollIntoView({behavior:'smooth'})};
@@ -51,7 +51,7 @@ const goBtn=c=>lk(c)?`<a class="btn" href="${lk(c)}">${esc(t('view'))}</a>`:'';
 const flagsHTML=c=>{const ks=flagsOf(c);return ks.length?`<span class="flag">${ks.map(k=>c.kind==='video'&&lk(c)?`<a href="${lk(c)}&f=${k}" title="${esc(t('fl_'+k))}">${flagEl(k)}</a>`:`<span title="${esc(t('fl_'+k))}">${flagEl(k)}</span>`).join(' ')}</span>`:''};
 const extra=c=>{const m=[c.year,c.sub?subName(c.cat,c.sub,lang):'',c.origin,c.characters,(c.tags||[]).join(', ')].filter(Boolean).join(' · ');return m?`<p class="meta">${esc(m)}</p>`:''};
 function seo(){const k=[...new Set(DB.cards.flatMap(c=>c.hashtags||[]))].join(', ');let m=$('meta[name=keywords]');if(!m){m=document.createElement('meta');m.name='keywords';document.head.appendChild(m)}m.content=k}
-function card(c){const id=esc(c.id),url=encodeURIComponent(location.href.split('#')[0].split('?')[0]+'#'+c.id),tx=encodeURIComponent(tr(c.title)+' | Dysney Retro Fans');
+function card(c){const id=esc(c.id),url=encodeURIComponent(location.href.split('#')[0].split('?')[0]+'#'+c.id),tx=encodeURIComponent(tr(c.title)+' | Retro Fans');
   return `<article class="card${c.soon?' is-soon':''}" id="${id}" data-kind="${esc(c.kind||'')}" data-cat="${esc(c.cat)}" data-catl="${esc(t('c_'+c.cat))}">${cover(c)}<div class="body">${flagsHTML(c)}<h3>${esc(tr(c.title))}</h3>
   ${goBtn(c)}
   <div class="row admin-only"><button data-up="${id}">↑</button><button data-down="${id}">↓</button><button data-edit="${id}">${esc(t('edit'))}</button><button data-del="${id}">${esc(armed===c.id?t('sure'):t('del'))}</button><a class="btn" href="admin.html?edit=${id}">${esc(t('imgs'))}</a></div></div></article>`}

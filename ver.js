@@ -32,7 +32,7 @@ function collectionHTML(){const ad=isAdm(),it=kidsOf();
   const add='';
   const ctl=c=>'';
   return`<section>${add}<div class="grid small">${it.map(c=>c.soon&&!PREV?`<div class="kid"><div class="mini soon${c.kind==='collection'?' col':''}"><div class="cwrap">${c.cover?`<img loading="lazy" src="${esc(c.cover)}" alt="">`:''}</div><span><b>${esc(tr(c.title))}</b></span></div></div>`:`<div class="kid"><a class="mini${c.kind==='collection'?' col':''}" href="ver.html?id=${encodeURIComponent(c.id)}">${c.cover?`<img loading="lazy" src="${esc(c.cover)}" alt="">`:''}<span><b>${esc(tr(c.title))}</b></span><span>${flagsOf(c).map(flagEl).join(' ')}</span><span class="btn">${esc(t('view'))}</span></a>${ctl(c)}</div>`).join('')||`<p>${esc(t('noitems'))}</p>`}</div></section>`}
-function endBlock(){const u=encodeURIComponent(location.href.split('#')[0]),x=encodeURIComponent(tr(C.title)+' | Dysney Retro Fans');
+function endBlock(){const u=encodeURIComponent(location.href.split('#')[0]),x=encodeURIComponent(tr(C.title)+' | Retro Fans');
   return`<div class="end"><div class="share"><button class="like ${likes[C.id]?'on':''}" id="likeBtn">♥ ${esc(t('like'))}</button><span>${esc(t('share'))}:</span>
   <a class="btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=${u}&text=${x}">X</a>
   <a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a>
@@ -44,9 +44,9 @@ function comments(){const g=CONFIG.giscus,box=$('#comments');
 function draw(){const A=$('#app');document.documentElement.lang=lang;
   $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$('#back').textContent=t('back');
   $$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
-  if(C&&inSoon(C)&&!PREV){document.title='Dysney Retro Fans';$('#ttl').textContent='';$('#modes').hidden=true;A.innerHTML=`<section><p style="text-align:center;font-size:1.3rem">⏳ ${esc(t('soon'))}</p></section>`;return}
+  if(C&&inSoon(C)&&!PREV){document.title='Retro Fans';$('#ttl').textContent='';$('#modes').hidden=true;A.innerHTML=`<section><p style="text-align:center;font-size:1.3rem">⏳ ${esc(t('soon'))}</p></section>`;return}
   if(!C){A.innerHTML=`<section><p>${esc(t('nf'))}</p></section>`;$('#modes').hidden=true;return}
-  document.title=tr(C.title)+' | Dysney Retro Fans';$('#ttl').textContent=tr(C.title);
+  document.title=tr(C.title)+' | Retro Fans';$('#ttl').textContent=tr(C.title);
   const m=[C.year,C.sub?subName(C.cat,C.sub,lang):'',C.origin,C.characters,(C.tags||[]).join(', ')].filter(Boolean).join(' · '),rd=C.kind==='read',vd=C.kind==='video';pages=C.pages||[];
   $('#modes').hidden=!rd;$$('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
   const det=`<div><h1>${esc(tr(C.title))}</h1><p>${flagsOf(C).map(flagEl).join(' ')}</p>${m?`<p class="meta">${esc(m)}</p>`:''}<p>${esc(tr(C.desc))}</p>${srcBtn(C)}</div>`;
