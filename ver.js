@@ -8,12 +8,12 @@ const t=k=>(UI[lang]&&UI[lang][k])||k,tr=o=>(o&&(o[lang]||o.en||o.es))||'';
 const isAdm=()=>{try{return sessionStorage.getItem('dr_admin')==='1'}catch(e){return false}};
 const ld=async f=>(await fetch(f+'?t='+Date.now(),{cache:'no-store'})).json();
 async function init(){
-  try{UI=await ld('i18n.json');const J=await ld('content.json');if(J.subs)CONFIG.subs=fixSubs(J.subs);ALL=J.cards;const k=ID||location.pathname.replace(/^\/|\/$/g,'');C=ALL.find(c=>c.id===k)||ALL.find(c=>slugOf(c,ALL)===k);if(C){ID=C.id;const s=slugOf(C,ALL);if(s)history.replaceState(null,'','/'+s+(P.get('f')?'?f='+P.get('f'):location.search.includes('preview')?'?preview':'')+location.hash)}}catch(e){}
+  try{UI=await ld('i18n.json');const J=await ld('content.json');if(J.subs)CONFIG.subs=fixSubs(J.subs);ALL=J.cards;const k=ID||location.pathname.replace(/^\/|\/$/g,'');C=ALL.find(c=>c.id===k)||ALL.find(c=>slugOf(c,ALL)===k);if(C){ID=C.id;const s=PRETTY&&slugOf(C,ALL);if(s)history.replaceState(null,'','/'+s+(P.get('f')?'?f='+P.get('f'):location.search.includes('preview')?'?preview':'')+location.hash)}}catch(e){}
   $$('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;put('dr_lang',lang);draw()});
   $$('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;put('dr_mode',mode);draw()});
   VPT=t;lbInit();draw();
 }
-const kidsOf=()=>{if(C.decade)return ALL.filter(x=>x.cat==='movies'&&x.kind!=='collection'&&decadeOf(x)===C.sub);const k=ALL.filter(x=>x.parent===C.id);return k.length||!C.sub?k:ALL.filter(c=>c.id!==C.id&&!c.parent&&c.cat===C.cat&&c.sub===C.sub&&c.kind!=='collection')};
+const kidsOf=()=>{if(C.decade){const own=ALL.filter(x=>x.parent===C.id),mv=ALL.filter(x=>x.cat==='movies'&&x.kind!=='collection'&&!x.parent&&decadeOf(x)===C.sub&&!own.includes(x));return[...own,...mv]}const k=ALL.filter(x=>x.parent===C.id);return k.length||!C.sub?k:ALL.filter(c=>c.id!==C.id&&!c.parent&&c.cat===C.cat&&c.sub===C.sub&&c.kind!=='collection')};
 const FBRE=/^https?:\/\/(?:[\w-]+\.)?(?:facebook\.com|fb\.watch|fb\.com)\//i;
 const srcLink=o=>{if(o.link)return o.link;for(const u of Object.values(o.videos||{})){if(!FBRE.test(u))continue;try{const x=new URL(u);if(/\/plugins\//.test(x.pathname)&&x.searchParams.get('href'))return x.searchParams.get('href')}catch(e){}return u}return''};
 const srcBtn=o=>{const u=srcLink(o);return u?`<p><a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t('source'))} ↗</a></p>`:''};

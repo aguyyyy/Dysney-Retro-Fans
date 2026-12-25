@@ -19,3 +19,6 @@ h3.sub{font:1.05rem var(--f1);color:var(--gold2);margin:1.6rem 0 .3rem;padding-t
 .gmtxt{flex:1;min-width:220px;display:flex;flex-direction:column;gap:.2rem}.gmtxt input{margin:0}.gmtxt small{color:var(--mut);word-break:break-all}
 .gmrep{margin:0;cursor:pointer}
 .gmrep input[hidden]{display:none}
+
+/* Banderas pequeñas en la lista de entradas (antes se veían gigantes) */
+#list .item small img,#list .item small svg,#list .item .fe img{height:1.1em!important;width:auto!important;max-width:1.9em!important;display:inline-block!important;vertical-align:-.2em;margin:0 .12em;border-radius:2px}

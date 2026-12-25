@@ -1,22 +1,18 @@
-SUBIR A LA RAIZ DEL REPOSITORIO (reemplazar los que ya existen). Subir los 8 juntos:
+SUBIR A LA RAIZ DEL REPO (reemplazar):  theme-anime.css  snow.js  admin.css  config.js  ver.js
+Después recargar con Ctrl + F5.
 
-  Estilo y sol (el sol vuelve a ser el retro original, sin imagen):
-    index.html
-    ver.html
-    theme-anime.css
-    snow.js
+SI TU config.js O ver.js EN VIVO TIENEN CAMBIOS NUEVOS, no los reemplaces: hacé estos reemplazos de texto.
 
-  Galería de la página principal (NUEVO en el panel Admin):
-    admin.html
-    admin.css
-    admin-gallery.js      <- archivo nuevo
+config.js  ->  buscar esta línea:
+  const urlOf=(c,all)=>slugOf(c,all)||'ver.html?id='+encodeURIComponent(c.id);
+y reemplazarla por:
+  const PRETTY=/\.workers\.dev$/.test(location.hostname)||(CONFIG.prettyHosts||[]).includes(location.hostname);
+  const urlOf=(c,all)=>{const s=PRETTY&&slugOf(c,all);return s?'/'+s:'ver.html?id='+encodeURIComponent(c.id)};
 
-No se toca: content.json, i18n.json, images/, app.js, admin.js, gh.js, config.js, base.css.
+ver.js  ->  (1) buscar:  const s=slugOf(C,ALL);if(s)history.replaceState(
+              reemplazar:  const s=PRETTY&&slugOf(C,ALL);if(s)history.replaceState(
+           (2) buscar:  if(C.decade)return ALL.filter(x=>x.cat==='movies'&&x.kind!=='collection'&&decadeOf(x)===C.sub);
+              reemplazar:  if(C.decade){const own=ALL.filter(x=>x.parent===C.id),mv=ALL.filter(x=>x.cat==='movies'&&x.kind!=='collection'&&!x.parent&&decadeOf(x)===C.sub&&!own.includes(x));return[...own,...mv]}
 
-CÓMO USAR LA GALERÍA
- 1. Entrá a Admin (admin.html) y guardá la conexión con GitHub (paso 1).
- 2. Bajá hasta "2d · Galería de la página principal" -> "Cargar galería".
- 3. Agregar: elegí varias fotos -> "Subir fotos a la galería".
- 4. Reemplazar una: botón "Reemplazar foto" de esa fila (se sube y se guarda solo).
- 5. Orden, pies de foto y quitar: tocá ↑ ↓ / editá los textos / Quitar y después "Guardar cambios".
- 6. La web se actualiza en 1 o 2 minutos (Ctrl + F5).
+admin.css  ->  pegar al final:
+  #list .item small img,#list .item small svg,#list .item .fe img{height:1.1em!important;width:auto!important;max-width:1.9em!important;display:inline-block!important;vertical-align:-.2em;margin:0 .12em;border-radius:2px}

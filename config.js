@@ -6,16 +6,7 @@ const CONFIG={
   email:"tucorreo@ejemplo.com",
   facebook:"https://facebook.com/",
   instagram:"https://instagram.com/",
-  flags:{
-    us:'<img src="images/flags/us.svg" alt="English">',
-    bb:'<img src="images/flags/bb.png" alt="Original Español">',
-    mx:'<img src="images/flags/mx.svg" alt="Original (México)">',
-    mx2:'<img src="images/flags/mx.svg" alt="Redoblaje">',
-    mx3:'<img src="images/flags/mx.svg" alt="2° Redoblaje">',
-    es:'<img src="images/flags/es.svg" alt="España">',
-    ar:'<img src="images/flags/ar.svg" alt="Argentina">',
-    la:'<img src="images/flags/la.svg" alt="Angelino">'
-  },   // mx = México clásico (antiguo), mx2 = México moderno, mx3 = México moderno brillante
+  flags:{us:"🇺🇸",mx:"🇲🇽",mx2:"🇲🇽",mx3:"🇲🇽",ar:"🇦🇷",es:"🇪🇸"},   // mx = México clásico (antiguo), mx2 = México moderno, mx3 = México moderno brillante
   // Comentarios (giscus): completá estos 4 datos tras configurarlo en https://giscus.app. Si quedan vacíos, no se muestran comentarios.
   giscus:{repo:"",repoId:"",category:"",categoryId:""},
   categories:["movies","series","songs","characters","shorts","specialtv"],
@@ -41,4 +32,7 @@ const decadeOf=c=>{if(DECADES.some(d=>d.id===c.sub))return c.sub;const y=parseIn
 const slugify=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80);
 const RESERVED=['ver','admin','index','images','config','content'];
 const slugOf=(c,all)=>{if(c.slug)return c.slug;const s=slugify(c.title&&(c.title.en||c.title.es));return s&&!RESERVED.includes(s)&&!all.some(x=>x!==c&&(x.slug||slugify(x.title&&(x.title.en||x.title.es)))===s)?s:''};
-const urlOf=(c,all)=>slugOf(c,all)||'ver.html?id='+encodeURIComponent(c.id);
+/* Las direcciones con nombre (/lady-and-the-tramp) solo funcionan donde corre worker.js (Cloudflare).
+   En GitHub Pages darían 404, así que ahí se usa siempre ver.html?id=... Si tenés un dominio propio con el worker, agregalo en CONFIG.prettyHosts. */
+const PRETTY=/\.workers\.dev$/.test(location.hostname)||(CONFIG.prettyHosts||[]).includes(location.hostname);
+const urlOf=(c,all)=>{const s=PRETTY&&slugOf(c,all);return s?'/'+s:'ver.html?id='+encodeURIComponent(c.id)};
