@@ -8,3 +8,4 @@ CONFIG.subs={
   characters:[{id:"mickey",en:"Mickey and friends",es:"Mickey y amigos"},{id:"princesses",en:"Princesses",es:"Princesas"},{id:"villains",en:"Villains",es:"Villanos"},{id:"other",en:"Other",es:"Otros"}],
   shorts:[{id:"mickey",en:"Mickey",es:"Mickey"},{id:"silly",en:"Silly Symphonies",es:"Silly Symphonies"},{id:"educational",en:"Educational",es:"Educativos"},{id:"other",en:"Other",es:"Otros"}]
 };
+CONFIG.subs.movies=DECADES;

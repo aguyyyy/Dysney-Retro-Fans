@@ -24,3 +24,12 @@ const subName=(cat,id,l)=>{const s=(CONFIG.subs[cat]||[]).find(x=>x.id===id);ret
 
 /* Carga la publicidad discreta (ads.js) en todas las páginas públicas */
 (()=>{if(/admin\.html/.test(location.pathname))return;const s=document.createElement("script");s.src="ads.js";s.defer=true;document.head.appendChild(s)})();
+
+/* Direcciones con nombre y décadas de películas */
+const DECADES=[['movies-30s-and-40s','30s & 40s'],['movies-50s','50s'],['movies-60s','60s'],['movies-70s','70s'],['movies-80s','80s'],['movies-90s','90s'],['movies-2000s','2000s']].map(([id,n])=>({id,en:n+' Movies',es:n+' Movies'}));
+const fixSubs=s=>({...s,movies:DECADES});
+const decadeOf=c=>{if(DECADES.some(d=>d.id===c.sub))return c.sub;const y=parseInt(c.year,10);if(y>=1930&&y<1950)return DECADES[0].id;if(y>=1950&&y<2010)return DECADES[Math.floor((y-1950)/10)+1].id;return''};
+const slugify=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80);
+const RESERVED=['ver','admin','index','images','config','content'];
+const slugOf=(c,all)=>{if(c.slug)return c.slug;const s=slugify(c.title&&(c.title.en||c.title.es));return s&&!RESERVED.includes(s)&&!all.some(x=>x!==c&&(x.slug||slugify(x.title&&(x.title.en||x.title.es)))===s)?s:''};
+const urlOf=(c,all)=>slugOf(c,all)||'ver.html?id='+encodeURIComponent(c.id);

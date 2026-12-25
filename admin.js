@@ -65,7 +65,7 @@ async function pub(e){e.preventDefault();const f=e.target,b=$('#saveBtn');
         if(x.cover){say('#pubMsg',`Subiendo portada del bloque ${bi+2}...`,1);cv=dir+'b'+st+'_'+(bi+1)+'_cover.jpg';await GH.put(cv,await GH.shrink(x.cover,900),'Portada bloque: '+t);await wait(700)}
         const nb=[];for(let gi=0;gi<x.gal.length;gi++){say('#pubMsg',`Bloque ${bi+2}: subiendo imagen ${gi+1} de ${x.gal.length}...`,1);const p=dir+'b'+st+'_'+(bi+1)+'_g'+String(gi+1).padStart(3,'0')+'.jpg';await GH.put(p,await GH.shrink(x.gal[gi],1400),'Galería bloque: '+t);nb.push(p);await wait(700)}
         out.push({label:x.label,cover:cv,flags:Object.keys(x.vids),videos:x.vids,desc:x.desc,gallery:[...x.el._gal,...nb]})}
-      patch.blocks=out;patch.more={en:f.more_en.value.trim(),es:f.more_es.value.trim()||f.more_en.value.trim()};patch.related=[...f.related.selectedOptions].map(o=>o.value)}
+      patch.blocks=out;patch.more={en:f.more_en.value.trim(),es:f.more_es.value.trim()||f.more_en.value.trim()};patch.related=[...f.related.selectedOptions].map(o=>o.value);{const b=slugify(f.slug.value||t)||'video';let s=b,n=2;while(RESERVED.includes(s)||LIST.some(x=>x.id!==editing&&slugOf(x,LIST)===s))s=b+'-'+n++;patch.slug=s}}
     say('#pubMsg','Guardando el contenido...',1);
     await GH.mutate(db=>{if(editing){const c=db.cards.find(x=>x.id===editing);if(c){Object.assign(c,patch);delete c.lang}}else db.cards.unshift({id,cover:'',pages:[],...patch})},(editing?'Editar: ':'Nueva entrada: ')+t);
     const was=editing;if(was)cancelEdit();else resetForm();
@@ -75,7 +75,7 @@ async function pub(e){e.preventDefault();const f=e.target,b=$('#saveBtn');
 function loadEdit(id){const c=LIST.find(x=>x.id===id);if(!c)return;if(ctx)setCtx(null);editing=id;const f=F();
   f.kind.value=c.kind||'read';f.parent.value=c.parent||'';f.theme.value=c.theme||'';if(f.soon)f.soon.checked=!!c.soon;f.kind.disabled=!!c.kind;f.cat.value=c.cat;fillSub();f.sub.value=c.sub||'';
   const fl=flagsOf(c);$$('#flagBox input').forEach(i=>i.checked=fl.includes(i.value));
-  f.title_en.value=c.title.en||'';f.title_es.value=c.title.es||'';f.year.value=c.year||'';f.origin.value=c.origin||'';f.characters.value=c.characters||'';
+  f.title_en.value=c.title.en||'';f.title_es.value=c.title.es||'';f.slug.value=c.slug||'';f.year.value=c.year||'';f.origin.value=c.origin||'';f.characters.value=c.characters||'';
   f.tags.value=(c.tags||[]).join(', ');f.hashtags.value=(c.hashtags||[]).join(' ');f.link.value=c.link||'';f.desc_en.value=(c.desc&&c.desc.en)||'';f.desc_es.value=(c.desc&&c.desc.es)||'';
   $$('#flagBox [data-v]').forEach(i=>i.value=(c.videos&&c.videos[i.dataset.v])||'');exPages=[...(c.pages||[])];drawPages();
   exGal=[...(c.gallery||[])];drawGal();$('#blocks').innerHTML='';(c.blocks||[]).forEach(addBlock);renum();
@@ -85,7 +85,7 @@ function cancelEdit(){editing=null;const f=F();f.kind.disabled=false;$('#editBar
 function drawPages(){$('#exPages').innerHTML=exPages.length?'<p class="hint">Imágenes actuales (reordenalas o quitalas):</p>'+exPages.map((p,i)=>`<div class="item"><span><img src="${esc(p)}" width="40" alt=""> ${i+1}</span><span class="row"><button type="button" data-a="up" data-i="${i}">↑</button><button type="button" data-a="dn" data-i="${i}">↓</button><button type="button" data-a="rm" data-i="${i}">Quitar</button></span></div>`).join(''):''}
 function pagesClick(e){const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,a=b.dataset.a;if(a==='rm')exPages.splice(i,1);else{const n=i+(a==='up'?-1:1);if(n>=0&&n<exPages.length)[exPages[i],exPages[n]]=[exPages[n],exPages[i]]}drawPages()}
 async function list(){const L=$('#list');if(!GH.ready()){L.textContent='Conectá GitHub (paso 1) para ver las entradas.';return}
-  try{const d=(await GH.readDB()).db;if(d.subs){CONFIG.subs=d.subs;fillSub();sDraw()}LIST=d.cards;fillParent();fillRelated();draw()}catch(x){L.textContent='Error: '+x.message}}
+  try{const d=(await GH.readDB()).db;if(d.subs){CONFIG.subs=fixSubs(d.subs);fillSub();sDraw()}LIST=d.cards;fillParent();fillRelated();draw()}catch(x){L.textContent='Error: '+x.message}}
 const rows=()=>{const fc=$('#fCat').value;return LIST.filter(c=>(!ctx||(c.cat===ctx.cat&&c.sub===ctx.sub))&&(!fc||c.cat===fc))};
 const pName=(c,n=0)=>{const p=n<8&&c.parent&&c.parent!==c.id?LIST.find(x=>x.id===c.parent):null;return (p?pName(p,n+1)+' › ':'')+(c.title.es||c.title.en)};
 function fillParent(){const f=F(),v=f.parent.value||PP;f.parent.innerHTML='<option value="">— Ninguna (queda en el inicio) —</option>'+LIST.filter(c=>c.kind==='collection'&&c.id!==editing).map(c=>`<option value="${esc(c.id)}">${esc(pName(c))}</option>`).join('');f.parent.value=v||'';if(PP&&f.parent.value===PP){applyParent();PP=''}}
