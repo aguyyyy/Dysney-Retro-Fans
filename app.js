@@ -20,7 +20,7 @@ async function init(){
   $$('.side nav a').forEach(x=>x.onclick=()=>document.body.classList.remove('menu'));$('#menuBtn').onclick=()=>document.body.classList.toggle('menu');
   const E=Object.entries(CONFIG.flags);
   $('#dFlags').innerHTML=E.map(([k,e])=>`<label class="chk"><input type="checkbox" value="${k}">${flagEl(k)} <small>${esc(t('fl_'+k))}</small></label>`).join('');
-  $('#dVids').innerHTML=E.map(([k,e])=>`<input name="v_${k}" placeholder="${e} ${esc(t('fl_'+k))} · URL">`).join('');
+  $('#dVids').innerHTML=E.map(([k,e])=>`<input name="v_${k}" placeholder="${esc(t('fl_'+k))} · URL">`).join('');
   const f=$('#cardForm');f.cat.onchange=e=>fillSub(f,e.target.value,'');f.onsubmit=saveCard;
   $('#memForm').onsubmit=sendMem;$('#cards').onclick=cardClick;$('#specialCards').onclick=cardClick;$('#movieCards').onclick=cardClick;seo();setLang(lang);
 }

@@ -88,3 +88,6 @@ footer{text-align:center;padding:1.6rem 1rem;margin-top:2rem;color:var(--mut);bo
 
 .vend{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:#000 center/cover no-repeat}.vend::before{content:"";position:absolute;inset:0;background:#000b}.vend .btn{position:relative;font-size:1.1rem;cursor:pointer}
 .vrel{margin-top:2rem}.vrel h3{margin:1.2rem 0 .5rem}
+/* Original Español (Burbank): bandera ligeramente desgastada */
+.fe-bb img{filter:sepia(.4) saturate(.8) contrast(.95) brightness(.97);box-shadow:0 0 0 1px #8a6a3a}
+.fe-bb::after{content:"";position:absolute;inset:0;border-radius:2px;pointer-events:none;background:linear-gradient(112deg,transparent 30%,rgba(255,245,215,.35) 31%,transparent 33%,transparent 68%,rgba(255,245,215,.25) 69%,transparent 70%),radial-gradient(ellipse at center,transparent 55%,rgba(70,42,12,.35))}
