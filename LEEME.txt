@@ -1,18 +1,9 @@
-SUBIR A LA RAIZ DEL REPO (reemplazar):  theme-anime.css  snow.js  admin.css  config.js  ver.js
+SUBIR A LA RAIZ DEL REPO (reemplazar):  config.js  admin.js  admin.css  admin.html  index.html  ver.html
 Después recargar con Ctrl + F5.
 
-SI TU config.js O ver.js EN VIVO TIENEN CAMBIOS NUEVOS, no los reemplaces: hacé estos reemplazos de texto.
-
-config.js  ->  buscar esta línea:
-  const urlOf=(c,all)=>slugOf(c,all)||'ver.html?id='+encodeURIComponent(c.id);
-y reemplazarla por:
-  const PRETTY=/\.workers\.dev$/.test(location.hostname)||(CONFIG.prettyHosts||[]).includes(location.hostname);
-  const urlOf=(c,all)=>{const s=PRETTY&&slugOf(c,all);return s?'/'+s:'ver.html?id='+encodeURIComponent(c.id)};
-
-ver.js  ->  (1) buscar:  const s=slugOf(C,ALL);if(s)history.replaceState(
-              reemplazar:  const s=PRETTY&&slugOf(C,ALL);if(s)history.replaceState(
-           (2) buscar:  if(C.decade)return ALL.filter(x=>x.cat==='movies'&&x.kind!=='collection'&&decadeOf(x)===C.sub);
-              reemplazar:  if(C.decade){const own=ALL.filter(x=>x.parent===C.id),mv=ALL.filter(x=>x.cat==='movies'&&x.kind!=='collection'&&!x.parent&&decadeOf(x)===C.sub&&!own.includes(x));return[...own,...mv]}
-
-admin.css  ->  pegar al final:
-  #list .item small img,#list .item small svg,#list .item .fe img{height:1.1em!important;width:auto!important;max-width:1.9em!important;display:inline-block!important;vertical-align:-.2em;margin:0 .12em;border-radius:2px}
+ - config.js : banderas como imagen (us, bb, mx, mx2, mx3, es, ar, la). Las imágenes ya están en tu images/flags/.
+ - admin.js  : la lista de entradas del panel dibuja las banderas con el mismo formato de la web (antes metía la imagen sin tamaño).
+ - admin.css : en esa lista las banderas se ven muy pequeñas (12 px de alto). Solo afecta al panel.
+ - index.html, ver.html, admin.html : solo suben el número ?v= para saltar la caché.
+La web pública conserva sus banderas como están.
+Se pueden borrar del repo (no se usan): "base (1).css", "index (1).html", hero-sol.jpg, LEEME.txt
