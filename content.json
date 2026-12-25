@@ -2,7 +2,7 @@
   "cards": [
     {
       "id": "p1798219639499",
-      "cover": "images/posts/p1798219639499/cover1798219639499.jpg",
+      "cover": "images/posts/p1798219639499/cover1798220577868.jpg",
       "pages": [],
       "kind": "collection",
       "cat": "movies",
@@ -19,7 +19,7 @@
       "origin": "",
       "characters": "",
       "year": "",
-      "parent": "dec-60s",
+      "parent": "p1798219639499",
       "theme": "xmas90",
       "tags": [],
       "hashtags": [],
