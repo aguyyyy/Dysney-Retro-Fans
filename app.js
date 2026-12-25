@@ -37,7 +37,7 @@ function render(){
   const ss=CONFIG.subs[cat]||[];$('#subChips').hidden=!ss.length;
   if(ss.length)chips($('#subChips'),ss.map(s=>s.id),sub,k=>k==='all'?t('s_all'):subName(cat,k,lang),k=>{sub=k;render();go()});
   const hit=c=>!q||[c.title.en,c.title.es,c.desc.en,c.desc.es,c.origin,c.characters,c.year,...(c.tags||[])].join(' ').toLowerCase().includes(q);
-  const list=DB.cards.filter(c=>(flag==='all'||flagsOf(c).includes(flag))&&(cat==='all'?(sub==='all'||c.sub===sub):inSection(c,cat,sub))&&((c.cat!=='specialtv'&&!c.parent)||extraOf(c).some(k=>!k.startsWith('col:')))&&!c.decade&&hit(c));
+  const list=DB.cards.filter(c=>(flag==='all'||flagsOf(c).includes(flag))&&(cat==='all'?(sub==='all'||c.sub===sub):inSection(c,cat,sub))&&((c.cat!=='specialtv'&&!c.parent)||extraOf(c).some(k=>!k.startsWith('col:')))&&(cat!=='all'||sub!=='all'||c.home===true)&&!c.decade&&hit(c));
   $('#cards').innerHTML=list.map(card).join('')||`<p>${esc(t('empty'))}</p>`;
   $('#specialCards').innerHTML=DB.cards.filter(c=>c.cat==='specialtv'&&!c.parent).map(card).join('')||`<p>${esc(t('empty'))}</p>`;
   drawMovies();
