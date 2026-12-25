@@ -1,6 +1,33 @@
 {
   "cards": [
     {
+      "id": "p1798232249441",
+      "cover": "images/posts/p1798232249441/cover1798232249441.jpg",
+      "pages": [],
+      "kind": "collection",
+      "cat": "specialtv",
+      "sub": "",
+      "flags": [],
+      "title": {
+        "en": "Movies Halloween",
+        "es": "Películas Halloween"
+      },
+      "desc": {
+        "en": "",
+        "es": ""
+      },
+      "origin": "",
+      "characters": "",
+      "year": "",
+      "parent": "stv-halloween",
+      "theme": "halloween",
+      "tags": [],
+      "hashtags": [],
+      "link": "",
+      "videos": {},
+      "soon": false
+    },
+    {
       "id": "p1798231576613",
       "cover": "images/posts/p1798231576613/cover1798231576613.jpg",
       "pages": [],
