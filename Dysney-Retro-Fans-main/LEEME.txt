@@ -1,0 +1,22 @@
+SUBIR A LA RAIZ DEL REPOSITORIO (reemplazar los que ya existen). Subir los 8 juntos:
+
+  Estilo y sol (el sol vuelve a ser el retro original, sin imagen):
+    index.html
+    ver.html
+    theme-anime.css
+    snow.js
+
+  Galería de la página principal (NUEVO en el panel Admin):
+    admin.html
+    admin.css
+    admin-gallery.js      <- archivo nuevo
+
+No se toca: content.json, i18n.json, images/, app.js, admin.js, gh.js, config.js, base.css.
+
+CÓMO USAR LA GALERÍA
+ 1. Entrá a Admin (admin.html) y guardá la conexión con GitHub (paso 1).
+ 2. Bajá hasta "2d · Galería de la página principal" -> "Cargar galería".
+ 3. Agregar: elegí varias fotos -> "Subir fotos a la galería".
+ 4. Reemplazar una: botón "Reemplazar foto" de esa fila (se sube y se guarda solo).
+ 5. Orden, pies de foto y quitar: tocá ↑ ↓ / editá los textos / Quitar y después "Guardar cambios".
+ 6. La web se actualiza en 1 o 2 minutos (Ctrl + F5).
