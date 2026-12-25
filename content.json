@@ -757,10 +757,13 @@
       "kind": "collection",
       "cat": "specialtv",
       "sub": "",
-      "flags": [],
+      "flags": [
+        "us",
+        "mx"
+      ],
       "title": {
-        "en": "Movies",
-        "es": "Movies"
+        "en": "The Adventures of Ichabod (1949)",
+        "es": "La leyenda de Sleepyhollow (1949)"
       },
       "desc": {
         "en": "",
@@ -769,7 +772,7 @@
       "origin": "Pelicula",
       "characters": "",
       "year": "1949",
-      "parent": "stv-halloween",
+      "parent": "p1796746434794",
       "theme": "halloween",
       "tags": [],
       "hashtags": [],
