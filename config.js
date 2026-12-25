@@ -45,3 +45,7 @@ const slugOf=(c,all)=>{if(c.slug)return c.slug;const s=slugify(c.title&&(c.title
    En GitHub Pages darían 404, así que ahí se usa siempre ver.html?id=... Si tenés un dominio propio con el worker, agregalo en CONFIG.prettyHosts. */
 const PRETTY=/\.workers\.dev$/.test(location.hostname)||(CONFIG.prettyHosts||[]).includes(location.hostname);
 const urlOf=(c,all)=>{const s=PRETTY&&slugOf(c,all);return s?'/'+s:'ver.html?id='+encodeURIComponent(c.id)};
+
+/* Publicar en varias secciones */
+const extraOf=c=>c.extra||[];
+const inSection=(c,cat,sub)=>(c.cat===cat&&(sub==='all'||c.sub===sub))||extraOf(c).some(k=>{const[a,b]=k.split(':');return a===cat&&(sub==='all'||b===sub||(cat==='movies'&&!b&&decadeOf(c)===sub))});
