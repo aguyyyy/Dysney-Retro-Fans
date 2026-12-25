@@ -43,7 +43,7 @@ const RESERVED=['ver','admin','index','images','config','content'];
 const slugOf=(c,all)=>{if(c.slug)return c.slug;const s=slugify(c.title&&(c.title.en||c.title.es));return s&&!RESERVED.includes(s)&&!all.some(x=>x!==c&&(x.slug||slugify(x.title&&(x.title.en||x.title.es)))===s)?s:''};
 /* Las direcciones con nombre (/lady-and-the-tramp) solo funcionan donde corre worker.js (Cloudflare).
    En GitHub Pages darían 404, así que ahí se usa siempre ver.html?id=... Si tenés un dominio propio con el worker, agregalo en CONFIG.prettyHosts. */
-const PRETTY=/\.workers\.dev$/.test(location.hostname)||(CONFIG.prettyHosts||[]).includes(location.hostname);
+const PRETTY=/(\.workers\.dev|(^|\.)retrofansclub\.com)$/.test(location.hostname)||(CONFIG.prettyHosts||[]).includes(location.hostname);
 const urlOf=(c,all)=>{const s=PRETTY&&slugOf(c,all);return s?'/'+s:'ver.html?id='+encodeURIComponent(c.id)};
 
 /* Publicar en varias secciones */
