@@ -8,7 +8,7 @@
       "cat": "specialtv",
       "sub": "",
       "flags": [
-        "bb"
+        "mx"
       ],
       "title": {
         "en": "The Adventures of Ichabod (1949)",
@@ -21,13 +21,13 @@
       "origin": "",
       "characters": "",
       "year": "",
-      "parent": "p1797106512878",
+      "parent": "stv-halloween",
       "theme": "",
       "tags": [],
       "hashtags": [],
       "link": "adventure-ichabod",
       "videos": {
-        "bb": "https://archive.org/details/La-leyenda-de-Sleepyhollow"
+        "mx": "https://archive.org/details/La-leyenda-de-Sleepyhollow"
       },
       "soon": false,
       "gallery": [],
