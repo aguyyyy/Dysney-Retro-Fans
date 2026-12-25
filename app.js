@@ -37,17 +37,14 @@ function render(){
   const ss=CONFIG.subs[cat]||[];$('#subChips').hidden=!ss.length;
   if(ss.length)chips($('#subChips'),ss.map(s=>s.id),sub,k=>k==='all'?t('s_all'):subName(cat,k,lang),k=>{sub=k;render();go()});
   const hit=c=>!q||[c.title.en,c.title.es,c.desc.en,c.desc.es,c.origin,c.characters,c.year,...(c.tags||[])].join(' ').toLowerCase().includes(q);
-  const list=DB.cards.filter(c=>(flag==='all'||flagsOf(c).includes(flag))&&(cat==='all'||c.cat===cat)&&(sub==='all'||c.sub===sub)&&c.cat!=='specialtv'&&!c.parent&&hit(c));
+  const list=DB.cards.filter(c=>(flag==='all'||flagsOf(c).includes(flag))&&(cat==='all'||c.cat===cat)&&(sub==='all'||c.sub===sub)&&c.cat!=='specialtv'&&!c.parent&&!c.decade&&hit(c));
   $('#cards').innerHTML=list.map(card).join('')||`<p>${esc(t('empty'))}</p>`;
   $('#specialCards').innerHTML=DB.cards.filter(c=>c.cat==='specialtv'&&!c.parent).map(card).join('')||`<p>${esc(t('empty'))}</p>`;
   drawMovies();
   $('#factList').innerHTML=DB.facts.map(f=>`<li>${esc(tr(f))}</li>`).join('');
   $('#galleryGrid').innerHTML=DB.gallery.map((g,i)=>`<figure><img loading="lazy" src="${esc(g.src)}" alt="${esc(tr(g.alt))}" onerror="this.onerror=null;this.src=ph(${i},this.alt)"><figcaption>${esc(tr(g.alt))}</figcaption></figure>`).join('');
 }
-let mdec='all';
-function drawMovies(){chips($('#decChips'),DECADES.map(d=>d.id),mdec,k=>k==='all'?'All Movies':subName('movies',k,'en'),k=>{mdec=k;drawMovies()});
-  const l=DB.cards.filter(c=>c.cat==='movies'&&c.kind!=='collection'&&(mdec==='all'||decadeOf(c)===mdec));
-  $('#movieCards').innerHTML=l.map(card).join('')||'<p>No movies yet.</p>'}
+function drawMovies(){$('#movieCards').innerHTML=DECADES.map(d=>DB.cards.find(c=>c.decade&&c.sub===d.id)).filter(Boolean).map(card).join('')}
 const randFact=()=>{const f=DB.facts[Math.random()*DB.facts.length|0];$('#rand').textContent=f?tr(f):''};
 const lk=c=>c.soon?'':['read','video','collection'].includes(c.kind)?urlOf(c,DB.cards):'';
 const soonTag=c=>'';
