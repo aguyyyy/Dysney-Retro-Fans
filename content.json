@@ -49,11 +49,12 @@
       "cat": "movies",
       "sub": "movies-30s-and-40s",
       "flags": [
+        "us",
         "bb"
       ],
       "title": {
-        "en": "Siembra Dulzura (spanish)",
-        "es": "Siembra Dulzura (spanish)"
+        "en": "Zip-a-Dee-Doo-Dah",
+        "es": "Siembra Dulzura"
       },
       "desc": {
         "en": "",
@@ -68,6 +69,7 @@
       "hashtags": [],
       "link": "",
       "videos": {
+        "us": "https://www.facebook.com/share/v/194NFvDTq9/",
         "bb": "https://www.facebook.com/reel/1706065317903867"
       },
       "soon": false,
