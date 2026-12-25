@@ -1,1757 +1,1567 @@
 {
-  "cards": [
+ "cards": [
+  {
+   "id": "p1798232249441",
+   "cover": "images/posts/p1798232249441/cover1798232249441.jpg",
+   "pages": [],
+   "kind": "collection",
+   "cat": "specialtv",
+   "sub": "movies-halloween",
+   "flags": [],
+   "title": {
+    "en": "Movies Halloween",
+    "es": "Películas Halloween"
+   },
+   "desc": {
+    "en": "",
+    "es": ""
+   },
+   "origin": "",
+   "characters": "",
+   "year": "",
+   "parent": "stv-halloween",
+   "theme": "halloween",
+   "tags": [],
+   "hashtags": [],
+   "link": "",
+   "videos": {},
+   "soon": false,
+   "slug": "movies-halloween"
+  },
+  {
+   "id": "p1798231576613",
+   "cover": "images/posts/p1798231576613/cover1798231576613.jpg",
+   "pages": [],
+   "kind": "video",
+   "cat": "specialtv",
+   "sub": "movies-halloween",
+   "flags": [
+    "mx"
+   ],
+   "title": {
+    "en": "The Adventures of Ichabod (1949)",
+    "es": "Las aventuras de Ichabod (1949)"
+   },
+   "desc": {
+    "en": "",
+    "es": "- Fue lanzada junto a otro largometraje titulado El Viento de los Sauces; como 1 sola película: \"Dos personajes fabulosos (Las Aventuras de Ichabod y el Sr. Sapo)\"\n. En cuanto a este que es la de Ichabod (el jinete sin cabeza) contó con 1 solo doblaje hasta la fecha para hispanoamérica. El narrador y cantante fue Tin Tan (Germán Valdés)\n. El doblaje se realizó en 1951, cuya voz principal corresponde al legendario Tin Tan.\nEsta versión es la que mas se conoció en VHS."
+   },
+   "origin": "",
+   "characters": "",
+   "year": "",
+   "parent": "p1798232249441",
+   "theme": "",
+   "tags": [],
+   "hashtags": [],
+   "link": "",
+   "videos": {
+    "mx": "https://archive.org/details/La-leyenda-de-Sleepyhollow"
+   },
+   "soon": false,
+   "gallery": [],
+   "blocks": [],
+   "more": {
+    "en": "",
+    "es": ""
+   },
+   "related": [],
+   "slug": "adventures-of-ichabod"
+  },
+  {
+   "id": "p1798219639499",
+   "cover": "images/posts/p1798219639499/cover1798220577868.jpg",
+   "pages": [],
+   "kind": "collection",
+   "cat": "movies",
+   "sub": "movies-60s",
+   "flags": [],
+   "title": {
+    "en": "101 Dalmatians (1961)",
+    "es": "101 Dálmatas (1961)"
+   },
+   "desc": {
+    "en": "",
+    "es": ""
+   },
+   "origin": "",
+   "characters": "",
+   "year": "",
+   "parent": "",
+   "theme": "xmas90",
+   "tags": [],
+   "hashtags": [],
+   "link": "",
+   "videos": {},
+   "soon": false,
+   "slug": "101-dalmatians-1961"
+  },
+  {
+   "id": "p1798213497670",
+   "cover": "images/posts/p1798213497670/cover1798213497670.jpg",
+   "pages": [],
+   "kind": "collection",
+   "cat": "movies",
+   "sub": "movies-60s",
+   "flags": [],
+   "title": {
+    "en": "Movies 60s",
+    "es": "Películas 60s"
+   },
+   "desc": {
+    "en": "",
+    "es": ""
+   },
+   "origin": "",
+   "characters": "",
+   "year": "",
+   "parent": "",
+   "theme": "xmas00",
+   "tags": [],
+   "hashtags": [],
+   "link": "",
+   "videos": {},
+   "soon": false,
+   "slug": "movies-60s-2"
+  },
+  {
+   "id": "p1798209996177",
+   "cover": "images/posts/p1798209996177/cover1798220877701.jpg",
+   "pages": [],
+   "kind": "video",
+   "cat": "movies",
+   "sub": "movies-60s",
+   "flags": [
+    "us",
+    "mx"
+   ],
+   "title": {
+    "en": "101 Dalamtians (1961)",
+    "es": "101 Dálmatas (1961)"
+   },
+   "desc": {
+    "en": "In London, the Dalmatians Pongo and Perdita set out to rescue their 15 puppies, kidnapped by Cruella de Vil to make a fur coat. Thanks to the “Twilight Bark,” they discover 84 other puppies and manage to bring all 101 of them home.\n\nReleased in 1961, One Hundred and One Dalmatians was Disney’s seventeenth animated feature and the first to make extensive use of the Xerox process, which reduced production costs and preserved the original lines of the animators’ drawings, giving the film a more spontaneous, sketch-like appearance.\n\nHowever, Walt Disney disliked the new visual style, as he preferred the delicate, painterly finish of Sleeping Beauty (1959). Although he admired the story, he considered the film’s appearance too rough.\nIronically, the commercial success of One Hundred and One Dalmatians and the savings made possible by Xerox technology helped save Disney’s animation department, whose future had been put in doubt by the high production costs of Sleeping Beauty.",
+    "es": "En Londres, los dálmatas Pongo y Perdita emprenden el rescate de sus 15 cachorros, secuestrados por Cruella de Vil para fabricar un abrigo de piel. Gracias al «correo de los ladridos», descubren a otros 84 cachorros y logran reunir a los 101 para llevarlos a casa.\n\nEstrenada en 1961, 101 dálmatas fue la decimoséptima película animada de Disney y la primera en aprovechar ampliamente el proceso Xerox, que redujo los costos de producción y permitió conservar las líneas originales de los dibujos, dándole un estilo más espontáneo y bocetado.\n\nSin embargo, a Walt Disney no le gustó el nuevo estilo visual, ya que prefería el acabado delicado y pictórico de La bella durmiente (1959). Aunque admiraba la historia, consideraba demasiado áspero el aspecto de la película. \nIrónicamente, el éxito comercial de 101 dálmatas y el ahorro que supuso la tecnología Xerox ayudaron a salvar el departamento de animación de Disney, cuya continuidad había quedado en duda tras los elevados costos de producción de La bella durmiente."
+   },
+   "origin": "",
+   "characters": "",
+   "year": "",
+   "parent": "p1798213497670",
+   "theme": "",
+   "tags": [],
+   "hashtags": [],
+   "link": "",
+   "videos": {
+    "us": "https://archive.org/details/101-dalmations_202209",
+    "mx": "https://archive.org/details/101-dalmatas-1961_202609"
+   },
+   "soon": false,
+   "gallery": [
+    "images/posts/p1798209996177/g1798209996177_001.jpg"
+   ],
+   "blocks": [],
+   "more": {
+    "en": "",
+    "es": ""
+   },
+   "related": [],
+   "slug": "101-dalamtians-1961"
+  },
+  {
+   "id": "p1797544906371",
+   "cover": "images/posts/p1797544906371/cover1797544906372.jpg",
+   "pages": [],
+   "kind": "video",
+   "cat": "specialtv",
+   "sub": "",
+   "flags": [
+    "us"
+   ],
+   "title": {
+    "en": "1987 - Walt Disney World Very Merry Christmas Parade",
+    "es": "1987 - Walt Disney World Very Merry Christmas Parade"
+   },
+   "desc": {
+    "en": "The broadcast was hosted by Joan Lunden, Regis Philbin, and Alan Thicke, making Thicke's debut on the special. Cinderella served as Grand Marshal, accompanied by a behind-the-scenes segment about the making of her classic animated film.\n\nUnder the theme “Christmas Around America,” the parade celebrated different regions of the United States, featuring Mickey and Minnie dressed in Americana-style outfits, live musical performances, and a children's choir of 12,200 members. The special also included international Christmas greetings and a preview of upcoming Walt Disney World projects, particularly the construction of Disney-MGM Studios.",
+    "es": "La transmisión contó con la conducción de Joan Lunden, Regis Philbin y Alan Thicke, quien debutó en el especial. Cenicienta fue la Gran Mariscal, acompañada de un segmento dedicado a la realización de su película clásica.\n\nBajo la temática «Christmas Around America», el desfile celebró distintas regiones de Estados Unidos, con Mickey y Minnie vestidos al estilo Americana, música en vivo y la participación de un coro infantil de 12.200 integrantes. También incluyó saludos navideños internacionales y un adelanto de los futuros proyectos de Walt Disney World, especialmente la construcción de Disney-MGM Studios."
+   },
+   "origin": "",
+   "characters": "",
+   "year": "1987",
+   "parent": "parade-80s",
+   "theme": "",
+   "tags": [],
+   "hashtags": [],
+   "link": "",
+   "videos": {
+    "us": "https://www.youtube.com/watch?v=xJQW02o7ZkQ"
+   },
+   "soon": false,
+   "gallery": [],
+   "blocks": [],
+   "more": {
+    "en": "",
+    "es": ""
+   },
+   "related": [],
+   "slug": "1987-walt-disney-world-very-merry-christmas-parade"
+  },
+  {
+   "id": "p1797542587061",
+   "cover": "images/posts/p1797542587061/cover1797542587061.jpg",
+   "pages": [],
+   "kind": "video",
+   "cat": "specialtv",
+   "sub": "",
+   "flags": [
+    "us"
+   ],
+   "title": {
+    "en": "1986 - Walt Disney World Very Merry Christmas Parade",
+    "es": "1986 - Walt Disney World Very Merry Christmas Parade"
+   },
+   "desc": {
+    "en": "On December 25, 1986, ABC broadcast the Walt Disney World Very Merry Christmas Parade live from Magic Kingdom in Florida, hosted by Joan Lunden, Ben Vereen, and Regis Philbin. The approximately 90-minute special celebrated the 15th anniversary of Walt Disney World and paid tribute to Snow White and the Seven Dwarfs, with Snow White serving as the parade’s Grand Marshal.\n\nThe celebration featured floats and classic Disney characters, including Cinderella, Pinocchio, and the cast of The Jungle Book. The parade opened with a marching band made up of more than 500 students. The broadcast also included Christmas greetings to various countries and American military personnel stationed overseas.",
+    "es": "El 25 de diciembre de 1986, ABC transmitió en vivo el Walt Disney World Very Merry Christmas Parade desde Magic Kingdom, Florida, con Joan Lunden, Ben Vereen y Regis Philbin como anfitriones. El especial, de aproximadamente 90 minutos, celebró el 15.º aniversario de Walt Disney World y rindió homenaje a Blancanieves y los siete enanitos, con Blancanieves como Gran Mariscal del desfile.\n\nLa celebración incluyó carrozas y personajes clásicos de Disney, como Cenicienta, Pinocho y los protagonistas de El libro de la selva. La apertura estuvo a cargo de una banda escolar integrada por más de 500 estudiantes. La transmisión también incluyó saludos navideños destinados a distintos países y a militares estadounidenses en el extranjero."
+   },
+   "origin": "",
+   "characters": "",
+   "year": "",
+   "parent": "parade-80s",
+   "theme": "",
+   "tags": [],
+   "hashtags": [],
+   "link": "",
+   "videos": {
+    "us": "https://www.youtube.com/watch?v=xE0msdfO8i4"
+   },
+   "soon": false,
+   "gallery": [],
+   "blocks": [],
+   "more": {
+    "en": "",
+    "es": ""
+   },
+   "related": [],
+   "slug": "1986-walt-disney-world-very-merry-christmas-parade"
+  },
+  {
+   "id": "p1797541546438",
+   "cover": "images/posts/p1797541546438/cover1797541546438.jpg",
+   "pages": [],
+   "kind": "video",
+   "cat": "specialtv",
+   "sub": "",
+   "flags": [
+    "us"
+   ],
+   "title": {
+    "en": "1985 - Walt Disney World Very Merry Christmas Parade",
+    "es": "1985 - Walt Disney World Very Merry Christmas Parade"
+   },
+   "desc": {
+    "en": "Hosted by Joan Lunden and Ben Vereen, with Regis Philbin joining special segments, the program featured a recorded Christmas message from President Ronald Reagan and appearances by Kevin Dobson, Michael Jackson, and George Lucas.\n\nHighlights included a behind-the-scenes tour of EPCOT Center's new The Living Seas pavilion and a preview of Captain EO, the attraction starring Michael Jackson and developed with the involvement of George Lucas and Francis Ford Coppola.\n\nThe parade featured more than 300 performers and numerous floats inspired by Disney classics such as Cinderella, Pinocchio, Robin Hood, and Mary Poppins. Mickey and Minnie Mouse, Goofy, Donald Duck, characters from Peter Pan, and many other favorites joined the celebration, which concluded with the arrival of Santa Claus.",
+    "es": "Presentado por Joan Lunden y Ben Vereen, con la participación de Regis Philbin, el programa incluyó un mensaje grabado del presidente Ronald Reagan y apariciones especiales de Kevin Dobson, Michael Jackson y George Lucas.\n\nEntre sus momentos destacados estuvieron un recorrido detrás de escena por el nuevo pabellón The Living Seas de EPCOT Center y un adelanto de Captain EO, la atracción protagonizada por Michael Jackson y desarrollada con la participación de George Lucas y Francis Ford Coppola.\n\nEl desfile reunió a más de 300 artistas y numerosas carrozas inspiradas en clásicos animados, como Cenicienta, Pinocho, Robin Hood y Mary Poppins. Mickey y Minnie, Goofy, Donald, los personajes de Peter Pan y otros favoritos acompañaron la celebración, que culminó con la llegada de Santa Claus."
+   },
+   "origin": "",
+   "characters": "",
+   "year": "",
+   "parent": "parade-80s",
+   "theme": "",
+   "tags": [],
+   "hashtags": [],
+   "link": "",
+   "videos": {
+    "us": "https://www.youtube.com/watch?v=jNVyUjHLocc"
+   },
+   "soon": false,
+   "gallery": [],
+   "blocks": [
     {
-      "id": "p1798240308680",
-      "cover": "images/posts/p1798240308680/cover1798240490883.jpg",
-      "pages": [],
-      "kind": "video",
-      "cat": "movies",
-      "sub": "movies-30s-and-40s",
-      "flags": [
-        "us"
-      ],
-      "title": {
-        "en": "Trailer: Song of the South",
-        "es": "Trailer: Song of the South"
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      },
-      "origin": "",
-      "characters": "",
-      "year": "",
-      "parent": "p1798239289697",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {
-        "us": "https://www.facebook.com/reel/1161727469871841"
-      },
-      "soon": false,
-      "gallery": [],
-      "blocks": [],
-      "more": {
-        "en": "",
-        "es": ""
-      },
-      "related": [],
-      "slug": "trailer-song-of-the-south",
-      "home": false,
-      "extra": []
-    },
-    {
-      "id": "p1798240177998",
-      "cover": "images/posts/p1798240177998/cover1798240919048.jpg",
-      "pages": [],
-      "kind": "video",
-      "cat": "movies",
-      "sub": "movies-30s-and-40s",
-      "flags": [
-        "us",
-        "bb"
-      ],
-      "title": {
-        "en": "Zip-a-Dee-Doo-Dah",
-        "es": "Siembra Dulzura"
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      },
-      "origin": "",
-      "characters": "",
-      "year": "",
-      "parent": "p1798239289697",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {
-        "us": "https://www.facebook.com/share/v/194NFvDTq9/",
-        "bb": "https://www.facebook.com/reel/1706065317903867"
-      },
-      "soon": false,
-      "gallery": [],
-      "blocks": [],
-      "more": {
-        "en": "",
-        "es": ""
-      },
-      "related": [],
-      "slug": "siembra-dulzura-spanish",
-      "home": false,
-      "extra": []
-    },
-    {
-      "id": "p1798239685624",
-      "cover": "images/posts/p1798239685624/cover1798239685625.jpg",
-      "pages": [],
-      "kind": "video",
-      "cat": "movies",
-      "sub": "movies-30s-and-40s",
-      "flags": [
-        "us",
-        "bb"
-      ],
-      "title": {
-        "en": "Song of the South (1946)",
-        "es": "Canción del Sur (1946)"
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      },
-      "origin": "",
-      "characters": "",
-      "year": "",
-      "parent": "p1798239289697",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {
-        "us": "https://ok.ru/video/2507546102438",
-        "bb": "https://ok.ru/video/2805199604370"
-      },
-      "soon": false,
-      "gallery": [],
-      "blocks": [
-        {
-          "label": {
-            "es": "Canción del Sur (TV/VHS)",
-            "en": "Song of the South (TV/VHS)"
-          },
-          "cover": "images/posts/p1798239685624/b1798239685625_1_cover.jpg",
-          "flags": [
-            "bb"
-          ],
-          "videos": {
-            "bb": "https://www.facebook.com/reel/24770743669187286"
-          },
-          "desc": {
-            "es": "",
-            "en": ""
-          },
-          "gallery": []
-        }
-      ],
-      "more": {
-        "en": "",
-        "es": ""
-      },
-      "related": [],
-      "slug": "song-of-the-south-2",
-      "home": false,
-      "extra": []
-    },
-    {
-      "id": "p1798239289697",
-      "cover": "images/posts/p1798239289697/cover1798239289697.jpg",
-      "pages": [],
-      "kind": "collection",
-      "cat": "movies",
-      "sub": "movies-30s-and-40s",
-      "flags": [],
-      "title": {
-        "en": "Song of the South",
-        "es": "Song of the South"
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      },
-      "origin": "",
-      "characters": "",
-      "year": "",
-      "parent": "dec-30s-and-40s",
-      "theme": "xmas90",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {},
-      "soon": false,
-      "slug": "song-of-the-south",
-      "home": false,
-      "extra": []
-    },
-    {
-      "id": "p1798232249441",
-      "cover": "images/posts/p1798232249441/cover1798232249441.jpg",
-      "pages": [],
-      "kind": "collection",
-      "cat": "specialtv",
-      "sub": "movies-halloween",
-      "flags": [],
-      "title": {
-        "en": "Movies Halloween",
-        "es": "Películas Halloween"
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      },
-      "origin": "",
-      "characters": "",
-      "year": "",
-      "parent": "stv-halloween",
-      "theme": "halloween",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {},
-      "soon": false,
-      "slug": "movies-halloween"
-    },
-    {
-      "id": "p1798231576613",
-      "cover": "images/posts/p1798231576613/cover1798231576613.jpg",
-      "pages": [],
-      "kind": "video",
-      "cat": "specialtv",
-      "sub": "movies-halloween",
-      "flags": [
-        "mx"
-      ],
-      "title": {
-        "en": "The Adventures of Ichabod (1949)",
-        "es": "Las aventuras de Ichabod (1949)"
-      },
-      "desc": {
-        "en": "",
-        "es": "- Fue lanzada junto a otro largometraje titulado El Viento de los Sauces; como 1 sola película: \"Dos personajes fabulosos (Las Aventuras de Ichabod y el Sr. Sapo)\"\n. En cuanto a este que es la de Ichabod (el jinete sin cabeza) contó con 1 solo doblaje hasta la fecha para hispanoamérica. El narrador y cantante fue Tin Tan (Germán Valdés)\n. El doblaje se realizó en 1951, cuya voz principal corresponde al legendario Tin Tan.\nEsta versión es la que mas se conoció en VHS."
-      },
-      "origin": "",
-      "characters": "",
-      "year": "",
-      "parent": "p1798232249441",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {
-        "mx": "https://archive.org/details/La-leyenda-de-Sleepyhollow"
-      },
-      "soon": false,
-      "gallery": [],
-      "blocks": [],
-      "more": {
-        "en": "",
-        "es": ""
-      },
-      "related": [],
-      "slug": "adventures-of-ichabod"
-    },
-    {
-      "id": "p1798219639499",
-      "cover": "images/posts/p1798219639499/cover1798220577868.jpg",
-      "pages": [],
-      "kind": "collection",
-      "cat": "movies",
-      "sub": "movies-60s",
-      "flags": [],
-      "title": {
-        "en": "101 Dalmatians (1961)",
-        "es": "101 Dálmatas (1961)"
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      },
-      "origin": "",
-      "characters": "",
-      "year": "",
-      "parent": "",
-      "theme": "xmas90",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {},
-      "soon": false,
-      "slug": "101-dalmatians-1961"
-    },
-    {
-      "id": "p1798213497670",
-      "cover": "images/posts/p1798213497670/cover1798213497670.jpg",
-      "pages": [],
-      "kind": "collection",
-      "cat": "movies",
-      "sub": "movies-60s",
-      "flags": [],
-      "title": {
-        "en": "Movies 60s",
-        "es": "Películas 60s"
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      },
-      "origin": "",
-      "characters": "",
-      "year": "",
-      "parent": "",
-      "theme": "xmas00",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {},
-      "soon": false,
-      "slug": "movies-60s-2"
-    },
-    {
-      "id": "p1798209996177",
-      "cover": "images/posts/p1798209996177/cover1798220877701.jpg",
-      "pages": [],
-      "kind": "video",
-      "cat": "movies",
-      "sub": "movies-60s",
-      "flags": [
-        "us",
-        "mx"
-      ],
-      "title": {
-        "en": "101 Dalamtians (1961)",
-        "es": "101 Dálmatas (1961)"
-      },
-      "desc": {
-        "en": "In London, the Dalmatians Pongo and Perdita set out to rescue their 15 puppies, kidnapped by Cruella de Vil to make a fur coat. Thanks to the “Twilight Bark,” they discover 84 other puppies and manage to bring all 101 of them home.\n\nReleased in 1961, One Hundred and One Dalmatians was Disney’s seventeenth animated feature and the first to make extensive use of the Xerox process, which reduced production costs and preserved the original lines of the animators’ drawings, giving the film a more spontaneous, sketch-like appearance.\n\nHowever, Walt Disney disliked the new visual style, as he preferred the delicate, painterly finish of Sleeping Beauty (1959). Although he admired the story, he considered the film’s appearance too rough.\nIronically, the commercial success of One Hundred and One Dalmatians and the savings made possible by Xerox technology helped save Disney’s animation department, whose future had been put in doubt by the high production costs of Sleeping Beauty.",
-        "es": "En Londres, los dálmatas Pongo y Perdita emprenden el rescate de sus 15 cachorros, secuestrados por Cruella de Vil para fabricar un abrigo de piel. Gracias al «correo de los ladridos», descubren a otros 84 cachorros y logran reunir a los 101 para llevarlos a casa.\n\nEstrenada en 1961, 101 dálmatas fue la decimoséptima película animada de Disney y la primera en aprovechar ampliamente el proceso Xerox, que redujo los costos de producción y permitió conservar las líneas originales de los dibujos, dándole un estilo más espontáneo y bocetado.\n\nSin embargo, a Walt Disney no le gustó el nuevo estilo visual, ya que prefería el acabado delicado y pictórico de La bella durmiente (1959). Aunque admiraba la historia, consideraba demasiado áspero el aspecto de la película. \nIrónicamente, el éxito comercial de 101 dálmatas y el ahorro que supuso la tecnología Xerox ayudaron a salvar el departamento de animación de Disney, cuya continuidad había quedado en duda tras los elevados costos de producción de La bella durmiente."
-      },
-      "origin": "",
-      "characters": "",
-      "year": "",
-      "parent": "p1798213497670",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {
-        "us": "https://archive.org/details/101-dalmations_202209",
-        "mx": "https://archive.org/details/101-dalmatas-1961_202609"
-      },
-      "soon": false,
-      "gallery": [
-        "images/posts/p1798209996177/g1798209996177_001.jpg"
-      ],
-      "blocks": [],
-      "more": {
-        "en": "",
-        "es": ""
-      },
-      "related": [],
-      "slug": "101-dalamtians-1961"
-    },
-    {
-      "id": "p1797544906371",
-      "cover": "images/posts/p1797544906371/cover1797544906372.jpg",
-      "pages": [],
-      "kind": "video",
-      "cat": "specialtv",
-      "sub": "",
-      "flags": [
-        "us"
-      ],
-      "title": {
-        "en": "1987 - Walt Disney World Very Merry Christmas Parade",
-        "es": "1987 - Walt Disney World Very Merry Christmas Parade"
-      },
-      "desc": {
-        "en": "The broadcast was hosted by Joan Lunden, Regis Philbin, and Alan Thicke, making Thicke's debut on the special. Cinderella served as Grand Marshal, accompanied by a behind-the-scenes segment about the making of her classic animated film.\n\nUnder the theme “Christmas Around America,” the parade celebrated different regions of the United States, featuring Mickey and Minnie dressed in Americana-style outfits, live musical performances, and a children's choir of 12,200 members. The special also included international Christmas greetings and a preview of upcoming Walt Disney World projects, particularly the construction of Disney-MGM Studios.",
-        "es": "La transmisión contó con la conducción de Joan Lunden, Regis Philbin y Alan Thicke, quien debutó en el especial. Cenicienta fue la Gran Mariscal, acompañada de un segmento dedicado a la realización de su película clásica.\n\nBajo la temática «Christmas Around America», el desfile celebró distintas regiones de Estados Unidos, con Mickey y Minnie vestidos al estilo Americana, música en vivo y la participación de un coro infantil de 12.200 integrantes. También incluyó saludos navideños internacionales y un adelanto de los futuros proyectos de Walt Disney World, especialmente la construcción de Disney-MGM Studios."
-      },
-      "origin": "",
-      "characters": "",
-      "year": "1987",
-      "parent": "parade-80s",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {
-        "us": "https://www.youtube.com/watch?v=xJQW02o7ZkQ"
-      },
-      "soon": false,
-      "gallery": [],
-      "blocks": [],
-      "more": {
-        "en": "",
-        "es": ""
-      },
-      "related": [],
-      "slug": "1987-walt-disney-world-very-merry-christmas-parade"
-    },
-    {
-      "id": "p1797542587061",
-      "cover": "images/posts/p1797542587061/cover1797542587061.jpg",
-      "pages": [],
-      "kind": "video",
-      "cat": "specialtv",
-      "sub": "",
-      "flags": [
-        "us"
-      ],
-      "title": {
-        "en": "1986 - Walt Disney World Very Merry Christmas Parade",
-        "es": "1986 - Walt Disney World Very Merry Christmas Parade"
-      },
-      "desc": {
-        "en": "On December 25, 1986, ABC broadcast the Walt Disney World Very Merry Christmas Parade live from Magic Kingdom in Florida, hosted by Joan Lunden, Ben Vereen, and Regis Philbin. The approximately 90-minute special celebrated the 15th anniversary of Walt Disney World and paid tribute to Snow White and the Seven Dwarfs, with Snow White serving as the parade’s Grand Marshal.\n\nThe celebration featured floats and classic Disney characters, including Cinderella, Pinocchio, and the cast of The Jungle Book. The parade opened with a marching band made up of more than 500 students. The broadcast also included Christmas greetings to various countries and American military personnel stationed overseas.",
-        "es": "El 25 de diciembre de 1986, ABC transmitió en vivo el Walt Disney World Very Merry Christmas Parade desde Magic Kingdom, Florida, con Joan Lunden, Ben Vereen y Regis Philbin como anfitriones. El especial, de aproximadamente 90 minutos, celebró el 15.º aniversario de Walt Disney World y rindió homenaje a Blancanieves y los siete enanitos, con Blancanieves como Gran Mariscal del desfile.\n\nLa celebración incluyó carrozas y personajes clásicos de Disney, como Cenicienta, Pinocho y los protagonistas de El libro de la selva. La apertura estuvo a cargo de una banda escolar integrada por más de 500 estudiantes. La transmisión también incluyó saludos navideños destinados a distintos países y a militares estadounidenses en el extranjero."
-      },
-      "origin": "",
-      "characters": "",
-      "year": "",
-      "parent": "parade-80s",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {
-        "us": "https://www.youtube.com/watch?v=xE0msdfO8i4"
-      },
-      "soon": false,
-      "gallery": [],
-      "blocks": [],
-      "more": {
-        "en": "",
-        "es": ""
-      },
-      "related": [],
-      "slug": "1986-walt-disney-world-very-merry-christmas-parade"
-    },
-    {
-      "id": "p1797541546438",
-      "cover": "images/posts/p1797541546438/cover1797541546438.jpg",
-      "pages": [],
-      "kind": "video",
-      "cat": "specialtv",
-      "sub": "",
-      "flags": [
-        "us"
-      ],
-      "title": {
-        "en": "1985 - Walt Disney World Very Merry Christmas Parade",
-        "es": "1985 - Walt Disney World Very Merry Christmas Parade"
-      },
-      "desc": {
-        "en": "Hosted by Joan Lunden and Ben Vereen, with Regis Philbin joining special segments, the program featured a recorded Christmas message from President Ronald Reagan and appearances by Kevin Dobson, Michael Jackson, and George Lucas.\n\nHighlights included a behind-the-scenes tour of EPCOT Center's new The Living Seas pavilion and a preview of Captain EO, the attraction starring Michael Jackson and developed with the involvement of George Lucas and Francis Ford Coppola.\n\nThe parade featured more than 300 performers and numerous floats inspired by Disney classics such as Cinderella, Pinocchio, Robin Hood, and Mary Poppins. Mickey and Minnie Mouse, Goofy, Donald Duck, characters from Peter Pan, and many other favorites joined the celebration, which concluded with the arrival of Santa Claus.",
-        "es": "Presentado por Joan Lunden y Ben Vereen, con la participación de Regis Philbin, el programa incluyó un mensaje grabado del presidente Ronald Reagan y apariciones especiales de Kevin Dobson, Michael Jackson y George Lucas.\n\nEntre sus momentos destacados estuvieron un recorrido detrás de escena por el nuevo pabellón The Living Seas de EPCOT Center y un adelanto de Captain EO, la atracción protagonizada por Michael Jackson y desarrollada con la participación de George Lucas y Francis Ford Coppola.\n\nEl desfile reunió a más de 300 artistas y numerosas carrozas inspiradas en clásicos animados, como Cenicienta, Pinocho, Robin Hood y Mary Poppins. Mickey y Minnie, Goofy, Donald, los personajes de Peter Pan y otros favoritos acompañaron la celebración, que culminó con la llegada de Santa Claus."
-      },
-      "origin": "",
-      "characters": "",
-      "year": "",
-      "parent": "parade-80s",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {
-        "us": "https://www.youtube.com/watch?v=jNVyUjHLocc"
-      },
-      "soon": false,
-      "gallery": [],
-      "blocks": [
-        {
-          "label": {
-            "es": "1985 - Walt Disney World Very Merry Christmas Parade",
-            "en": "1985 - Walt Disney World Very Merry Christmas Parade"
-          },
-          "cover": "images/posts/p1797541546438/b1797541546438_1_cover.jpg",
-          "flags": [
-            "us"
-          ],
-          "videos": {
-            "us": "https://archive.org/details/walt-disney-world-very-merry-christmas-day-parade-1985-with-original-commercials"
-          },
-          "desc": {
-            "es": "Presentado por Joan Lunden y Ben Vereen, con la participación de Regis Philbin, el programa incluyó un mensaje grabado del presidente Ronald Reagan y apariciones especiales de Kevin Dobson, Michael Jackson y George Lucas.\n\nEntre sus momentos destacados estuvieron un recorrido detrás de escena por el nuevo pabellón The Living Seas de EPCOT Center y un adelanto de Captain EO, la atracción protagonizada por Michael Jackson y desarrollada con la participación de George Lucas y Francis Ford Coppola.\n\nEl desfile reunió a más de 300 artistas y numerosas carrozas inspiradas en clásicos animados, como Cenicienta, Pinocho, Robin Hood y Mary Poppins. Mickey y Minnie, Goofy, Donald, los personajes de Peter Pan y otros favoritos acompañaron la celebración, que culminó con la llegada de Santa Claus.",
-            "en": "Hosted by Joan Lunden and Ben Vereen, with Regis Philbin joining special segments, the program featured a recorded Christmas message from President Ronald Reagan and appearances by Kevin Dobson, Michael Jackson, and George Lucas.\n\nHighlights included a behind-the-scenes tour of EPCOT Center's new The Living Seas pavilion and a preview of Captain EO, the attraction starring Michael Jackson and developed with the involvement of George Lucas and Francis Ford Coppola.\n\nThe parade featured more than 300 performers and numerous floats inspired by Disney classics such as Cinderella, Pinocchio, Robin Hood, and Mary Poppins. Mickey and Minnie Mouse, Goofy, Donald Duck, characters from Peter Pan, and many other favorites joined the celebration, which concluded with the arrival of Santa Claus."
-          },
-          "gallery": []
-        }
-      ],
-      "more": {
-        "en": "",
-        "es": ""
-      },
-      "related": [],
-      "slug": "1985-walt-disney-world-very-merry-christmas-parade"
-    },
-    {
-      "id": "p1797540078375",
-      "cover": "images/posts/p1797540078375/cover1797540078375.jpg",
-      "pages": [],
-      "kind": "video",
-      "cat": "specialtv",
-      "sub": "walt-disney-christmas-parade",
-      "flags": [
-        "us"
-      ],
-      "title": {
-        "en": "1984 - Walt Disney World Christmas Day Parade",
-        "es": "1984 - Walt Disney World Christmas Day Parade"
-      },
-      "desc": {
-        "en": "traducelo al ingles\nOn December 25, 1984, ABC broadcast the second edition of the Walt Disney World Very Merry Christmas Parade live from Magic Kingdom in Florida, hosted by Joan Lunden, Bruce Jenner, and Regis Philbin.\n\nThe parade covered 1.2 miles from Frontierland to Main Street, U.S.A., featuring colorful floats and classic Disney characters. One of its main highlights was Cinderella's Crystal Castle, standing 17 feet tall, accompanied by the Fairy Godmother, Prince Charming, and other characters.\n\nThe broadcast also featured musical performances, footage of EPCOT Center, clips from classic Disney animated films, and Christmas greetings from Disneyland and Japan.",
-        "es": "El 25 de diciembre de 1984, ABC transmitió en vivo la segunda edición del Walt Disney World Very Merry Christmas Parade desde Magic Kingdom, Florida, con Joan Lunden, Bruce Jenner y Regis Philbin como presentadores.\n\nEl desfile recorrió 1,2 millas desde Frontierland hasta Main Street, U.S.A., con carrozas y personajes clásicos de Disney. Entre sus principales atractivos destacó el Castillo de Cristal de Cenicienta, de 17 pies de altura, acompañado por el Hada Madrina, el Príncipe Encantador y otros personajes.\n\nLa transmisión también incluyó números musicales, imágenes de EPCOT Center, fragmentos de clásicos animados y saludos navideños desde Disneyland y Japón."
-      },
-      "origin": "",
-      "characters": "",
-      "year": "1984",
-      "parent": "parade-80s",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {
-        "us": "https://www.youtube.com/watch?v=iOw1QM0r3XM"
-      },
-      "soon": false,
-      "gallery": [],
-      "blocks": [],
-      "more": {
-        "en": "",
-        "es": ""
-      },
-      "related": [],
-      "slug": "1984-walt-disney-world-christmas-day-parade"
-    },
-    {
-      "id": "p1797512942893",
-      "cover": "images/posts/p1797512942893/cover1797512942893.jpg",
-      "pages": [],
-      "kind": "video",
-      "cat": "specialtv",
-      "sub": "",
-      "flags": [
-        "us"
-      ],
-      "title": {
-        "en": "1983 - Walt Disney World Very Merry Christmas Parade",
-        "es": "1983 - Walt Disney World Very Merry Christmas Parade"
-      },
-      "desc": {
-        "en": "On December 25, 1983, ABC broadcast the first Walt Disney World Very Merry Christmas Parade live from Magic Kingdom in Florida. The 90-minute special marked the beginning of a Christmas television tradition that would continue for more than four decades.\n\nHosted by Joan Lunden and Mike Douglas, the broadcast also featured a special appearance by Carol Lawrence from EPCOT Center, showcasing the holiday celebrations at World Showcase. It was directed by Chico Hernandez, with a script by Doug Cody and narration by Dick Tufeld.",
-        "es": "El 25 de diciembre de 1983, ABC transmitió en vivo desde Magic Kingdom (Florida) el primer Walt Disney World Very Merry Christmas Parade. El especial, de 90 minutos, dio inicio a una tradición televisiva navideña que se prolongaría durante más de cuatro décadas.\n\nFue presentado por Joan Lunden y Mike Douglas, con una participación especial de Carol Lawrence desde EPCOT Center, donde mostró las celebraciones del World Showcase. La dirección estuvo a cargo de Chico Hernandez, con guion de Doug Cody y narración de Dick Tufeld."
-      },
-      "origin": "",
-      "characters": "",
-      "year": "1983",
-      "parent": "parade-80s",
-      "theme": "",
-      "tags": [],
-      "hashtags": [
-        "#DisneyChristmasParade",
-        "#christmas",
-        "#waltdisney",
-        "#desfiledisney"
-      ],
-      "link": "",
-      "videos": {
-        "us": "https://youtu.be/wVzbPQncPhk?si=ZqEL9TRNsZxSmZYI&t=7"
-      },
-      "soon": false,
-      "gallery": [
-        "images/posts/p1797512942893/g1797512942893_001.jpg"
-      ],
-      "blocks": [],
-      "more": {
-        "en": "",
-        "es": ""
-      },
-      "related": [],
-      "slug": "1983-walt-disney-world-very-merry-christmas-parade"
-    },
-    {
-      "id": "p1797451694340",
-      "cover": "images/posts/p1797451694340/cover1797513764213.jpg",
-      "pages": [],
-      "kind": "video",
-      "cat": "shorts",
-      "sub": "",
-      "flags": [
-        "us",
-        "bb",
-        "es"
-      ],
-      "title": {
-        "en": "El Lobo Feroz, Caperucita Roja y Los Tres Cerditos (1934)",
-        "es": "El Lobo Feroz, Caperucita Roja y Los Tres Cerditos (1934)"
-      },
-      "desc": {
-        "en": "The Big Bad Wolf (1934) is a Technicolor animated short from the Silly Symphonies series, directed by Burt Gillett. It was conceived as a sequel to The Three Little Pigs (1933), combining its characters with the classic tale of Little Red Riding Hood.\n\nThe story follows Little Red Riding Hood and the Three Little Pigs as they travel to Grandma’s house, where they encounter the Big Bad Wolf, who tries to deceive them in disguise. Practical Pig eventually steps in to save the day.\n\nThe success of The Three Little Pigs inspired this new adventure, continuing the stories of the three pigs and the wolf.",
-        "es": "The Big Bad Wolf (1934) es un cortometraje de animación en Technicolor de la serie Silly Symphonies, dirigido por Burt Gillett y concebido como secuela de Los tres cerditos (1933), combinando su historia con el cuento de Caperucita Roja.\n\nLa trama sigue a Caperucita y los cerditos músicos durante su camino hacia la casa de la abuela, donde se encuentran con el Lobo Feroz, quien intenta engañarlos mediante un disfraz. Finalmente, Cerdito Práctico interviene para salvarlos.\n\nEl éxito de Los tres cerditos impulsó esta nueva aventura y dio continuidad a las historias del trío de cerditos y el lobo."
-      },
-      "origin": "",
-      "characters": "",
-      "year": "",
-      "parent": "",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {
-        "us": "https://www.youtube.com/watch?v=e4Lx5Bmpojw",
-        "bb": "https://www.facebook.com/reel/1646020137225927",
-        "es": "https://www.facebook.com/reel/1808446943524411"
-      },
-      "soon": false,
-      "gallery": [],
-      "blocks": [],
-      "more": {
-        "en": "",
-        "es": ""
-      },
-      "related": [],
-      "slug": "el-lobo-feroz-caperucita-roja-y-los-tres-cerditos-1934",
-      "home": true
-    },
-    {
-      "id": "p1797397996324",
-      "cover": "images/posts/p1797397996324/cover1797397996324.jpg",
-      "pages": [],
-      "kind": "video",
-      "cat": "specialtv",
-      "sub": "",
-      "flags": [
-        "us"
-      ],
-      "title": {
-        "en": "1999 - Walt Disney World Very Merry Christmas Parade",
-        "es": "1999 - Walt Disney World Very Merry Christmas Parade"
-      },
-      "desc": {
-        "en": "Aired on ABC on December 25, 1999, from Walt Disney World Resort and Magic Kingdom. It was the only edition broadcast at night rather than on Christmas morning.\n\nKey Details\n- Hosts: Susan Sullivan and Mitchell Ryan, with Wayne Brady as correspondent.\n- Grand Marshals: Mickey Mouse and Minnie Mouse.\n- Theme: Disney's Millennium Celebration and the transition into the year 2000.\nFeatured Performances and Attractions\n- Musical guests: NSYNC, Harry Connick Jr., 98 Degrees, SHeDAISY, and James Ingram. NSYNC also performed at Epcot.\n- Parade highlights: School marching bands, classic Disney characters, references to Toy Story 2, and appearances across several Disney theme parks.\n- Following years: The nighttime experiment was not repeated. In 2000, the televised special was replaced by Twas the Night Before Christmas, before the parade returned to Christmas morning in 2001.",
-        "es": "Aired on ABC on December 25, 1999, from Walt Disney World Resort and Magic Kingdom. It was the only edition broadcast at night rather than on Christmas morning.\n\nKey Details\n- Hosts: Susan Sullivan and Mitchell Ryan, with Wayne Brady as correspondent.\n- Grand Marshals: Mickey Mouse and Minnie Mouse.\n- Theme: Disney's Millennium Celebration and the transition into the year 2000.\nFeatured Performances and Attractions\n- Musical guests: NSYNC, Harry Connick Jr., 98 Degrees, SHeDAISY, and James Ingram. NSYNC also performed at Epcot.\n- Parade highlights: School marching bands, classic Disney characters, references to Toy Story 2, and appearances across several Disney theme parks.\n- Following years: The nighttime experiment was not repeated. In 2000, the televised special was replaced by Twas the Night Before Christmas, before the parade returned to Christmas morning in 2001."
-      },
-      "origin": "",
-      "characters": "",
-      "year": "",
-      "parent": "parade-90s",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "https://www.facebook.com/share/v/1DWqZhbyCH/",
-      "videos": {
-        "us": "https://www.youtube.com/watch?v=60mvGHELy_U"
-      },
-      "soon": false,
-      "gallery": [],
-      "blocks": [],
-      "more": {
-        "en": "",
-        "es": ""
-      },
-      "related": [],
-      "slug": "1999-walt-disney-world-very-merry-christmas-parade"
-    },
-    {
-      "id": "p1797389533021",
-      "cover": "images/posts/p1797389533021/cover1797389533021.jpg",
-      "pages": [],
-      "kind": "video",
-      "cat": "specialtv",
-      "sub": "",
-      "flags": [
-        "us"
-      ],
-      "title": {
-        "en": "1998 - The Walt Disney World Very Merry Christmas Parade",
-        "es": "1998 - Walt Disney World Very Merry Christmas Parade"
-      },
-      "desc": {
-        "en": "Was the anual live television broadcast of Disney’s holiday parade from Florida, featuring the Magic Kingdom procession, musical performances, comedy segments, and previews of upcoming park attractions.\n\nHosted by Caroline Rhea and Richard Kind, the special followed Santa Claus’s journey aboard the Disney Magic before his arrival at the park. Mickey Mouse served as Grand Marshal, leading a parade featuring Pluto, toy soldiers, school bands, and floats inspired by classic Disney films such as Snow White and the Seven Dwarfs, Beauty and the Beast, Cinderella, Sleeping Beauty, and The Lion King.\n\nThe broadcast also featured musical performances by *NSYNC at Epcot and Martina McBride at Magic Kingdom, alongside appearances by Wayne Brady, Justin Cooper, and Donny Osmond from different Disney locations. It included previews of attractions and shows such as Buzz Lightyear, Fantasmic!, and the return of the Main Street Electrical Parade, concluding with a traditional Christmas greeting from President Bill Clinton.",
-        "es": "Fue la transmisión en vivo anual de la parada navideña de Disney desde Florida, con la procesión del Magic Kingdom, actuaciones musicales, segmentos de comedia y previas de atracciones del parque que se avecinan.\n\nPresentado por Caroline Rhea y Richard Kind, el programa especial siguió el viaje de Papá Noel a bordo del Disney Magic antes de su llegada al parque. Mickey Mouse sirvió como Gran Marshal, liderando una parada con Pluto, soldados de juguete, bandas escolares y flotadores inspirados en películas clásicas de Disney como Blanca Nieves y los Siete Brujos, La Bella y la Bestia, Cenicienta, La Bella y la Bestia, y el Rey del Lobo.\n\nLa transmisión también incluyó actuaciones musicales de *NSYNC en Epcot y Martina McBride en Magic Kingdom, junto con apariciones de Wayne Brady, Justin Cooper y Donny Osmond de diferentes ubicaciones de Disney. Incluyó previas de atracciones y espectáculos como Buzz Lightyear, Fantasmic!, y el regreso de la Parada Eléctrica de la Calle Principal, concluyendo con un saludo navideño tradicional del presidente Bill Clinton."
-      },
-      "origin": "",
-      "characters": "",
-      "year": "",
-      "parent": "parade-90s",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {
-        "us": "https://archive.org/details/Walt_Disney_World_Very_Merry_Christmas_Parade_1998-ZDqURZfbH_Y"
-      },
-      "soon": false,
-      "gallery": [],
-      "blocks": [],
-      "more": {
-        "en": "",
-        "es": ""
-      },
-      "related": [],
-      "slug": "1998-the-walt-disney-world-very-merry-christmas-parade"
-    },
-    {
-      "id": "p1797106512878",
-      "cover": "images/posts/p1797106512878/cover1797181721324.jpg",
-      "pages": [],
-      "kind": "collection",
-      "cat": "specialtv",
-      "sub": "",
-      "flags": [],
-      "title": {
-        "en": "...",
-        "es": "..."
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      },
-      "origin": "",
-      "characters": "",
-      "year": "",
-      "parent": "stv-halloween",
-      "theme": "halloween",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {},
-      "soon": true,
-      "slug": "video"
-    },
-    {
-      "id": "p1796930766471",
-      "cover": "images/posts/p1796930766471/cover1796930766471.jpg",
-      "pages": [],
-      "kind": "video",
-      "cat": "specialtv",
-      "sub": "",
-      "flags": [
-        "us"
-      ],
-      "title": {
-        "en": "1997 - Walt Disney World Very Merry Christmas Parade",
-        "es": "1997 - Walt Disney World Very Merry Christmas Parade"
-      },
-      "desc": {
-        "en": ". A Magical Walt Disney World Christmas.\n- Aired on ABC on December 25, 1998, featuring a two-hour holiday broadcast from Walt Disney World Resort in Florida, with the main parade taking place at Magic Kingdom.\n\nHosts and Special Guests:\nCaroline Rhea (Sabrina, the Teenage Witch) and Richard Kind (Spin City) hosted the program. Musical and celebrity appearances included NSYNC at Epcot, Martina McBride at Magic Kingdom, Justin Cooper at Disney's Animal Kingdom, Wayne Brady aboard the \"Disney Magic\" cruise ship, and Donny Osmond at Disney-MGM Studios.\n\nMagic Kingdom Parade:\nLed by Mickey Mouse and Pluto, the parade featured Minnie Mouse, Donald Duck, Goofy, Chip and Dale, Snow White and the Seven Dwarfs, toy soldiers, and several royal couples, including Cinderella and Prince Charming, and Sleeping Beauty and Prince Phillip. Other highlights drew inspiration from Beauty and the Beast, The Lion King, and Victorian-era Christmas imagery reminiscent of \"A Christmas Carol\".\nMarching bands from University High School in Orlando and Loganville Middle School in Georgia also took part in the festivities.",
-        "es": ". A Magical Walt Disney World Christmas.\n- Aired on ABC on December 25, 1998, featuring a two-hour holiday broadcast from Walt Disney World Resort in Florida, with the main parade taking place at Magic Kingdom.\n\nHosts and Special Guests:\nCaroline Rhea (Sabrina, the Teenage Witch) and Richard Kind (Spin City) hosted the program. Musical and celebrity appearances included NSYNC at Epcot, Martina McBride at Magic Kingdom, Justin Cooper at Disney's Animal Kingdom, Wayne Brady aboard the \"Disney Magic\" cruise ship, and Donny Osmond at Disney-MGM Studios.\n\nMagic Kingdom Parade:\nLed by Mickey Mouse and Pluto, the parade featured Minnie Mouse, Donald Duck, Goofy, Chip and Dale, Snow White and the Seven Dwarfs, toy soldiers, and several royal couples, including Cinderella and Prince Charming, and Sleeping Beauty and Prince Phillip. Other highlights drew inspiration from Beauty and the Beast, The Lion King, and Victorian-era Christmas imagery reminiscent of \"A Christmas Carol\".\nMarching bands from University High School in Orlando and Loganville Middle School in Georgia also took part in the festivities."
-      },
-      "origin": "",
-      "characters": "",
-      "year": "1997",
-      "parent": "parade-90s",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {
-        "us": "https://youtu.be/qZbPg2mVzsE?si=16Q8aYzgrYEw5dwC&t=7"
-      },
-      "gallery": [
-        "images/posts/p1796930766471/g1796930766471_001.jpg",
-        "images/posts/p1796930766471/g1796930766471_002.jpg",
-        "images/posts/p1796930766471/g1796930766471_003.jpg",
-        "images/posts/p1796930766471/g1796930766471_004.jpg",
-        "images/posts/p1796930766471/g1796930766471_005.jpg"
-      ],
-      "blocks": [],
-      "more": {
-        "en": "",
-        "es": ""
-      },
-      "related": [],
-      "slug": "1997-walt-disney-world-very-merry-christmas-parade"
-    },
-    {
-      "id": "p1796844584967",
-      "cover": "images/posts/p1796844584967/cover1796844584968.jpg",
-      "pages": [],
-      "kind": "video",
-      "cat": "specialtv",
-      "sub": "walt-disney-christmas-parade",
-      "flags": [
-        "us"
-      ],
-      "title": {
-        "en": "1996 - Walt Disney World Very Merry Christmas Parade",
-        "es": "1996 - Walt Disney World Very Merry Christmas Parade"
-      },
-      "desc": {
-        "en": "- Was a Christmas television special broadcast on ABC on December 25, 1996, and filmed mainly at Magic Kingdom. \n\nCelebrating Walt Disney World's 25th anniversary, it featured Cinderella Castle decorated as a giant birthday cake. Hosted by Suzanne Somers and Jerry Van Dyke.\n\n The program included musical performances, celebrity appearances, and a special Christmas greeting from President Bill Clinton and First Lady Hillary Clinton.",
-        "es": "- Was a Christmas television special broadcast on ABC on December 25, 1996, and filmed mainly at Magic Kingdom. \n\nCelebrating Walt Disney World's 25th anniversary, it featured Cinderella Castle decorated as a giant birthday cake. Hosted by Suzanne Somers and Jerry Van Dyke.\n\n The program included musical performances, celebrity appearances, and a special Christmas greeting from President Bill Clinton and First Lady Hillary Clinton."
-      },
-      "origin": "",
-      "characters": "",
-      "year": "1996",
-      "parent": "parade-90s",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {
-        "us": "https://youtu.be/wJIMD3oV2Pw?si=14huk8SmQVGrY7Yz&t=7"
-      },
-      "gallery": [],
-      "blocks": [],
-      "more": {
-        "en": "",
-        "es": ""
-      },
-      "related": [],
-      "slug": "1996-walt-disney-world-very-merry-christmas-parade"
-    },
-    {
-      "id": "p1796825413426",
-      "cover": "images/posts/p1796825413426/cover1796825413426.jpg",
-      "pages": [],
-      "kind": "video",
-      "cat": "specialtv",
-      "sub": "",
-      "flags": [
-        "us"
-      ],
-      "title": {
-        "en": "1995 - Walt Disney World Very Merry Christmas Parade",
-        "es": "1995 - Walt Disney World Very Merry Christmas Parade"
-      },
-      "desc": {
-        "en": "- A live Christmas television special broadcast by ABC on December 25, 1995, from Main Street, U.S.A. and Disney-MGM Studios at Walt Disney World in Florida. Hosted by Regis Philbin and Joan Lunden, it featured television guests Ben Savage and Rider Strong (Boy Meets World), as well as musical appearances by Disney voice actors Jodi Benson, Richard White and Brad Kane.\n\nHighlights included Mickey Mouse opening the parade alongside Minnie, Pocahontas and Santa Claus; the television debut of the Toy Story parade featuring Woody and Buzz Lightyear; and festive floats, a toy train, Goofy dressed as Santa with his elves, and a marching band performance by West Orange High School.",
-        "es": "- A live Christmas television special broadcast by ABC on December 25, 1995, from Main Street, U.S.A. and Disney-MGM Studios at Walt Disney World in Florida. Hosted by Regis Philbin and Joan Lunden, it featured television guests Ben Savage and Rider Strong (Boy Meets World), as well as musical appearances by Disney voice actors Jodi Benson, Richard White and Brad Kane.\n\nHighlights included Mickey Mouse opening the parade alongside Minnie, Pocahontas and Santa Claus; the television debut of the Toy Story parade featuring Woody and Buzz Lightyear; and festive floats, a toy train, Goofy dressed as Santa with his elves, and a marching band performance by West Orange High School."
-      },
-      "origin": "",
-      "characters": "",
-      "year": "1995",
-      "parent": "parade-90s",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {
-        "us": "https://archive.org/details/Disney_s_Very_Merry_Christmas_Parade_1995-ncfNslABxsU"
-      },
-      "gallery": [],
-      "blocks": [],
-      "more": {
-        "en": "",
-        "es": ""
-      },
-      "related": [],
-      "slug": "1995-walt-disney-world-very-merry-christmas-parade"
-    },
-    {
-      "id": "p1796824651450",
-      "cover": "images/posts/p1796824651450/cover1796824651450.jpg",
-      "pages": [],
-      "kind": "video",
-      "cat": "specialtv",
-      "sub": "walt-disney-christmas-parade",
-      "flags": [
-        "us"
-      ],
-      "title": {
-        "en": "1994 - Walt Disney World Very Merry Christmas Parade",
-        "es": "1994 - Walt Disney World Very Merry Christmas Parade"
-      },
-      "desc": {
-        "en": "- Was a two-hour Christmas television special broadcast by ABC on December 25, 1994.\nHosts and Special Guests: Joan Lunden and Regis Philbin hosted from Walt Disney World, while Jonathan Taylor Thomas presented segments from Disneyland.\nSpecial appearances included Nancy Kerrigan, Margaret Cho, Bill and Hillary Clinton, and classic Disney characters voiced by their original performers.\n\nMain Highlights: The broadcast featured Christmas parades from both Magic Kingdom in Florida and Disneyland in California, with appearances inspired by The Lion King and Indiana Jones Adventure.\n\nHighlights included toy soldier marches, toy factory floats, a Polar Express train featuring Roger Rabbit, the Penn State marching band, and a massive Tuba Christmas gathering in front of Cinderella Castle.\n\nThe special also offered a preview of Disney's upcoming animated film Pocahontas, behind-the-scenes segments at The Twilight Zone Tower of Terror, and coverage of the opening of Planet Hollywood.",
-        "es": "- Was a two-hour Christmas television special broadcast by ABC on December 25, 1994.\nHosts and Special Guests: Joan Lunden and Regis Philbin hosted from Walt Disney World, while Jonathan Taylor Thomas presented segments from Disneyland.\nSpecial appearances included Nancy Kerrigan, Margaret Cho, Bill and Hillary Clinton, and classic Disney characters voiced by their original performers.\n\nMain Highlights: The broadcast featured Christmas parades from both Magic Kingdom in Florida and Disneyland in California, with appearances inspired by The Lion King and Indiana Jones Adventure.\n\nHighlights included toy soldier marches, toy factory floats, a Polar Express train featuring Roger Rabbit, the Penn State marching band, and a massive Tuba Christmas gathering in front of Cinderella Castle.\n\nThe special also offered a preview of Disney's upcoming animated film Pocahontas, behind-the-scenes segments at The Twilight Zone Tower of Terror, and coverage of the opening of Planet Hollywood."
-      },
-      "origin": "",
-      "characters": "",
-      "year": "1994",
-      "parent": "parade-90s",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {
-        "us": "https://youtu.be/A4bVH00EdOU?si=ewd76duVxlvcfmje&t=11"
-      },
-      "gallery": [
-        "images/posts/p1796824651450/g1796824651450_001.jpg",
-        "images/posts/p1796824651450/g1796824651450_002.jpg",
-        "images/posts/p1796824651450/g1796824651450_003.jpg"
-      ],
-      "blocks": [],
-      "more": {
-        "en": "",
-        "es": ""
-      },
-      "related": [],
-      "slug": "1994-walt-disney-world-very-merry-christmas-parade"
-    },
-    {
-      "id": "p1796823867813",
-      "cover": "images/posts/p1796823867813/cover1796823867813.jpg",
-      "pages": [],
-      "kind": "video",
-      "cat": "specialtv",
-      "sub": "",
-      "flags": [
-        "us"
-      ],
-      "title": {
-        "en": "1993 - Walt Disney World Very Merry Christmas Parade",
-        "es": "1993 - Walt Disney World Very Merry Christmas Parade"
-      },
-      "desc": {
-        "en": "- A Christmas television special broadcast by ABC on December 25, 1993, from Walt Disney World in Florida. Hosted by Regis Philbin and Joan Lunden, it featured special guests Kathie Lee Gifford, Robby Benson, John Davidson and Bill Nye.\n\nThe Magic Kingdom parade featured Mickey and Minnie Mouse, accompanied by a 225-member Ohio State marching band. Highlights included Cinderella's pumpkin carriage with six Shetland ponies, floats featuring Sleeping Beauty, Snow White and Frosty the Snowman, Winnie the Pooh, and a musical performance by Goofy and Scrooge McDuck.\n\nThe special also included segments from other areas of the resort, such as Aladdin's Royal Caravan at Disney-MGM Studios, as well as previews of attractions including Tower of Terror and Splashtacular at EPCOT Center",
-        "es": "- A Christmas television special broadcast by ABC on December 25, 1993, from Walt Disney World in Florida. Hosted by Regis Philbin and Joan Lunden, it featured special guests Kathie Lee Gifford, Robby Benson, John Davidson and Bill Nye.\n\nThe Magic Kingdom parade featured Mickey and Minnie Mouse, accompanied by a 225-member Ohio State marching band. Highlights included Cinderella's pumpkin carriage with six Shetland ponies, floats featuring Sleeping Beauty, Snow White and Frosty the Snowman, Winnie the Pooh, and a musical performance by Goofy and Scrooge McDuck.\n\nThe special also included segments from other areas of the resort, such as Aladdin's Royal Caravan at Disney-MGM Studios, as well as previews of attractions including Tower of Terror and Splashtacular at EPCOT Center"
-      },
-      "origin": "",
-      "characters": "",
-      "year": "1993",
-      "parent": "parade-90s",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "https://web.facebook.com/share/v/1DTgKya99c/",
-      "videos": {
-        "us": "https://archive.org/details/Disney_s_Very_Merry_Christmas_Parade_1993-Q1KoTq-amZM"
-      },
-      "gallery": [
-        "images/posts/p1796823867813/g1796823867813_001.jpg"
-      ],
-      "blocks": [],
-      "more": {
-        "en": "",
-        "es": ""
-      },
-      "related": [],
-      "slug": "1993-walt-disney-world-very-merry-christmas-parade"
-    },
-    {
-      "id": "p1796738509442",
-      "cover": "images/posts/p1796738509442/cover1796738509442.jpg",
-      "pages": [],
-      "kind": "video",
-      "cat": "specialtv",
-      "sub": "walt-disney-christmas-parade",
-      "flags": [
-        "us"
-      ],
-      "title": {
-        "en": "1992 Walt Disney World Christmas Day Parade",
-        "es": "1992 Walt Disney World Christmas Day Parade"
-      },
-      "desc": {
-        "en": "Was a live television special broadcast on ABC on December 25, 1992, celebrating the parade's 10th anniversary. Hosted by Joan Lunden and Regis Philbin, with additional appearances by Ed McMahon, Leanza Cornett, and John Davidson.\n\nThe program featured celebrity guests including Betty White, Cheech Marin, Richard Karn, and Jodi Benson, alongside classic Disney characters.\n\n Highlights included the television premiere of Aladdin's Royal Caravan, a celebration of Splash Mountain's opening, a behind-the-scenes preview of Aladdin, and a Beauty and the Beast performance from Disney-MGM Studios.",
-        "es": "Was a live television special broadcast on ABC on December 25, 1992, celebrating the parade's 10th anniversary. Hosted by Joan Lunden and Regis Philbin, with additional appearances by Ed McMahon, Leanza Cornett, and John Davidson.\n\nThe program featured celebrity guests including Betty White, Cheech Marin, Richard Karn, and Jodi Benson, alongside classic Disney characters.\n\n Highlights included the television premiere of Aladdin's Royal Caravan, a celebration of Splash Mountain's opening, a behind-the-scenes preview of Aladdin, and a Beauty and the Beast performance from Disney-MGM Studios."
-      },
-      "origin": "",
-      "characters": "",
-      "year": "1992",
-      "parent": "parade-90s",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "https://www.facebook.com/share/v/1EaLe6xdMR/",
-      "videos": {
-        "us": "https://archive.org/details/Walt_Disney_World_Very_Merry_Christmas_Parade_-_1992-ZkmMwW05ji8"
-      },
-      "slug": "1992-walt-disney-world-christmas-day-parade"
-    },
-    {
-      "id": "p1796616400661",
-      "cover": "images/posts/p1796616400661/cover1796616400661.jpg",
-      "pages": [],
-      "kind": "video",
-      "cat": "specialtv",
-      "sub": "walt-disney-christmas-parade",
-      "flags": [
-        "us"
-      ],
-      "title": {
-        "en": "1991 - Walt Disney World Very Merry Christmas Parade",
-        "es": "1991 - Walt Disney World Very Merry Christmas Parade"
-      },
-      "desc": {
-        "en": "- Aired on December 25, 1991, celebrating the resort’s 20th anniversary. Hosted by Joan Lunden, Regis Philbin, and Mayim Bialik, it was the ninth annual televised Christmas parade special.\n\nThe program featured two parades, with segments from Disney-MGM Studios and Magic Kingdom, including the resort’s 20th-anniversary celebrations. Highlights included appearances by Mickey and Minnie Mouse, characters from Beauty and the Beast and The Little Mermaid, the Teenage Mutant Ninja Turtles, and dinosaurs.\n Musical performances by Lee Greenwood and Sandi Patty were also featured, alongside previews of the nighttime parade SpectroMagic.",
-        "es": "- Aired on December 25, 1991, celebrating the resort’s 20th anniversary. Hosted by Joan Lunden, Regis Philbin, and Mayim Bialik, it was the ninth annual televised Christmas parade special.\n\nThe program featured two parades, with segments from Disney-MGM Studios and Magic Kingdom, including the resort’s 20th-anniversary celebrations. Highlights included appearances by Mickey and Minnie Mouse, characters from Beauty and the Beast and The Little Mermaid, the Teenage Mutant Ninja Turtles, and dinosaurs.\n Musical performances by Lee Greenwood and Sandi Patty were also featured, alongside previews of the nighttime parade SpectroMagic."
-      },
-      "origin": "",
-      "characters": "",
-      "year": "",
-      "parent": "parade-90s",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "https://www.facebook.com/share/v/1GayQRwBSb/",
-      "videos": {
-        "us": "https://youtu.be/auiH1SKKngM?si=IIsSNZsYndGUqmpk&t=7"
-      },
-      "slug": "1991-walt-disney-world-very-merry-christmas-parade"
-    },
-    {
-      "id": "p1796580553010",
-      "cover": "images/posts/p1796580553010/cover1796589353819.jpg",
-      "pages": [],
-      "kind": "video",
-      "cat": "specialtv",
-      "sub": "walt-disney-christmas-parade",
-      "flags": [
-        "us"
-      ],
-      "title": {
-        "en": "Walt Disney World Very Merry Christmas Parade 1990",
-        "es": "1990 - Walt Disney World Very Merry Christmas Parade"
-      },
-      "desc": {
-        "en": "The eighth annual televised Christmas parade, broadcast live on ABC on December 25, 1990, originated from Magic Kingdom at Walt Disney World in Lake Buena Vista, Florida.\nHosted by Joan Lunden, Alan Thicke, and Regis Philbin from Walt Disney World, with Sarah Purcell reporting from Disneyland in California, the special featured classic Disney characters, the Teenage Mutant Ninja Turtles, Jaleel White, Amy Grant, and a musical tribute to the armed forces by Lee Greenwood.\nDirected by Chico Hernandez, the broadcast was written by Greg Ehrbar and Barbara Phillips.",
-        "es": "The eighth annual televised Christmas parade, broadcast live on ABC on December 25, 1990, originated from Magic Kingdom at Walt Disney World in Lake Buena Vista, Florida.\nHosted by Joan Lunden, Alan Thicke, and Regis Philbin from Walt Disney World, with Sarah Purcell reporting from Disneyland in California, the special featured classic Disney characters, the Teenage Mutant Ninja Turtles, Jaleel White, Amy Grant, and a musical tribute to the armed forces by Lee Greenwood.\nDirected by Chico Hernandez, the broadcast was written by Greg Ehrbar and Barbara Phillips."
-      },
-      "origin": "Special TV: Christmas",
-      "characters": "",
-      "year": "1990",
-      "parent": "parade-90s",
-      "theme": "",
-      "tags": [
-        "Chiristmas"
-      ],
-      "hashtags": [
-        "#disney",
-        "#chiristmas"
-      ],
-      "link": "https://www.facebook.com/share/v/1Ck26wBMPH/",
-      "videos": {
-        "us": "https://www.youtube.com/watch?v=tYR5pAKdyks"
-      },
-      "slug": "walt-disney-world-very-merry-christmas-parade-1990"
-    },
-    {
-      "id": "p1796746434794",
-      "cover": "images/posts/p1796746434794/cover1796746434794.jpg",
-      "pages": [],
-      "kind": "collection",
-      "cat": "specialtv",
-      "sub": "",
-      "flags": [
-        "us",
-        "mx"
-      ],
-      "title": {
-        "en": "The Adventures of Ichabod (1949)",
-        "es": "La leyenda de Sleepyhollow (1949)"
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      },
-      "origin": "Pelicula",
-      "characters": "",
-      "year": "1949",
-      "parent": "p1797106512878",
-      "theme": "halloween",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {},
-      "soon": false,
-      "slug": "the-adventures-of-ichabod-1949"
-    },
-    {
-      "id": "c1",
-      "cat": "movies",
-      "sub": "video",
-      "title": {
-        "en": "Lady and the Tramp (1955) - Original version cinema",
-        "es": "La Dama y el Vagabundo - Version Original para Cine"
-      },
-      "desc": {
-        "en": "Lady and the Tramp (1955) - Original version cinema",
-        "es": "La Dama y el Vagabundo - Version Original para Cine"
-      },
-      "link": "",
-      "video": "",
-      "kind": "video",
-      "flags": [
-        "mx"
-      ],
-      "origin": "USA",
-      "characters": "",
-      "year": "1955",
-      "parent": "",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "videos": {
-        "mx": "https://archive.org/details/la-dama-y-el-vagabundo-doblaje-1955"
-      },
-      "gallery": [],
-      "blocks": [
-        {
-          "label": {
-            "es": "Lady and the Tramp (1955) - TV/VHS version",
-            "en": "Lady and the Tramp (1955) - TV/VHS version"
-          },
-          "cover": "",
-          "flags": [
-            "mx"
-          ],
-          "videos": {
-            "mx": "https://archive.org/details/lady-and-the-tramp-spanish-vhs-betamax-version"
-          },
-          "desc": {
-            "es": "",
-            "en": ""
-          },
-          "gallery": []
-        }
-      ],
-      "more": {
-        "en": "",
-        "es": ""
-      },
-      "related": [],
-      "soon": false,
-      "cover": "images/posts/c1/cover1797525068157.jpg",
-      "slug": "lady-and-the-tramp-1955-original-version-cinema",
-      "home": true
-    },
-    {
-      "id": "c2",
-      "cat": "movies",
-      "sub": "",
-      "title": {
-        "en": "The Aristocats (1970)",
-        "es": "Los Aristogatos (1970)"
-      },
-      "desc": {
-        "en": "Sample card: replace it with your own text.",
-        "es": "Tarjeta de ejemplo: reemplazala con tu texto."
-      },
-      "link": "",
-      "video": "",
-      "kind": "video",
-      "flags": [
-        "mx"
-      ],
-      "origin": "",
-      "characters": "",
-      "year": "",
-      "parent": "",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "videos": {
-        "mx": "https://ok.ru/video/6752820005398"
-      },
-      "soon": true,
-      "cover": "images/posts/c2/cover1797528139638.jpg",
-      "gallery": [],
-      "blocks": [],
-      "more": {
-        "en": "",
-        "es": ""
-      },
-      "related": [],
-      "slug": "the-aristocats-1970",
-      "home": true
-    },
-    {
-      "id": "c3",
-      "cat": "series",
-      "sub": "",
-      "lang": "en",
-      "title": {
-        "en": "The Mickey Mouse Club (1955)",
-        "es": "El Club de Mickey Mouse (1955)"
-      },
-      "desc": {
-        "en": "The original kids’ TV variety show debuted in 1955.",
-        "es": "El programa de variedades infantil original debutó en 1955."
-      },
-      "link": "",
-      "video": "",
-      "slug": "the-mickey-mouse-club-1955",
-      "home": true
-    },
-    {
-      "id": "c4",
-      "cat": "songs",
-      "sub": "",
-      "lang": "mix",
-      "title": {
-        "en": "When You Wish Upon a Star",
-        "es": "Cuando te acuerdes de mí (When You Wish Upon a Star)"
-      },
-      "desc": {
-        "en": "Song from Pinocchio (1940).",
-        "es": "Canción de Pinocho (1940)."
-      },
-      "link": "",
-      "video": "",
-      "slug": "when-you-wish-upon-a-star",
-      "home": true
-    },
-    {
-      "id": "c5",
-      "cat": "characters",
-      "sub": "",
-      "lang": "es",
-      "title": {
-        "en": "Goofy",
-        "es": "Goofy (Tribilín)"
-      },
-      "desc": {
-        "en": "Debuted in 1932.",
-        "es": "Debutó en 1932."
-      },
-      "link": "",
-      "video": "",
-      "slug": "goofy",
-      "home": true
-    },
-    {
-      "id": "c6",
-      "cat": "shorts",
-      "sub": "mickey",
-      "lang": "en",
-      "title": {
-        "en": "Steamboat Willie (1928)",
-        "es": "Steamboat Willie (1928)"
-      },
-      "desc": {
-        "en": "Premiered on November 18, 1928.",
-        "es": "Se estrenó el 18 de noviembre de 1928."
-      },
-      "link": "",
-      "video": "",
-      "slug": "steamboat-willie-1928",
-      "home": true
-    },
-    {
-      "id": "c7",
-      "cat": "shorts",
-      "sub": "silly",
-      "lang": "en",
-      "title": {
-        "en": "The Skeleton Dance (1929)",
-        "es": "La danza de los esqueletos (1929)"
-      },
-      "desc": {
-        "en": "A classic Silly Symphony.",
-        "es": "Una Silly Symphony clásica."
-      },
-      "link": "",
-      "video": "",
-      "slug": "the-skeleton-dance-1929",
-      "home": true
-    },
-    {
-      "id": "c8",
-      "cat": "shorts",
-      "sub": "educational",
-      "lang": "mix",
-      "title": {
-        "en": "Donald in Mathmagic Land (1959)",
-        "es": "Donald en el país de las matemáticas (1959)"
-      },
-      "desc": {
-        "en": "An educational short starring Donald Duck.",
-        "es": "Un corto educativo con el Pato Donald."
-      },
-      "link": "",
-      "video": "",
-      "slug": "donald-in-mathmagic-land-1959",
-      "home": true
-    },
-    {
-      "id": "stv-valentine",
-      "kind": "collection",
-      "cat": "specialtv",
-      "sub": "",
-      "flags": [],
-      "title": {
-        "en": "Valentine TV",
-        "es": "Valentine TV"
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      },
-      "cover": "images/special/valentine.svg",
-      "theme": "valentine",
-      "slug": "valentine-tv"
-    },
-    {
-      "id": "stv-halloween",
-      "kind": "collection",
-      "cat": "specialtv",
-      "sub": "",
-      "flags": [],
-      "title": {
-        "en": "Halloween",
-        "es": "Halloween"
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      },
-      "cover": "images/special/halloween.svg",
-      "theme": "halloween",
-      "slug": "halloween"
-    },
-    {
-      "id": "stv-parade",
-      "kind": "collection",
-      "cat": "specialtv",
-      "sub": "",
-      "flags": [],
-      "title": {
-        "en": "Disney Christmas Parade",
-        "es": "Disney Christmas Parade"
-      },
-      "desc": {
-        "en": "is an American television special that airs on Christmas Day annually on ABC, airing live and taped, primarily inside the Magic Kingdom theme park at Walt Disney World in Orlando, Florida, on select days approximately one month prior to Christmas Day.\n\nWalt Disney himself presented the first holiday parade from Disneyland Park in 1962 on the NBC network as an episode of his weekly anthology series Walt Disney's Wonderful World of Color entitled \"Holiday Time at Disneyland.\" This was also the television parade debut of the Babes in Toyland soldiers, replicated exactly from the 1961 Disney musical feature, The soldiers, later seen in Mary Poppins, continue to be highly recognizable symbols of Disney Parks holiday parades and shows.\n\nWalt Disney World's Very Merry Christmas Parade began on the ABC network 1983 with Joan Lunden as the first (and longest-running to date) host and Mike Douglas as co-host.",
-        "es": "is an American television special that airs on Christmas Day annually on ABC, airing live and taped, primarily inside the Magic Kingdom theme park at Walt Disney World in Orlando, Florida, on select days approximately one month prior to Christmas Day.\n\nWalt Disney himself presented the first holiday parade from Disneyland Park in 1962 on the NBC network as an episode of his weekly anthology series Walt Disney's Wonderful World of Color entitled \"Holiday Time at Disneyland.\" This was also the television parade debut of the Babes in Toyland soldiers, replicated exactly from the 1961 Disney musical feature, The soldiers, later seen in Mary Poppins, continue to be highly recognizable symbols of Disney Parks holiday parades and shows.\n\nWalt Disney World's Very Merry Christmas Parade began on the ABC network 1983 with Joan Lunden as the first (and longest-running to date) host and Mike Douglas as co-host."
-      },
-      "cover": "images/special/parade.svg",
-      "theme": "xmas",
-      "origin": "",
-      "characters": "",
-      "year": "",
-      "parent": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {},
-      "soon": false,
-      "slug": "disney-christmas-parade"
-    },
-    {
-      "id": "parade-80s",
-      "kind": "collection",
-      "cat": "specialtv",
-      "sub": "",
-      "flags": [],
-      "title": {
-        "en": "Parade · 80s",
-        "es": "Parade · Años 80"
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      },
-      "cover": "images/special/parade-80s.svg",
-      "theme": "xmas80",
-      "parent": "stv-parade",
-      "slug": "parade-80s"
-    },
-    {
-      "id": "parade-90s",
-      "kind": "collection",
-      "cat": "specialtv",
-      "sub": "",
-      "flags": [],
-      "title": {
-        "en": "Parade · 90s",
-        "es": "Parade · Años 90"
-      },
-      "desc": {
-        "en": "During the 1990s, Disney’s Christmas parade was known as \"The Walt Disney World Very Merry Christmas Parade\", an annual holiday broadcast featuring festive parades, classic characters, celebrity guests, and special segments from Disney parks.\n\n- Format and name: Throughout the 1980s and 1990s, the program combined parades from Magic Kingdom and other Disney parks with musical performances, celebrity appearances, and Disney highlights.\n- Network change: In 1996, the broadcast moved from CBS to ABC following Disney’s acquisition of Capital Cities/ABC.\n\n\"Notable editions\":\n- 1990: Hosted by Joan Lunden, Alan Thicke, and Regis Philbin, with appearances from Disneyland and guests including Amy Grant and Jaleel White.\n- 1991: Celebrated Walt Disney World’s 20th anniversary with Joan Lunden, Regis Philbin, and Mayim Bialik, alongside segments featuring Beauty and the Beast and Spectral Magic.\n- 1994: Featured the Magic Kingdom parade and The Lion King segments from Disneyland, hosted by Joan Lunden, Regis Philbin, and Jonathan Taylor Thomas.\n- 1996: Marked Walt Disney World’s 25th anniversary, hosted by Suzanne Somers and Jerry Van Dyke, and featured a new parade segment inspired by Toy Story.",
-        "es": "During the 1990s, Disney’s Christmas parade was known as \"The Walt Disney World Very Merry Christmas Parade\", an annual holiday broadcast featuring festive parades, classic characters, celebrity guests, and special segments from Disney parks.\n\n- Format and name: Throughout the 1980s and 1990s, the program combined parades from Magic Kingdom and other Disney parks with musical performances, celebrity appearances, and Disney highlights.\n- Network change: In 1996, the broadcast moved from CBS to ABC following Disney’s acquisition of Capital Cities/ABC."
-      },
-      "cover": "images/special/parade-90s.svg",
-      "theme": "xmas90",
-      "parent": "stv-parade",
-      "origin": "",
-      "characters": "",
-      "year": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {},
-      "soon": false,
-      "slug": "parade-90s"
-    },
-    {
-      "id": "parade-00s",
-      "kind": "collection",
-      "cat": "specialtv",
-      "sub": "",
-      "flags": [],
-      "title": {
-        "en": "Parade · 2000s",
-        "es": "Parade · Años 2000"
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      },
-      "cover": "images/special/parade-00s.svg",
-      "theme": "xmas00",
-      "parent": "stv-parade",
-      "slug": "parade-2000s"
-    },
-    {
-      "id": "parade-10s",
-      "kind": "collection",
-      "cat": "specialtv",
-      "sub": "",
-      "flags": [],
-      "title": {
-        "en": "Parade · 2010s",
-        "es": "Parade · Años 2010"
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      },
-      "cover": "images/special/parade-10s.svg",
-      "theme": "xmas10",
-      "parent": "stv-parade",
-      "slug": "parade-2010s"
-    },
-    {
-      "id": "parade-20s",
-      "kind": "collection",
-      "cat": "specialtv",
-      "sub": "",
-      "flags": [],
-      "title": {
-        "en": "Parade · 2020s",
-        "es": "Parade · Años 2020"
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      },
-      "cover": "images/special/parade-20s.svg",
-      "theme": "xmas20",
-      "parent": "stv-parade",
-      "slug": "parade-2020s"
-    },
-    {
-      "id": "dec-30s-and-40s",
-      "slug": "movies-30s-and-40s",
-      "decade": true,
-      "kind": "collection",
-      "cat": "movies",
-      "sub": "movies-30s-and-40s",
-      "flags": [],
-      "cover": "images/posts/dec-30s-and-40s/cover1798239063762.jpg",
-      "pages": [],
-      "title": {
-        "en": "30s & 40s Movies",
-        "es": "Películas 30s y 40s"
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      },
-      "origin": "",
-      "characters": "",
-      "year": "",
-      "parent": "",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {},
-      "soon": false,
-      "home": false,
-      "extra": []
-    },
-    {
-      "id": "dec-50s",
-      "slug": "movies-50s",
-      "decade": true,
-      "kind": "collection",
-      "cat": "movies",
-      "sub": "movies-50s",
-      "flags": [],
-      "cover": "images/posts/dec-50s/cover1798238665273.jpg",
-      "pages": [],
-      "title": {
-        "en": "50s Movies",
-        "es": "Películas 50s"
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      },
-      "origin": "",
-      "characters": "",
-      "year": "",
-      "parent": "",
-      "theme": "",
-      "tags": [],
-      "hashtags": [],
-      "link": "",
-      "videos": {},
-      "soon": false,
-      "home": false,
-      "extra": []
-    },
-    {
-      "id": "dec-60s",
-      "slug": "movies-60s",
-      "decade": true,
-      "kind": "collection",
-      "cat": "movies",
-      "sub": "movies-60s",
-      "flags": [],
-      "cover": "dec-60s.svg",
-      "pages": [],
-      "title": {
-        "en": "60s Movies",
-        "es": "Películas 60s"
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      }
-    },
-    {
-      "id": "dec-70s",
-      "slug": "movies-70s",
-      "decade": true,
-      "kind": "collection",
-      "cat": "movies",
-      "sub": "movies-70s",
-      "flags": [],
-      "cover": "dec-70s.svg",
-      "pages": [],
-      "title": {
-        "en": "70s Movies",
-        "es": "Películas 70s"
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      }
-    },
-    {
-      "id": "dec-80s",
-      "slug": "movies-80s",
-      "decade": true,
-      "kind": "collection",
-      "cat": "movies",
-      "sub": "movies-80s",
-      "flags": [],
-      "cover": "dec-80s.svg",
-      "pages": [],
-      "title": {
-        "en": "80s Movies",
-        "es": "Películas 80s"
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      }
-    },
-    {
-      "id": "dec-90s",
-      "slug": "movies-90s",
-      "decade": true,
-      "kind": "collection",
-      "cat": "movies",
-      "sub": "movies-90s",
-      "flags": [],
-      "cover": "dec-90s.svg",
-      "pages": [],
-      "title": {
-        "en": "90s Movies",
-        "es": "Películas 90s"
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      }
-    },
-    {
-      "id": "dec-2000s",
-      "slug": "movies-2000s",
-      "decade": true,
-      "kind": "collection",
-      "cat": "movies",
-      "sub": "movies-2000s",
-      "flags": [],
-      "cover": "dec-2000s.svg",
-      "pages": [],
-      "title": {
-        "en": "2000s Movies",
-        "es": "Películas 2000s"
-      },
-      "desc": {
-        "en": "",
-        "es": ""
-      }
+     "label": {
+      "es": "1985 - Walt Disney World Very Merry Christmas Parade",
+      "en": "1985 - Walt Disney World Very Merry Christmas Parade"
+     },
+     "cover": "images/posts/p1797541546438/b1797541546438_1_cover.jpg",
+     "flags": [
+      "us"
+     ],
+     "videos": {
+      "us": "https://archive.org/details/walt-disney-world-very-merry-christmas-day-parade-1985-with-original-commercials"
+     },
+     "desc": {
+      "es": "Presentado por Joan Lunden y Ben Vereen, con la participación de Regis Philbin, el programa incluyó un mensaje grabado del presidente Ronald Reagan y apariciones especiales de Kevin Dobson, Michael Jackson y George Lucas.\n\nEntre sus momentos destacados estuvieron un recorrido detrás de escena por el nuevo pabellón The Living Seas de EPCOT Center y un adelanto de Captain EO, la atracción protagonizada por Michael Jackson y desarrollada con la participación de George Lucas y Francis Ford Coppola.\n\nEl desfile reunió a más de 300 artistas y numerosas carrozas inspiradas en clásicos animados, como Cenicienta, Pinocho, Robin Hood y Mary Poppins. Mickey y Minnie, Goofy, Donald, los personajes de Peter Pan y otros favoritos acompañaron la celebración, que culminó con la llegada de Santa Claus.",
+      "en": "Hosted by Joan Lunden and Ben Vereen, with Regis Philbin joining special segments, the program featured a recorded Christmas message from President Ronald Reagan and appearances by Kevin Dobson, Michael Jackson, and George Lucas.\n\nHighlights included a behind-the-scenes tour of EPCOT Center's new The Living Seas pavilion and a preview of Captain EO, the attraction starring Michael Jackson and developed with the involvement of George Lucas and Francis Ford Coppola.\n\nThe parade featured more than 300 performers and numerous floats inspired by Disney classics such as Cinderella, Pinocchio, Robin Hood, and Mary Poppins. Mickey and Minnie Mouse, Goofy, Donald Duck, characters from Peter Pan, and many other favorites joined the celebration, which concluded with the arrival of Santa Claus."
+     },
+     "gallery": []
     }
-  ],
-  "facts": [
+   ],
+   "more": {
+    "en": "",
+    "es": ""
+   },
+   "related": [],
+   "slug": "1985-walt-disney-world-very-merry-christmas-parade"
+  },
+  {
+   "id": "p1797540078375",
+   "cover": "images/posts/p1797540078375/cover1797540078375.jpg",
+   "pages": [],
+   "kind": "video",
+   "cat": "specialtv",
+   "sub": "walt-disney-christmas-parade",
+   "flags": [
+    "us"
+   ],
+   "title": {
+    "en": "1984 - Walt Disney World Christmas Day Parade",
+    "es": "1984 - Walt Disney World Christmas Day Parade"
+   },
+   "desc": {
+    "en": "traducelo al ingles\nOn December 25, 1984, ABC broadcast the second edition of the Walt Disney World Very Merry Christmas Parade live from Magic Kingdom in Florida, hosted by Joan Lunden, Bruce Jenner, and Regis Philbin.\n\nThe parade covered 1.2 miles from Frontierland to Main Street, U.S.A., featuring colorful floats and classic Disney characters. One of its main highlights was Cinderella's Crystal Castle, standing 17 feet tall, accompanied by the Fairy Godmother, Prince Charming, and other characters.\n\nThe broadcast also featured musical performances, footage of EPCOT Center, clips from classic Disney animated films, and Christmas greetings from Disneyland and Japan.",
+    "es": "El 25 de diciembre de 1984, ABC transmitió en vivo la segunda edición del Walt Disney World Very Merry Christmas Parade desde Magic Kingdom, Florida, con Joan Lunden, Bruce Jenner y Regis Philbin como presentadores.\n\nEl desfile recorrió 1,2 millas desde Frontierland hasta Main Street, U.S.A., con carrozas y personajes clásicos de Disney. Entre sus principales atractivos destacó el Castillo de Cristal de Cenicienta, de 17 pies de altura, acompañado por el Hada Madrina, el Príncipe Encantador y otros personajes.\n\nLa transmisión también incluyó números musicales, imágenes de EPCOT Center, fragmentos de clásicos animados y saludos navideños desde Disneyland y Japón."
+   },
+   "origin": "",
+   "characters": "",
+   "year": "1984",
+   "parent": "parade-80s",
+   "theme": "",
+   "tags": [],
+   "hashtags": [],
+   "link": "",
+   "videos": {
+    "us": "https://www.youtube.com/watch?v=iOw1QM0r3XM"
+   },
+   "soon": false,
+   "gallery": [],
+   "blocks": [],
+   "more": {
+    "en": "",
+    "es": ""
+   },
+   "related": [],
+   "slug": "1984-walt-disney-world-christmas-day-parade"
+  },
+  {
+   "id": "p1797512942893",
+   "cover": "images/posts/p1797512942893/cover1797512942893.jpg",
+   "pages": [],
+   "kind": "video",
+   "cat": "specialtv",
+   "sub": "",
+   "flags": [
+    "us"
+   ],
+   "title": {
+    "en": "1983 - Walt Disney World Very Merry Christmas Parade",
+    "es": "1983 - Walt Disney World Very Merry Christmas Parade"
+   },
+   "desc": {
+    "en": "On December 25, 1983, ABC broadcast the first Walt Disney World Very Merry Christmas Parade live from Magic Kingdom in Florida. The 90-minute special marked the beginning of a Christmas television tradition that would continue for more than four decades.\n\nHosted by Joan Lunden and Mike Douglas, the broadcast also featured a special appearance by Carol Lawrence from EPCOT Center, showcasing the holiday celebrations at World Showcase. It was directed by Chico Hernandez, with a script by Doug Cody and narration by Dick Tufeld.",
+    "es": "El 25 de diciembre de 1983, ABC transmitió en vivo desde Magic Kingdom (Florida) el primer Walt Disney World Very Merry Christmas Parade. El especial, de 90 minutos, dio inicio a una tradición televisiva navideña que se prolongaría durante más de cuatro décadas.\n\nFue presentado por Joan Lunden y Mike Douglas, con una participación especial de Carol Lawrence desde EPCOT Center, donde mostró las celebraciones del World Showcase. La dirección estuvo a cargo de Chico Hernandez, con guion de Doug Cody y narración de Dick Tufeld."
+   },
+   "origin": "",
+   "characters": "",
+   "year": "1983",
+   "parent": "parade-80s",
+   "theme": "",
+   "tags": [],
+   "hashtags": [
+    "#DisneyChristmasParade",
+    "#christmas",
+    "#waltdisney",
+    "#desfiledisney"
+   ],
+   "link": "",
+   "videos": {
+    "us": "https://youtu.be/wVzbPQncPhk?si=ZqEL9TRNsZxSmZYI&t=7"
+   },
+   "soon": false,
+   "gallery": [
+    "images/posts/p1797512942893/g1797512942893_001.jpg"
+   ],
+   "blocks": [],
+   "more": {
+    "en": "",
+    "es": ""
+   },
+   "related": [],
+   "slug": "1983-walt-disney-world-very-merry-christmas-parade"
+  },
+  {
+   "id": "p1797451694340",
+   "cover": "images/posts/p1797451694340/cover1797513764213.jpg",
+   "pages": [],
+   "kind": "video",
+   "cat": "shorts",
+   "sub": "",
+   "flags": [
+    "us",
+    "bb",
+    "es"
+   ],
+   "title": {
+    "en": "El Lobo Feroz, Caperucita Roja y Los Tres Cerditos (1934)",
+    "es": "El Lobo Feroz, Caperucita Roja y Los Tres Cerditos (1934)"
+   },
+   "desc": {
+    "en": "The Big Bad Wolf (1934) is a Technicolor animated short from the Silly Symphonies series, directed by Burt Gillett. It was conceived as a sequel to The Three Little Pigs (1933), combining its characters with the classic tale of Little Red Riding Hood.\n\nThe story follows Little Red Riding Hood and the Three Little Pigs as they travel to Grandma’s house, where they encounter the Big Bad Wolf, who tries to deceive them in disguise. Practical Pig eventually steps in to save the day.\n\nThe success of The Three Little Pigs inspired this new adventure, continuing the stories of the three pigs and the wolf.",
+    "es": "The Big Bad Wolf (1934) es un cortometraje de animación en Technicolor de la serie Silly Symphonies, dirigido por Burt Gillett y concebido como secuela de Los tres cerditos (1933), combinando su historia con el cuento de Caperucita Roja.\n\nLa trama sigue a Caperucita y los cerditos músicos durante su camino hacia la casa de la abuela, donde se encuentran con el Lobo Feroz, quien intenta engañarlos mediante un disfraz. Finalmente, Cerdito Práctico interviene para salvarlos.\n\nEl éxito de Los tres cerditos impulsó esta nueva aventura y dio continuidad a las historias del trío de cerditos y el lobo."
+   },
+   "origin": "",
+   "characters": "",
+   "year": "",
+   "parent": "",
+   "theme": "",
+   "tags": [],
+   "hashtags": [],
+   "link": "",
+   "videos": {
+    "us": "https://www.youtube.com/watch?v=e4Lx5Bmpojw",
+    "bb": "https://www.facebook.com/reel/1646020137225927",
+    "es": "https://www.facebook.com/reel/1808446943524411"
+   },
+   "soon": false,
+   "gallery": [],
+   "blocks": [],
+   "more": {
+    "en": "",
+    "es": ""
+   },
+   "related": [],
+   "slug": "el-lobo-feroz-caperucita-roja-y-los-tres-cerditos-1934",
+   "home": true
+  },
+  {
+   "id": "p1797397996324",
+   "cover": "images/posts/p1797397996324/cover1797397996324.jpg",
+   "pages": [],
+   "kind": "video",
+   "cat": "specialtv",
+   "sub": "",
+   "flags": [
+    "us"
+   ],
+   "title": {
+    "en": "1999 - Walt Disney World Very Merry Christmas Parade",
+    "es": "1999 - Walt Disney World Very Merry Christmas Parade"
+   },
+   "desc": {
+    "en": "Aired on ABC on December 25, 1999, from Walt Disney World Resort and Magic Kingdom. It was the only edition broadcast at night rather than on Christmas morning.\n\nKey Details\n- Hosts: Susan Sullivan and Mitchell Ryan, with Wayne Brady as correspondent.\n- Grand Marshals: Mickey Mouse and Minnie Mouse.\n- Theme: Disney's Millennium Celebration and the transition into the year 2000.\nFeatured Performances and Attractions\n- Musical guests: NSYNC, Harry Connick Jr., 98 Degrees, SHeDAISY, and James Ingram. NSYNC also performed at Epcot.\n- Parade highlights: School marching bands, classic Disney characters, references to Toy Story 2, and appearances across several Disney theme parks.\n- Following years: The nighttime experiment was not repeated. In 2000, the televised special was replaced by Twas the Night Before Christmas, before the parade returned to Christmas morning in 2001.",
+    "es": "Aired on ABC on December 25, 1999, from Walt Disney World Resort and Magic Kingdom. It was the only edition broadcast at night rather than on Christmas morning.\n\nKey Details\n- Hosts: Susan Sullivan and Mitchell Ryan, with Wayne Brady as correspondent.\n- Grand Marshals: Mickey Mouse and Minnie Mouse.\n- Theme: Disney's Millennium Celebration and the transition into the year 2000.\nFeatured Performances and Attractions\n- Musical guests: NSYNC, Harry Connick Jr., 98 Degrees, SHeDAISY, and James Ingram. NSYNC also performed at Epcot.\n- Parade highlights: School marching bands, classic Disney characters, references to Toy Story 2, and appearances across several Disney theme parks.\n- Following years: The nighttime experiment was not repeated. In 2000, the televised special was replaced by Twas the Night Before Christmas, before the parade returned to Christmas morning in 2001."
+   },
+   "origin": "",
+   "characters": "",
+   "year": "",
+   "parent": "parade-90s",
+   "theme": "",
+   "tags": [],
+   "hashtags": [],
+   "link": "https://www.facebook.com/share/v/1DWqZhbyCH/",
+   "videos": {
+    "us": "https://www.youtube.com/watch?v=60mvGHELy_U"
+   },
+   "soon": false,
+   "gallery": [],
+   "blocks": [],
+   "more": {
+    "en": "",
+    "es": ""
+   },
+   "related": [],
+   "slug": "1999-walt-disney-world-very-merry-christmas-parade"
+  },
+  {
+   "id": "p1797389533021",
+   "cover": "images/posts/p1797389533021/cover1797389533021.jpg",
+   "pages": [],
+   "kind": "video",
+   "cat": "specialtv",
+   "sub": "",
+   "flags": [
+    "us"
+   ],
+   "title": {
+    "en": "1998 - The Walt Disney World Very Merry Christmas Parade",
+    "es": "1998 - Walt Disney World Very Merry Christmas Parade"
+   },
+   "desc": {
+    "en": "Was the anual live television broadcast of Disney’s holiday parade from Florida, featuring the Magic Kingdom procession, musical performances, comedy segments, and previews of upcoming park attractions.\n\nHosted by Caroline Rhea and Richard Kind, the special followed Santa Claus’s journey aboard the Disney Magic before his arrival at the park. Mickey Mouse served as Grand Marshal, leading a parade featuring Pluto, toy soldiers, school bands, and floats inspired by classic Disney films such as Snow White and the Seven Dwarfs, Beauty and the Beast, Cinderella, Sleeping Beauty, and The Lion King.\n\nThe broadcast also featured musical performances by *NSYNC at Epcot and Martina McBride at Magic Kingdom, alongside appearances by Wayne Brady, Justin Cooper, and Donny Osmond from different Disney locations. It included previews of attractions and shows such as Buzz Lightyear, Fantasmic!, and the return of the Main Street Electrical Parade, concluding with a traditional Christmas greeting from President Bill Clinton.",
+    "es": "Fue la transmisión en vivo anual de la parada navideña de Disney desde Florida, con la procesión del Magic Kingdom, actuaciones musicales, segmentos de comedia y previas de atracciones del parque que se avecinan.\n\nPresentado por Caroline Rhea y Richard Kind, el programa especial siguió el viaje de Papá Noel a bordo del Disney Magic antes de su llegada al parque. Mickey Mouse sirvió como Gran Marshal, liderando una parada con Pluto, soldados de juguete, bandas escolares y flotadores inspirados en películas clásicas de Disney como Blanca Nieves y los Siete Brujos, La Bella y la Bestia, Cenicienta, La Bella y la Bestia, y el Rey del Lobo.\n\nLa transmisión también incluyó actuaciones musicales de *NSYNC en Epcot y Martina McBride en Magic Kingdom, junto con apariciones de Wayne Brady, Justin Cooper y Donny Osmond de diferentes ubicaciones de Disney. Incluyó previas de atracciones y espectáculos como Buzz Lightyear, Fantasmic!, y el regreso de la Parada Eléctrica de la Calle Principal, concluyendo con un saludo navideño tradicional del presidente Bill Clinton."
+   },
+   "origin": "",
+   "characters": "",
+   "year": "",
+   "parent": "parade-90s",
+   "theme": "",
+   "tags": [],
+   "hashtags": [],
+   "link": "",
+   "videos": {
+    "us": "https://archive.org/details/Walt_Disney_World_Very_Merry_Christmas_Parade_1998-ZDqURZfbH_Y"
+   },
+   "soon": false,
+   "gallery": [],
+   "blocks": [],
+   "more": {
+    "en": "",
+    "es": ""
+   },
+   "related": [],
+   "slug": "1998-the-walt-disney-world-very-merry-christmas-parade"
+  },
+  {
+   "id": "p1797106512878",
+   "cover": "images/posts/p1797106512878/cover1797181721324.jpg",
+   "pages": [],
+   "kind": "collection",
+   "cat": "specialtv",
+   "sub": "",
+   "flags": [],
+   "title": {
+    "en": "...",
+    "es": "..."
+   },
+   "desc": {
+    "en": "",
+    "es": ""
+   },
+   "origin": "",
+   "characters": "",
+   "year": "",
+   "parent": "stv-halloween",
+   "theme": "halloween",
+   "tags": [],
+   "hashtags": [],
+   "link": "",
+   "videos": {},
+   "soon": true,
+   "slug": "video"
+  },
+  {
+   "id": "p1796930766471",
+   "cover": "images/posts/p1796930766471/cover1796930766471.jpg",
+   "pages": [],
+   "kind": "video",
+   "cat": "specialtv",
+   "sub": "",
+   "flags": [
+    "us"
+   ],
+   "title": {
+    "en": "1997 - Walt Disney World Very Merry Christmas Parade",
+    "es": "1997 - Walt Disney World Very Merry Christmas Parade"
+   },
+   "desc": {
+    "en": ". A Magical Walt Disney World Christmas.\n- Aired on ABC on December 25, 1998, featuring a two-hour holiday broadcast from Walt Disney World Resort in Florida, with the main parade taking place at Magic Kingdom.\n\nHosts and Special Guests:\nCaroline Rhea (Sabrina, the Teenage Witch) and Richard Kind (Spin City) hosted the program. Musical and celebrity appearances included NSYNC at Epcot, Martina McBride at Magic Kingdom, Justin Cooper at Disney's Animal Kingdom, Wayne Brady aboard the \"Disney Magic\" cruise ship, and Donny Osmond at Disney-MGM Studios.\n\nMagic Kingdom Parade:\nLed by Mickey Mouse and Pluto, the parade featured Minnie Mouse, Donald Duck, Goofy, Chip and Dale, Snow White and the Seven Dwarfs, toy soldiers, and several royal couples, including Cinderella and Prince Charming, and Sleeping Beauty and Prince Phillip. Other highlights drew inspiration from Beauty and the Beast, The Lion King, and Victorian-era Christmas imagery reminiscent of \"A Christmas Carol\".\nMarching bands from University High School in Orlando and Loganville Middle School in Georgia also took part in the festivities.",
+    "es": ". A Magical Walt Disney World Christmas.\n- Aired on ABC on December 25, 1998, featuring a two-hour holiday broadcast from Walt Disney World Resort in Florida, with the main parade taking place at Magic Kingdom.\n\nHosts and Special Guests:\nCaroline Rhea (Sabrina, the Teenage Witch) and Richard Kind (Spin City) hosted the program. Musical and celebrity appearances included NSYNC at Epcot, Martina McBride at Magic Kingdom, Justin Cooper at Disney's Animal Kingdom, Wayne Brady aboard the \"Disney Magic\" cruise ship, and Donny Osmond at Disney-MGM Studios.\n\nMagic Kingdom Parade:\nLed by Mickey Mouse and Pluto, the parade featured Minnie Mouse, Donald Duck, Goofy, Chip and Dale, Snow White and the Seven Dwarfs, toy soldiers, and several royal couples, including Cinderella and Prince Charming, and Sleeping Beauty and Prince Phillip. Other highlights drew inspiration from Beauty and the Beast, The Lion King, and Victorian-era Christmas imagery reminiscent of \"A Christmas Carol\".\nMarching bands from University High School in Orlando and Loganville Middle School in Georgia also took part in the festivities."
+   },
+   "origin": "",
+   "characters": "",
+   "year": "1997",
+   "parent": "parade-90s",
+   "theme": "",
+   "tags": [],
+   "hashtags": [],
+   "link": "",
+   "videos": {
+    "us": "https://youtu.be/qZbPg2mVzsE?si=16Q8aYzgrYEw5dwC&t=7"
+   },
+   "gallery": [
+    "images/posts/p1796930766471/g1796930766471_001.jpg",
+    "images/posts/p1796930766471/g1796930766471_002.jpg",
+    "images/posts/p1796930766471/g1796930766471_003.jpg",
+    "images/posts/p1796930766471/g1796930766471_004.jpg",
+    "images/posts/p1796930766471/g1796930766471_005.jpg"
+   ],
+   "blocks": [],
+   "more": {
+    "en": "",
+    "es": ""
+   },
+   "related": [],
+   "slug": "1997-walt-disney-world-very-merry-christmas-parade"
+  },
+  {
+   "id": "p1796844584967",
+   "cover": "images/posts/p1796844584967/cover1796844584968.jpg",
+   "pages": [],
+   "kind": "video",
+   "cat": "specialtv",
+   "sub": "walt-disney-christmas-parade",
+   "flags": [
+    "us"
+   ],
+   "title": {
+    "en": "1996 - Walt Disney World Very Merry Christmas Parade",
+    "es": "1996 - Walt Disney World Very Merry Christmas Parade"
+   },
+   "desc": {
+    "en": "- Was a Christmas television special broadcast on ABC on December 25, 1996, and filmed mainly at Magic Kingdom. \n\nCelebrating Walt Disney World's 25th anniversary, it featured Cinderella Castle decorated as a giant birthday cake. Hosted by Suzanne Somers and Jerry Van Dyke.\n\n The program included musical performances, celebrity appearances, and a special Christmas greeting from President Bill Clinton and First Lady Hillary Clinton.",
+    "es": "- Was a Christmas television special broadcast on ABC on December 25, 1996, and filmed mainly at Magic Kingdom. \n\nCelebrating Walt Disney World's 25th anniversary, it featured Cinderella Castle decorated as a giant birthday cake. Hosted by Suzanne Somers and Jerry Van Dyke.\n\n The program included musical performances, celebrity appearances, and a special Christmas greeting from President Bill Clinton and First Lady Hillary Clinton."
+   },
+   "origin": "",
+   "characters": "",
+   "year": "1996",
+   "parent": "parade-90s",
+   "theme": "",
+   "tags": [],
+   "hashtags": [],
+   "link": "",
+   "videos": {
+    "us": "https://youtu.be/wJIMD3oV2Pw?si=14huk8SmQVGrY7Yz&t=7"
+   },
+   "gallery": [],
+   "blocks": [],
+   "more": {
+    "en": "",
+    "es": ""
+   },
+   "related": [],
+   "slug": "1996-walt-disney-world-very-merry-christmas-parade"
+  },
+  {
+   "id": "p1796825413426",
+   "cover": "images/posts/p1796825413426/cover1796825413426.jpg",
+   "pages": [],
+   "kind": "video",
+   "cat": "specialtv",
+   "sub": "",
+   "flags": [
+    "us"
+   ],
+   "title": {
+    "en": "1995 - Walt Disney World Very Merry Christmas Parade",
+    "es": "1995 - Walt Disney World Very Merry Christmas Parade"
+   },
+   "desc": {
+    "en": "- A live Christmas television special broadcast by ABC on December 25, 1995, from Main Street, U.S.A. and Disney-MGM Studios at Walt Disney World in Florida. Hosted by Regis Philbin and Joan Lunden, it featured television guests Ben Savage and Rider Strong (Boy Meets World), as well as musical appearances by Disney voice actors Jodi Benson, Richard White and Brad Kane.\n\nHighlights included Mickey Mouse opening the parade alongside Minnie, Pocahontas and Santa Claus; the television debut of the Toy Story parade featuring Woody and Buzz Lightyear; and festive floats, a toy train, Goofy dressed as Santa with his elves, and a marching band performance by West Orange High School.",
+    "es": "- A live Christmas television special broadcast by ABC on December 25, 1995, from Main Street, U.S.A. and Disney-MGM Studios at Walt Disney World in Florida. Hosted by Regis Philbin and Joan Lunden, it featured television guests Ben Savage and Rider Strong (Boy Meets World), as well as musical appearances by Disney voice actors Jodi Benson, Richard White and Brad Kane.\n\nHighlights included Mickey Mouse opening the parade alongside Minnie, Pocahontas and Santa Claus; the television debut of the Toy Story parade featuring Woody and Buzz Lightyear; and festive floats, a toy train, Goofy dressed as Santa with his elves, and a marching band performance by West Orange High School."
+   },
+   "origin": "",
+   "characters": "",
+   "year": "1995",
+   "parent": "parade-90s",
+   "theme": "",
+   "tags": [],
+   "hashtags": [],
+   "link": "",
+   "videos": {
+    "us": "https://archive.org/details/Disney_s_Very_Merry_Christmas_Parade_1995-ncfNslABxsU"
+   },
+   "gallery": [],
+   "blocks": [],
+   "more": {
+    "en": "",
+    "es": ""
+   },
+   "related": [],
+   "slug": "1995-walt-disney-world-very-merry-christmas-parade"
+  },
+  {
+   "id": "p1796824651450",
+   "cover": "images/posts/p1796824651450/cover1796824651450.jpg",
+   "pages": [],
+   "kind": "video",
+   "cat": "specialtv",
+   "sub": "walt-disney-christmas-parade",
+   "flags": [
+    "us"
+   ],
+   "title": {
+    "en": "1994 - Walt Disney World Very Merry Christmas Parade",
+    "es": "1994 - Walt Disney World Very Merry Christmas Parade"
+   },
+   "desc": {
+    "en": "- Was a two-hour Christmas television special broadcast by ABC on December 25, 1994.\nHosts and Special Guests: Joan Lunden and Regis Philbin hosted from Walt Disney World, while Jonathan Taylor Thomas presented segments from Disneyland.\nSpecial appearances included Nancy Kerrigan, Margaret Cho, Bill and Hillary Clinton, and classic Disney characters voiced by their original performers.\n\nMain Highlights: The broadcast featured Christmas parades from both Magic Kingdom in Florida and Disneyland in California, with appearances inspired by The Lion King and Indiana Jones Adventure.\n\nHighlights included toy soldier marches, toy factory floats, a Polar Express train featuring Roger Rabbit, the Penn State marching band, and a massive Tuba Christmas gathering in front of Cinderella Castle.\n\nThe special also offered a preview of Disney's upcoming animated film Pocahontas, behind-the-scenes segments at The Twilight Zone Tower of Terror, and coverage of the opening of Planet Hollywood.",
+    "es": "- Was a two-hour Christmas television special broadcast by ABC on December 25, 1994.\nHosts and Special Guests: Joan Lunden and Regis Philbin hosted from Walt Disney World, while Jonathan Taylor Thomas presented segments from Disneyland.\nSpecial appearances included Nancy Kerrigan, Margaret Cho, Bill and Hillary Clinton, and classic Disney characters voiced by their original performers.\n\nMain Highlights: The broadcast featured Christmas parades from both Magic Kingdom in Florida and Disneyland in California, with appearances inspired by The Lion King and Indiana Jones Adventure.\n\nHighlights included toy soldier marches, toy factory floats, a Polar Express train featuring Roger Rabbit, the Penn State marching band, and a massive Tuba Christmas gathering in front of Cinderella Castle.\n\nThe special also offered a preview of Disney's upcoming animated film Pocahontas, behind-the-scenes segments at The Twilight Zone Tower of Terror, and coverage of the opening of Planet Hollywood."
+   },
+   "origin": "",
+   "characters": "",
+   "year": "1994",
+   "parent": "parade-90s",
+   "theme": "",
+   "tags": [],
+   "hashtags": [],
+   "link": "",
+   "videos": {
+    "us": "https://youtu.be/A4bVH00EdOU?si=ewd76duVxlvcfmje&t=11"
+   },
+   "gallery": [
+    "images/posts/p1796824651450/g1796824651450_001.jpg",
+    "images/posts/p1796824651450/g1796824651450_002.jpg",
+    "images/posts/p1796824651450/g1796824651450_003.jpg"
+   ],
+   "blocks": [],
+   "more": {
+    "en": "",
+    "es": ""
+   },
+   "related": [],
+   "slug": "1994-walt-disney-world-very-merry-christmas-parade"
+  },
+  {
+   "id": "p1796823867813",
+   "cover": "images/posts/p1796823867813/cover1796823867813.jpg",
+   "pages": [],
+   "kind": "video",
+   "cat": "specialtv",
+   "sub": "",
+   "flags": [
+    "us"
+   ],
+   "title": {
+    "en": "1993 - Walt Disney World Very Merry Christmas Parade",
+    "es": "1993 - Walt Disney World Very Merry Christmas Parade"
+   },
+   "desc": {
+    "en": "- A Christmas television special broadcast by ABC on December 25, 1993, from Walt Disney World in Florida. Hosted by Regis Philbin and Joan Lunden, it featured special guests Kathie Lee Gifford, Robby Benson, John Davidson and Bill Nye.\n\nThe Magic Kingdom parade featured Mickey and Minnie Mouse, accompanied by a 225-member Ohio State marching band. Highlights included Cinderella's pumpkin carriage with six Shetland ponies, floats featuring Sleeping Beauty, Snow White and Frosty the Snowman, Winnie the Pooh, and a musical performance by Goofy and Scrooge McDuck.\n\nThe special also included segments from other areas of the resort, such as Aladdin's Royal Caravan at Disney-MGM Studios, as well as previews of attractions including Tower of Terror and Splashtacular at EPCOT Center",
+    "es": "- A Christmas television special broadcast by ABC on December 25, 1993, from Walt Disney World in Florida. Hosted by Regis Philbin and Joan Lunden, it featured special guests Kathie Lee Gifford, Robby Benson, John Davidson and Bill Nye.\n\nThe Magic Kingdom parade featured Mickey and Minnie Mouse, accompanied by a 225-member Ohio State marching band. Highlights included Cinderella's pumpkin carriage with six Shetland ponies, floats featuring Sleeping Beauty, Snow White and Frosty the Snowman, Winnie the Pooh, and a musical performance by Goofy and Scrooge McDuck.\n\nThe special also included segments from other areas of the resort, such as Aladdin's Royal Caravan at Disney-MGM Studios, as well as previews of attractions including Tower of Terror and Splashtacular at EPCOT Center"
+   },
+   "origin": "",
+   "characters": "",
+   "year": "1993",
+   "parent": "parade-90s",
+   "theme": "",
+   "tags": [],
+   "hashtags": [],
+   "link": "https://web.facebook.com/share/v/1DTgKya99c/",
+   "videos": {
+    "us": "https://archive.org/details/Disney_s_Very_Merry_Christmas_Parade_1993-Q1KoTq-amZM"
+   },
+   "gallery": [
+    "images/posts/p1796823867813/g1796823867813_001.jpg"
+   ],
+   "blocks": [],
+   "more": {
+    "en": "",
+    "es": ""
+   },
+   "related": [],
+   "slug": "1993-walt-disney-world-very-merry-christmas-parade"
+  },
+  {
+   "id": "p1796738509442",
+   "cover": "images/posts/p1796738509442/cover1796738509442.jpg",
+   "pages": [],
+   "kind": "video",
+   "cat": "specialtv",
+   "sub": "walt-disney-christmas-parade",
+   "flags": [
+    "us"
+   ],
+   "title": {
+    "en": "1992 Walt Disney World Christmas Day Parade",
+    "es": "1992 Walt Disney World Christmas Day Parade"
+   },
+   "desc": {
+    "en": "Was a live television special broadcast on ABC on December 25, 1992, celebrating the parade's 10th anniversary. Hosted by Joan Lunden and Regis Philbin, with additional appearances by Ed McMahon, Leanza Cornett, and John Davidson.\n\nThe program featured celebrity guests including Betty White, Cheech Marin, Richard Karn, and Jodi Benson, alongside classic Disney characters.\n\n Highlights included the television premiere of Aladdin's Royal Caravan, a celebration of Splash Mountain's opening, a behind-the-scenes preview of Aladdin, and a Beauty and the Beast performance from Disney-MGM Studios.",
+    "es": "Was a live television special broadcast on ABC on December 25, 1992, celebrating the parade's 10th anniversary. Hosted by Joan Lunden and Regis Philbin, with additional appearances by Ed McMahon, Leanza Cornett, and John Davidson.\n\nThe program featured celebrity guests including Betty White, Cheech Marin, Richard Karn, and Jodi Benson, alongside classic Disney characters.\n\n Highlights included the television premiere of Aladdin's Royal Caravan, a celebration of Splash Mountain's opening, a behind-the-scenes preview of Aladdin, and a Beauty and the Beast performance from Disney-MGM Studios."
+   },
+   "origin": "",
+   "characters": "",
+   "year": "1992",
+   "parent": "parade-90s",
+   "theme": "",
+   "tags": [],
+   "hashtags": [],
+   "link": "https://www.facebook.com/share/v/1EaLe6xdMR/",
+   "videos": {
+    "us": "https://archive.org/details/Walt_Disney_World_Very_Merry_Christmas_Parade_-_1992-ZkmMwW05ji8"
+   },
+   "slug": "1992-walt-disney-world-christmas-day-parade"
+  },
+  {
+   "id": "p1796616400661",
+   "cover": "images/posts/p1796616400661/cover1796616400661.jpg",
+   "pages": [],
+   "kind": "video",
+   "cat": "specialtv",
+   "sub": "walt-disney-christmas-parade",
+   "flags": [
+    "us"
+   ],
+   "title": {
+    "en": "1991 - Walt Disney World Very Merry Christmas Parade",
+    "es": "1991 - Walt Disney World Very Merry Christmas Parade"
+   },
+   "desc": {
+    "en": "- Aired on December 25, 1991, celebrating the resort’s 20th anniversary. Hosted by Joan Lunden, Regis Philbin, and Mayim Bialik, it was the ninth annual televised Christmas parade special.\n\nThe program featured two parades, with segments from Disney-MGM Studios and Magic Kingdom, including the resort’s 20th-anniversary celebrations. Highlights included appearances by Mickey and Minnie Mouse, characters from Beauty and the Beast and The Little Mermaid, the Teenage Mutant Ninja Turtles, and dinosaurs.\n Musical performances by Lee Greenwood and Sandi Patty were also featured, alongside previews of the nighttime parade SpectroMagic.",
+    "es": "- Aired on December 25, 1991, celebrating the resort’s 20th anniversary. Hosted by Joan Lunden, Regis Philbin, and Mayim Bialik, it was the ninth annual televised Christmas parade special.\n\nThe program featured two parades, with segments from Disney-MGM Studios and Magic Kingdom, including the resort’s 20th-anniversary celebrations. Highlights included appearances by Mickey and Minnie Mouse, characters from Beauty and the Beast and The Little Mermaid, the Teenage Mutant Ninja Turtles, and dinosaurs.\n Musical performances by Lee Greenwood and Sandi Patty were also featured, alongside previews of the nighttime parade SpectroMagic."
+   },
+   "origin": "",
+   "characters": "",
+   "year": "",
+   "parent": "parade-90s",
+   "theme": "",
+   "tags": [],
+   "hashtags": [],
+   "link": "https://www.facebook.com/share/v/1GayQRwBSb/",
+   "videos": {
+    "us": "https://youtu.be/auiH1SKKngM?si=IIsSNZsYndGUqmpk&t=7"
+   },
+   "slug": "1991-walt-disney-world-very-merry-christmas-parade"
+  },
+  {
+   "id": "p1796580553010",
+   "cover": "images/posts/p1796580553010/cover1796589353819.jpg",
+   "pages": [],
+   "kind": "video",
+   "cat": "specialtv",
+   "sub": "walt-disney-christmas-parade",
+   "flags": [
+    "us"
+   ],
+   "title": {
+    "en": "Walt Disney World Very Merry Christmas Parade 1990",
+    "es": "1990 - Walt Disney World Very Merry Christmas Parade"
+   },
+   "desc": {
+    "en": "The eighth annual televised Christmas parade, broadcast live on ABC on December 25, 1990, originated from Magic Kingdom at Walt Disney World in Lake Buena Vista, Florida.\nHosted by Joan Lunden, Alan Thicke, and Regis Philbin from Walt Disney World, with Sarah Purcell reporting from Disneyland in California, the special featured classic Disney characters, the Teenage Mutant Ninja Turtles, Jaleel White, Amy Grant, and a musical tribute to the armed forces by Lee Greenwood.\nDirected by Chico Hernandez, the broadcast was written by Greg Ehrbar and Barbara Phillips.",
+    "es": "The eighth annual televised Christmas parade, broadcast live on ABC on December 25, 1990, originated from Magic Kingdom at Walt Disney World in Lake Buena Vista, Florida.\nHosted by Joan Lunden, Alan Thicke, and Regis Philbin from Walt Disney World, with Sarah Purcell reporting from Disneyland in California, the special featured classic Disney characters, the Teenage Mutant Ninja Turtles, Jaleel White, Amy Grant, and a musical tribute to the armed forces by Lee Greenwood.\nDirected by Chico Hernandez, the broadcast was written by Greg Ehrbar and Barbara Phillips."
+   },
+   "origin": "Special TV: Christmas",
+   "characters": "",
+   "year": "1990",
+   "parent": "parade-90s",
+   "theme": "",
+   "tags": [
+    "Chiristmas"
+   ],
+   "hashtags": [
+    "#disney",
+    "#chiristmas"
+   ],
+   "link": "https://www.facebook.com/share/v/1Ck26wBMPH/",
+   "videos": {
+    "us": "https://www.youtube.com/watch?v=tYR5pAKdyks"
+   },
+   "slug": "walt-disney-world-very-merry-christmas-parade-1990"
+  },
+  {
+   "id": "p1796746434794",
+   "cover": "images/posts/p1796746434794/cover1796746434794.jpg",
+   "pages": [],
+   "kind": "collection",
+   "cat": "specialtv",
+   "sub": "",
+   "flags": [
+    "us",
+    "mx"
+   ],
+   "title": {
+    "en": "The Adventures of Ichabod (1949)",
+    "es": "La leyenda de Sleepyhollow (1949)"
+   },
+   "desc": {
+    "en": "",
+    "es": ""
+   },
+   "origin": "Pelicula",
+   "characters": "",
+   "year": "1949",
+   "parent": "p1797106512878",
+   "theme": "halloween",
+   "tags": [],
+   "hashtags": [],
+   "link": "",
+   "videos": {},
+   "soon": false,
+   "slug": "the-adventures-of-ichabod-1949"
+  },
+  {
+   "id": "c1",
+   "cat": "movies",
+   "sub": "video",
+   "title": {
+    "en": "Lady and the Tramp (1955) - Original version cinema",
+    "es": "La Dama y el Vagabundo - Version Original para Cine"
+   },
+   "desc": {
+    "en": "Lady and the Tramp (1955) - Original version cinema",
+    "es": "La Dama y el Vagabundo - Version Original para Cine"
+   },
+   "link": "",
+   "video": "",
+   "kind": "video",
+   "flags": [
+    "mx"
+   ],
+   "origin": "USA",
+   "characters": "",
+   "year": "1955",
+   "parent": "",
+   "theme": "",
+   "tags": [],
+   "hashtags": [],
+   "videos": {
+    "mx": "https://archive.org/details/la-dama-y-el-vagabundo-doblaje-1955"
+   },
+   "gallery": [],
+   "blocks": [
     {
-      "en": "Toy Story (1995) was the first entirely computer-animated feature film.",
-      "es": "Toy Story (1995) fue el primer largometraje totalmente animado por computadora."
-    },
-    {
-      "en": "Walt Disney himself voiced Mickey Mouse in the early years.",
-      "es": "Walt Disney en persona le puso la voz a Mickey Mouse en los primeros años."
-    },
-    {
-      "en": "Pinocchio arrived in theaters in 1940.",
-      "es": "Pinocho llegó a los cines en 1940."
-    },
-    {
-      "en": "Add your own weird and fun facts here.",
-      "es": "Agregá acá tus propias curiosidades."
+     "label": {
+      "es": "Lady and the Tramp (1955) - TV/VHS version",
+      "en": "Lady and the Tramp (1955) - TV/VHS version"
+     },
+     "cover": "",
+     "flags": [
+      "mx"
+     ],
+     "videos": {
+      "mx": "https://archive.org/details/lady-and-the-tramp-spanish-vhs-betamax-version"
+     },
+     "desc": {
+      "es": "",
+      "en": ""
+     },
+     "gallery": []
     }
-  ],
-  "gallery": [
-    {
-      "src": "images/gallery/r1797343587766_1.jpg",
-      "alt": {
-        "en": "Dumbo (1941) - Bill Peet ",
-        "es": ""
-      }
-    },
-    {
-      "src": "images/gallery/r1797343767856_2.jpg",
-      "alt": {
-        "en": "Alice (1951) - David Hall",
-        "es": ""
-      }
-    },
-    {
-      "src": "images/gallery/r1797349868100_3.jpg",
-      "alt": {
-        "en": "“The Sorcerer’s Apprentice” 1940",
-        "es": ""
-      }
-    },
-    {
-      "src": "images/gallery/r1797352895219_4.jpg",
-      "alt": {
-        "en": "Pinocchi (1940) - Gustaf Tenggren",
-        "es": ""
-      }
-    },
-    {
-      "src": "images/gallery/r1797520004331_5.jpg",
-      "alt": {
-        "en": "",
-        "es": "Disney Christmas - First Parade (1983)"
-      }
-    }
-  ],
-  "subs": {
-    "movies": [
-      {
-        "id": "animated",
-        "en": "Animated classics",
-        "es": "Clásicos animados"
-      },
-      {
-        "id": "live",
-        "en": "Live action",
-        "es": "Acción real"
-      },
-      {
-        "id": "video",
-        "en": "Direct-to-video",
-        "es": "Directo a video"
-      },
-      {
-        "id": "other",
-        "en": "Other",
-        "es": "Otros"
-      },
-      {
-        "id": "movies-30s-and-40s",
-        "en": "Movies 30s and 40s",
-        "es": "Peliculas 30s y 40s"
-      },
-      {
-        "id": "movies-halloween",
-        "en": "Movies Halloween",
-        "es": "Películas Halloween"
-      }
-    ],
-    "series": [
-      {
-        "id": "animated",
-        "en": "Animated series",
-        "es": "Series animadas"
-      },
-      {
-        "id": "live",
-        "en": "Live action",
-        "es": "Acción real"
-      },
-      {
-        "id": "other",
-        "en": "Other",
-        "es": "Otras"
-      }
-    ],
-    "songs": [
-      {
-        "id": "movies",
-        "en": "From movies",
-        "es": "De películas"
-      },
-      {
-        "id": "parks",
-        "en": "Theme parks",
-        "es": "Parques temáticos"
-      },
-      {
-        "id": "other",
-        "en": "Other",
-        "es": "Otras"
-      }
-    ],
-    "characters": [
-      {
-        "id": "mickey",
-        "en": "Mickey and friends",
-        "es": "Mickey y amigos"
-      },
-      {
-        "id": "princesses",
-        "en": "Princesses",
-        "es": "Princesas"
-      },
-      {
-        "id": "villains",
-        "en": "Villains",
-        "es": "Villanos"
-      },
-      {
-        "id": "other",
-        "en": "Other",
-        "es": "Otros"
-      }
-    ],
-    "shorts": [
-      {
-        "id": "mickey",
-        "en": "Mickey",
-        "es": "Mickey"
-      },
-      {
-        "id": "silly",
-        "en": "Silly Symphonies",
-        "es": "Silly Symphonies"
-      },
-      {
-        "id": "educational",
-        "en": "Educational",
-        "es": "Educativos"
-      },
-      {
-        "id": "other",
-        "en": "Other",
-        "es": "Otros"
-      }
-    ],
-    "specialtv": [
-      {
-        "id": "walt-disney-christmas-parade",
-        "en": "Walt Disney Christmas Parade",
-        "es": "Walt Disney Christmas Parade"
-      },
-      {
-        "id": "movies-halloween",
-        "en": "Movies Halloween",
-        "es": "Películas Halloween"
-      }
-    ]
+   ],
+   "more": {
+    "en": "",
+    "es": ""
+   },
+   "related": [],
+   "soon": false,
+   "cover": "images/posts/c1/cover1797525068157.jpg",
+   "slug": "lady-and-the-tramp-1955-original-version-cinema",
+   "home": true
+  },
+  {
+   "id": "c2",
+   "cat": "movies",
+   "sub": "",
+   "title": {
+    "en": "The Aristocats (1970)",
+    "es": "Los Aristogatos (1970)"
+   },
+   "desc": {
+    "en": "Sample card: replace it with your own text.",
+    "es": "Tarjeta de ejemplo: reemplazala con tu texto."
+   },
+   "link": "",
+   "video": "",
+   "kind": "video",
+   "flags": [
+    "mx"
+   ],
+   "origin": "",
+   "characters": "",
+   "year": "",
+   "parent": "",
+   "theme": "",
+   "tags": [],
+   "hashtags": [],
+   "videos": {
+    "mx": "https://ok.ru/video/6752820005398"
+   },
+   "soon": true,
+   "cover": "images/posts/c2/cover1797528139638.jpg",
+   "gallery": [],
+   "blocks": [],
+   "more": {
+    "en": "",
+    "es": ""
+   },
+   "related": [],
+   "slug": "the-aristocats-1970",
+   "home": true
+  },
+  {
+   "id": "c3",
+   "cat": "series",
+   "sub": "",
+   "lang": "en",
+   "title": {
+    "en": "The Mickey Mouse Club (1955)",
+    "es": "El Club de Mickey Mouse (1955)"
+   },
+   "desc": {
+    "en": "The original kids’ TV variety show debuted in 1955.",
+    "es": "El programa de variedades infantil original debutó en 1955."
+   },
+   "link": "",
+   "video": "",
+   "slug": "the-mickey-mouse-club-1955",
+   "home": true
+  },
+  {
+   "id": "c4",
+   "cat": "songs",
+   "sub": "",
+   "lang": "mix",
+   "title": {
+    "en": "When You Wish Upon a Star",
+    "es": "Cuando te acuerdes de mí (When You Wish Upon a Star)"
+   },
+   "desc": {
+    "en": "Song from Pinocchio (1940).",
+    "es": "Canción de Pinocho (1940)."
+   },
+   "link": "",
+   "video": "",
+   "slug": "when-you-wish-upon-a-star",
+   "home": true
+  },
+  {
+   "id": "c5",
+   "cat": "characters",
+   "sub": "",
+   "lang": "es",
+   "title": {
+    "en": "Goofy",
+    "es": "Goofy (Tribilín)"
+   },
+   "desc": {
+    "en": "Debuted in 1932.",
+    "es": "Debutó en 1932."
+   },
+   "link": "",
+   "video": "",
+   "slug": "goofy",
+   "home": true
+  },
+  {
+   "id": "c6",
+   "cat": "shorts",
+   "sub": "mickey",
+   "lang": "en",
+   "title": {
+    "en": "Steamboat Willie (1928)",
+    "es": "Steamboat Willie (1928)"
+   },
+   "desc": {
+    "en": "Premiered on November 18, 1928.",
+    "es": "Se estrenó el 18 de noviembre de 1928."
+   },
+   "link": "",
+   "video": "",
+   "slug": "steamboat-willie-1928",
+   "home": true
+  },
+  {
+   "id": "c7",
+   "cat": "shorts",
+   "sub": "silly",
+   "lang": "en",
+   "title": {
+    "en": "The Skeleton Dance (1929)",
+    "es": "La danza de los esqueletos (1929)"
+   },
+   "desc": {
+    "en": "A classic Silly Symphony.",
+    "es": "Una Silly Symphony clásica."
+   },
+   "link": "",
+   "video": "",
+   "slug": "the-skeleton-dance-1929",
+   "home": true
+  },
+  {
+   "id": "c8",
+   "cat": "shorts",
+   "sub": "educational",
+   "lang": "mix",
+   "title": {
+    "en": "Donald in Mathmagic Land (1959)",
+    "es": "Donald en el país de las matemáticas (1959)"
+   },
+   "desc": {
+    "en": "An educational short starring Donald Duck.",
+    "es": "Un corto educativo con el Pato Donald."
+   },
+   "link": "",
+   "video": "",
+   "slug": "donald-in-mathmagic-land-1959",
+   "home": true
+  },
+  {
+   "id": "stv-valentine",
+   "kind": "collection",
+   "cat": "specialtv",
+   "sub": "",
+   "flags": [],
+   "title": {
+    "en": "Valentine TV",
+    "es": "Valentine TV"
+   },
+   "desc": {
+    "en": "",
+    "es": ""
+   },
+   "cover": "images/special/valentine.svg",
+   "theme": "valentine",
+   "slug": "valentine-tv"
+  },
+  {
+   "id": "stv-halloween",
+   "kind": "collection",
+   "cat": "specialtv",
+   "sub": "",
+   "flags": [],
+   "title": {
+    "en": "Halloween",
+    "es": "Halloween"
+   },
+   "desc": {
+    "en": "",
+    "es": ""
+   },
+   "cover": "images/special/halloween.svg",
+   "theme": "halloween",
+   "slug": "halloween"
+  },
+  {
+   "id": "stv-parade",
+   "kind": "collection",
+   "cat": "specialtv",
+   "sub": "",
+   "flags": [],
+   "title": {
+    "en": "Disney Christmas Parade",
+    "es": "Disney Christmas Parade"
+   },
+   "desc": {
+    "en": "is an American television special that airs on Christmas Day annually on ABC, airing live and taped, primarily inside the Magic Kingdom theme park at Walt Disney World in Orlando, Florida, on select days approximately one month prior to Christmas Day.\n\nWalt Disney himself presented the first holiday parade from Disneyland Park in 1962 on the NBC network as an episode of his weekly anthology series Walt Disney's Wonderful World of Color entitled \"Holiday Time at Disneyland.\" This was also the television parade debut of the Babes in Toyland soldiers, replicated exactly from the 1961 Disney musical feature, The soldiers, later seen in Mary Poppins, continue to be highly recognizable symbols of Disney Parks holiday parades and shows.\n\nWalt Disney World's Very Merry Christmas Parade began on the ABC network 1983 with Joan Lunden as the first (and longest-running to date) host and Mike Douglas as co-host.",
+    "es": "is an American television special that airs on Christmas Day annually on ABC, airing live and taped, primarily inside the Magic Kingdom theme park at Walt Disney World in Orlando, Florida, on select days approximately one month prior to Christmas Day.\n\nWalt Disney himself presented the first holiday parade from Disneyland Park in 1962 on the NBC network as an episode of his weekly anthology series Walt Disney's Wonderful World of Color entitled \"Holiday Time at Disneyland.\" This was also the television parade debut of the Babes in Toyland soldiers, replicated exactly from the 1961 Disney musical feature, The soldiers, later seen in Mary Poppins, continue to be highly recognizable symbols of Disney Parks holiday parades and shows.\n\nWalt Disney World's Very Merry Christmas Parade began on the ABC network 1983 with Joan Lunden as the first (and longest-running to date) host and Mike Douglas as co-host."
+   },
+   "cover": "images/special/parade.svg",
+   "theme": "xmas",
+   "origin": "",
+   "characters": "",
+   "year": "",
+   "parent": "",
+   "tags": [],
+   "hashtags": [],
+   "link": "",
+   "videos": {},
+   "soon": false,
+   "slug": "disney-christmas-parade"
+  },
+  {
+   "id": "parade-80s",
+   "kind": "collection",
+   "cat": "specialtv",
+   "sub": "",
+   "flags": [],
+   "title": {
+    "en": "Parade · 80s",
+    "es": "Parade · Años 80"
+   },
+   "desc": {
+    "en": "",
+    "es": ""
+   },
+   "cover": "images/special/parade-80s.svg",
+   "theme": "xmas80",
+   "parent": "stv-parade",
+   "slug": "parade-80s"
+  },
+  {
+   "id": "parade-90s",
+   "kind": "collection",
+   "cat": "specialtv",
+   "sub": "",
+   "flags": [],
+   "title": {
+    "en": "Parade · 90s",
+    "es": "Parade · Años 90"
+   },
+   "desc": {
+    "en": "During the 1990s, Disney’s Christmas parade was known as \"The Walt Disney World Very Merry Christmas Parade\", an annual holiday broadcast featuring festive parades, classic characters, celebrity guests, and special segments from Disney parks.\n\n- Format and name: Throughout the 1980s and 1990s, the program combined parades from Magic Kingdom and other Disney parks with musical performances, celebrity appearances, and Disney highlights.\n- Network change: In 1996, the broadcast moved from CBS to ABC following Disney’s acquisition of Capital Cities/ABC.\n\n\"Notable editions\":\n- 1990: Hosted by Joan Lunden, Alan Thicke, and Regis Philbin, with appearances from Disneyland and guests including Amy Grant and Jaleel White.\n- 1991: Celebrated Walt Disney World’s 20th anniversary with Joan Lunden, Regis Philbin, and Mayim Bialik, alongside segments featuring Beauty and the Beast and Spectral Magic.\n- 1994: Featured the Magic Kingdom parade and The Lion King segments from Disneyland, hosted by Joan Lunden, Regis Philbin, and Jonathan Taylor Thomas.\n- 1996: Marked Walt Disney World’s 25th anniversary, hosted by Suzanne Somers and Jerry Van Dyke, and featured a new parade segment inspired by Toy Story.",
+    "es": "During the 1990s, Disney’s Christmas parade was known as \"The Walt Disney World Very Merry Christmas Parade\", an annual holiday broadcast featuring festive parades, classic characters, celebrity guests, and special segments from Disney parks.\n\n- Format and name: Throughout the 1980s and 1990s, the program combined parades from Magic Kingdom and other Disney parks with musical performances, celebrity appearances, and Disney highlights.\n- Network change: In 1996, the broadcast moved from CBS to ABC following Disney’s acquisition of Capital Cities/ABC."
+   },
+   "cover": "images/special/parade-90s.svg",
+   "theme": "xmas90",
+   "parent": "stv-parade",
+   "origin": "",
+   "characters": "",
+   "year": "",
+   "tags": [],
+   "hashtags": [],
+   "link": "",
+   "videos": {},
+   "soon": false,
+   "slug": "parade-90s"
+  },
+  {
+   "id": "parade-00s",
+   "kind": "collection",
+   "cat": "specialtv",
+   "sub": "",
+   "flags": [],
+   "title": {
+    "en": "Parade · 2000s",
+    "es": "Parade · Años 2000"
+   },
+   "desc": {
+    "en": "",
+    "es": ""
+   },
+   "cover": "images/special/parade-00s.svg",
+   "theme": "xmas00",
+   "parent": "stv-parade",
+   "slug": "parade-2000s"
+  },
+  {
+   "id": "parade-10s",
+   "kind": "collection",
+   "cat": "specialtv",
+   "sub": "",
+   "flags": [],
+   "title": {
+    "en": "Parade · 2010s",
+    "es": "Parade · Años 2010"
+   },
+   "desc": {
+    "en": "",
+    "es": ""
+   },
+   "cover": "images/special/parade-10s.svg",
+   "theme": "xmas10",
+   "parent": "stv-parade",
+   "slug": "parade-2010s"
+  },
+  {
+   "id": "parade-20s",
+   "kind": "collection",
+   "cat": "specialtv",
+   "sub": "",
+   "flags": [],
+   "title": {
+    "en": "Parade · 2020s",
+    "es": "Parade · Años 2020"
+   },
+   "desc": {
+    "en": "",
+    "es": ""
+   },
+   "cover": "images/special/parade-20s.svg",
+   "theme": "xmas20",
+   "parent": "stv-parade",
+   "slug": "parade-2020s"
+  },
+  {
+   "id": "dec-30s-and-40s",
+   "slug": "movies-30s-and-40s",
+   "decade": true,
+   "kind": "collection",
+   "cat": "movies",
+   "sub": "movies-30s-and-40s",
+   "flags": [],
+   "cover": "images/posts/dec-30s-and-40s/cover1798234946579.jpg",
+   "pages": [],
+   "title": {
+    "en": "30s & 40s Movies",
+    "es": "Películas 30s y 40s"
+   },
+   "desc": {
+    "en": "",
+    "es": ""
+   },
+   "origin": "",
+   "characters": "",
+   "year": "",
+   "parent": "",
+   "theme": "",
+   "tags": [],
+   "hashtags": [],
+   "link": "",
+   "videos": {},
+   "soon": false
+  },
+  {
+   "id": "dec-50s",
+   "slug": "movies-50s",
+   "decade": true,
+   "kind": "collection",
+   "cat": "movies",
+   "sub": "movies-50s",
+   "flags": [],
+   "cover": "dec-50s.svg",
+   "pages": [],
+   "title": {
+    "en": "50s Movies",
+    "es": "Películas 50s"
+   },
+   "desc": {
+    "en": "",
+    "es": ""
+   }
+  },
+  {
+   "id": "dec-60s",
+   "slug": "movies-60s",
+   "decade": true,
+   "kind": "collection",
+   "cat": "movies",
+   "sub": "movies-60s",
+   "flags": [],
+   "cover": "dec-60s.svg",
+   "pages": [],
+   "title": {
+    "en": "60s Movies",
+    "es": "Películas 60s"
+   },
+   "desc": {
+    "en": "",
+    "es": ""
+   }
+  },
+  {
+   "id": "dec-70s",
+   "slug": "movies-70s",
+   "decade": true,
+   "kind": "collection",
+   "cat": "movies",
+   "sub": "movies-70s",
+   "flags": [],
+   "cover": "dec-70s.svg",
+   "pages": [],
+   "title": {
+    "en": "70s Movies",
+    "es": "Películas 70s"
+   },
+   "desc": {
+    "en": "",
+    "es": ""
+   }
+  },
+  {
+   "id": "dec-80s",
+   "slug": "movies-80s",
+   "decade": true,
+   "kind": "collection",
+   "cat": "movies",
+   "sub": "movies-80s",
+   "flags": [],
+   "cover": "dec-80s.svg",
+   "pages": [],
+   "title": {
+    "en": "80s Movies",
+    "es": "Películas 80s"
+   },
+   "desc": {
+    "en": "",
+    "es": ""
+   }
+  },
+  {
+   "id": "dec-90s",
+   "slug": "movies-90s",
+   "decade": true,
+   "kind": "collection",
+   "cat": "movies",
+   "sub": "movies-90s",
+   "flags": [],
+   "cover": "dec-90s.svg",
+   "pages": [],
+   "title": {
+    "en": "90s Movies",
+    "es": "Películas 90s"
+   },
+   "desc": {
+    "en": "",
+    "es": ""
+   }
+  },
+  {
+   "id": "dec-2000s",
+   "slug": "movies-2000s",
+   "decade": true,
+   "kind": "collection",
+   "cat": "movies",
+   "sub": "movies-2000s",
+   "flags": [],
+   "cover": "dec-2000s.svg",
+   "pages": [],
+   "title": {
+    "en": "2000s Movies",
+    "es": "Películas 2000s"
+   },
+   "desc": {
+    "en": "",
+    "es": ""
+   }
   }
+ ],
+ "facts": [
+  {
+   "en": "Toy Story (1995) was the first entirely computer-animated feature film.",
+   "es": "Toy Story (1995) fue el primer largometraje totalmente animado por computadora."
+  },
+  {
+   "en": "Walt Disney himself voiced Mickey Mouse in the early years.",
+   "es": "Walt Disney en persona le puso la voz a Mickey Mouse en los primeros años."
+  },
+  {
+   "en": "Pinocchio arrived in theaters in 1940.",
+   "es": "Pinocho llegó a los cines en 1940."
+  },
+  {
+   "en": "Add your own weird and fun facts here.",
+   "es": "Agregá acá tus propias curiosidades."
+  }
+ ],
+ "gallery": [
+  {
+   "src": "images/gallery/r1797343587766_1.jpg",
+   "alt": {
+    "en": "Dumbo (1941) - Bill Peet ",
+    "es": ""
+   }
+  },
+  {
+   "src": "images/gallery/r1797343767856_2.jpg",
+   "alt": {
+    "en": "Alice (1951) - David Hall",
+    "es": ""
+   }
+  },
+  {
+   "src": "images/gallery/r1797349868100_3.jpg",
+   "alt": {
+    "en": "“The Sorcerer’s Apprentice” 1940",
+    "es": ""
+   }
+  },
+  {
+   "src": "images/gallery/r1797352895219_4.jpg",
+   "alt": {
+    "en": "Pinocchi (1940) - Gustaf Tenggren",
+    "es": ""
+   }
+  },
+  {
+   "src": "images/gallery/r1797520004331_5.jpg",
+   "alt": {
+    "en": "",
+    "es": "Disney Christmas - First Parade (1983)"
+   }
+  }
+ ],
+ "subs": {
+  "movies": [
+   {
+    "id": "animated",
+    "en": "Animated classics",
+    "es": "Clásicos animados"
+   },
+   {
+    "id": "live",
+    "en": "Live action",
+    "es": "Acción real"
+   },
+   {
+    "id": "video",
+    "en": "Direct-to-video",
+    "es": "Directo a video"
+   },
+   {
+    "id": "other",
+    "en": "Other",
+    "es": "Otros"
+   },
+   {
+    "id": "movies-30s-and-40s",
+    "en": "Movies 30s and 40s",
+    "es": "Peliculas 30s y 40s"
+   },
+   {
+    "id": "movies-halloween",
+    "en": "Movies Halloween",
+    "es": "Películas Halloween"
+   }
+  ],
+  "series": [
+   {
+    "id": "animated",
+    "en": "Animated series",
+    "es": "Series animadas"
+   },
+   {
+    "id": "live",
+    "en": "Live action",
+    "es": "Acción real"
+   },
+   {
+    "id": "other",
+    "en": "Other",
+    "es": "Otras"
+   }
+  ],
+  "songs": [
+   {
+    "id": "movies",
+    "en": "From movies",
+    "es": "De películas"
+   },
+   {
+    "id": "parks",
+    "en": "Theme parks",
+    "es": "Parques temáticos"
+   },
+   {
+    "id": "other",
+    "en": "Other",
+    "es": "Otras"
+   }
+  ],
+  "characters": [
+   {
+    "id": "mickey",
+    "en": "Mickey and friends",
+    "es": "Mickey y amigos"
+   },
+   {
+    "id": "princesses",
+    "en": "Princesses",
+    "es": "Princesas"
+   },
+   {
+    "id": "villains",
+    "en": "Villains",
+    "es": "Villanos"
+   },
+   {
+    "id": "other",
+    "en": "Other",
+    "es": "Otros"
+   }
+  ],
+  "shorts": [
+   {
+    "id": "mickey",
+    "en": "Mickey",
+    "es": "Mickey"
+   },
+   {
+    "id": "silly",
+    "en": "Silly Symphonies",
+    "es": "Silly Symphonies"
+   },
+   {
+    "id": "educational",
+    "en": "Educational",
+    "es": "Educativos"
+   },
+   {
+    "id": "other",
+    "en": "Other",
+    "es": "Otros"
+   }
+  ],
+  "specialtv": [
+   {
+    "id": "walt-disney-christmas-parade",
+    "en": "Walt Disney Christmas Parade",
+    "es": "Walt Disney Christmas Parade"
+   },
+   {
+    "id": "movies-halloween",
+    "en": "Movies Halloween",
+    "es": "Películas Halloween"
+   }
+  ]
+ }
 }

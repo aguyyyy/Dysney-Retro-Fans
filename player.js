@@ -13,6 +13,13 @@ function embedURL(u,auto){u=unwrap(u);let m;
   if(m=/streamable\.com\/(?:e\/)?(\w+)/.exec(u))return`<iframe src="https://streamable.com/e/${m[1]}" ${AL} allowfullscreen title="video"></iframe>`;
   if(/facebook\.com\/plugins\/(?:video|post)\.php/i.test(u)){try{const x=new URL(u);x.searchParams.delete('height');x.searchParams.set('width','1280');if(auto)x.searchParams.set('autoplay','true');u=x.href}catch(e){}return`<iframe src="${esc(u)}" ${AL} ${SB} allowfullscreen title="video"></iframe>`}
   if(/^https?:\/\/(?:[\w-]+\.)?(?:facebook\.com|fb\.watch|fb\.com)\//i.test(u))return`<iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u.replace(/^https?:\/\/(?:m|mbasic|web)\.facebook\.com/i,'https://www.facebook.com'))}&show_text=false&width=1280${auto?'&autoplay=true':''}" ${AL} ${SB} allowfullscreen title="video"></iframe>`;
+  const fr=src=>`<iframe src="${esc(src)}" ${AL} ${SB} allowfullscreen title="video"></iframe>`;
+  if(m=/ok\.ru\/(?:video|videoembed|live)\/(\d+)/i.exec(u))return fr('https://ok.ru/videoembed/'+m[1]+(auto?'?autoplay=1':''));
+  if(/(?:vk\.com|vk\.ru|vkvideo\.ru)\/video_ext\.php/i.test(u))return fr(u);
+  if(m=/(?:vk\.com|vk\.ru|vkvideo\.ru)\/.*?(?:video|clip)(-?\d+)_(\d+)/i.exec(u))return fr(`https://vkvideo.ru/video_ext.php?oid=${m[1]}&id=${m[2]}&hd=2${auto?'&autoplay=1':''}`);
+  if(m=/rutube\.ru\/(?:video|play\/embed)\/(\w+)/i.exec(u))return fr('https://rutube.ru/play/embed/'+m[1]);
+  if(m=/tiktok\.com\/.*\/video\/(\d+)/i.exec(u))return fr('https://www.tiktok.com/player/v1/'+m[1]);
+  if(/^https:\/\/[^?#]+\/(?:embed|e|player)\//i.test(u))return fr(u);
   if(/dropbox\.com\//i.test(u))u=u.replace(/[?&]dl=0/,'').replace(/(\?|&)raw=1/,'')+(u.includes('?')?'&':'?')+'raw=1';
   return`<video src="${esc(u)}" controls playsinline ${auto?'autoplay':''} onerror="vfail(this)"></video>`}
 const vKeys=c=>Object.keys(CONFIG.flags).filter(k=>c.videos&&c.videos[k]);
