@@ -56,11 +56,11 @@
     },
     {
       "id": "p1798209996177",
-      "cover": "images/posts/p1798209996177/cover1798209996177.jpg",
+      "cover": "images/posts/p1798209996177/cover1798220877701.jpg",
       "pages": [],
       "kind": "video",
       "cat": "movies",
-      "sub": "movies-30s-and-40s",
+      "sub": "movies-60s",
       "flags": [
         "us",
         "mx"
@@ -76,7 +76,7 @@
       "origin": "",
       "characters": "",
       "year": "",
-      "parent": "",
+      "parent": "p1798213497670",
       "theme": "",
       "tags": [],
       "hashtags": [],
@@ -94,7 +94,8 @@
         "en": "",
         "es": ""
       },
-      "related": []
+      "related": [],
+      "slug": "101-dalamtians-1961"
     },
     {
       "id": "p1797544906371",
