@@ -1249,7 +1249,7 @@
       "cat": "movies",
       "sub": "movies-30s-and-40s",
       "flags": [],
-      "cover": "images/posts/dec-30s-and-40s/cover1798234946579.jpg",
+      "cover": "images/posts/dec-30s-and-40s/cover1798239063762.jpg",
       "pages": [],
       "title": {
         "en": "30s & 40s Movies",
@@ -1268,7 +1268,9 @@
       "hashtags": [],
       "link": "",
       "videos": {},
-      "soon": false
+      "soon": false,
+      "home": false,
+      "extra": []
     },
     {
       "id": "dec-50s",
