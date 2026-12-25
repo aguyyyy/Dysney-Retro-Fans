@@ -1383,6 +1383,11 @@
         "id": "movies-30s-and-40s",
         "en": "Movies 30s and 40s",
         "es": "Peliculas 30s y 40s"
+      },
+      {
+        "id": "movies-halloween",
+        "en": "Movies Halloween",
+        "es": "Películas Halloween"
       }
     ],
     "series": [
