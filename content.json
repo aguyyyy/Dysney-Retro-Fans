@@ -1232,7 +1232,7 @@
       "cat": "movies",
       "sub": "movies-50s",
       "flags": [],
-      "cover": "dec-50s.svg",
+      "cover": "images/posts/dec-50s/cover1798235366546.jpg",
       "pages": [],
       "title": {
         "en": "50s Movies",
@@ -1241,7 +1241,17 @@
       "desc": {
         "en": "",
         "es": ""
-      }
+      },
+      "origin": "",
+      "characters": "",
+      "year": "",
+      "parent": "",
+      "theme": "",
+      "tags": [],
+      "hashtags": [],
+      "link": "",
+      "videos": {},
+      "soon": false
     },
     {
       "id": "dec-60s",
