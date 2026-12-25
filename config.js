@@ -6,7 +6,16 @@ const CONFIG={
   email:"tucorreo@ejemplo.com",
   facebook:"https://facebook.com/",
   instagram:"https://instagram.com/",
-  flags:{us:"🇺🇸",bb:'<img src="images/flags/bb.png" alt="Original Español">',mx:"🇲🇽",mx2:"🇲🇽",mx3:"🇲🇽",ar:"🇦🇷",es:"🇪🇸"},   // mx = México clásico (antiguo), mx2 = México moderno, mx3 = México moderno brillante
+  flags:{
+    us:'<img src="images/flags/us.svg" alt="English">',
+    bb:'<img src="images/flags/bb.png" alt="Original Español">',
+    mx:'<img src="images/flags/mx.svg" alt="Original (México)">',
+    mx2:'<img src="images/flags/mx.svg" alt="Redoblaje">',
+    mx3:'<img src="images/flags/mx.svg" alt="2° Redoblaje">',
+    es:'<img src="images/flags/es.svg" alt="España">',
+    ar:'<img src="images/flags/ar.svg" alt="Argentina">',
+    la:'<img src="images/flags/la.svg" alt="Angelino">'
+  },   // mx = México clásico (antiguo), mx2 = México moderno, mx3 = México moderno brillante
   // Comentarios (giscus): completá estos 4 datos tras configurarlo en https://giscus.app. Si quedan vacíos, no se muestran comentarios.
   giscus:{repo:"",repoId:"",category:"",categoryId:""},
   categories:["movies","series","songs","characters","shorts","specialtv"],

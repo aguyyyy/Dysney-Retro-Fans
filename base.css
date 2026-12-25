@@ -91,3 +91,9 @@ footer{text-align:center;padding:1.6rem 1rem;margin-top:2rem;color:var(--mut);bo
 /* Original Español (Burbank): bandera ligeramente desgastada */
 .fe-bb img{filter:sepia(.4) saturate(.8) contrast(.95) brightness(.97);box-shadow:0 0 0 1px #8a6a3a}
 .fe-bb::after{content:"";position:absolute;inset:0;border-radius:2px;pointer-events:none;background:linear-gradient(112deg,transparent 30%,rgba(255,245,215,.35) 31%,transparent 33%,transparent 68%,rgba(255,245,215,.25) 69%,transparent 70%),radial-gradient(ellipse at center,transparent 55%,rgba(70,42,12,.35))}
+/* Original (México): ocre y desgastado */
+.fe-mx img{filter:sepia(.5) saturate(.8) contrast(.95)}
+.fe-mx::after{background:linear-gradient(68deg,transparent 40%,rgba(255,240,200,.4) 41%,transparent 43%),radial-gradient(ellipse at center,rgba(201,138,43,.35) 45%,rgba(70,42,12,.55));mix-blend-mode:normal;opacity:1}
+/* 2° Redoblaje: azul brillante */
+.fe-mx3::after{background:linear-gradient(135deg,#00b7ff,#1e5bff);mix-blend-mode:color;opacity:.85}
+.fe-mx3 img{filter:brightness(1.2) saturate(1.4);box-shadow:0 0 0 1px #35c3ff,0 0 6px #1e9bff}
