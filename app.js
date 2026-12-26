@@ -46,11 +46,11 @@ function render(){
 }
 function drawMovies(){$('#movieCards').innerHTML=DECADES.map(d=>DB.cards.find(c=>c.decade&&c.sub===d.id)).filter(Boolean).map(card).join('')}
 const randFact=()=>{const f=DB.facts[Math.random()*DB.facts.length|0];$('#rand').textContent=f?tr(f):''};
-const lk=c=>c.soon?'':['read','video','collection'].includes(c.kind)?`ver.html?id=${encodeURIComponent(c.id)}`:'';
+const lk=c=>c.soon?'':['read','video','collection'].includes(c.kind)?hrefOf(c):'';
 const soonTag=c=>'';
 const cover=c=>{if(!c.cover)return soonTag(c);const im=`<img class="cover" loading="lazy" decoding="async" src="${esc(c.cover)}" alt="${esc(tr(c.title))}">`;return `<div class="cwrap">${lk(c)?`<a href="${lk(c)}">${im}</a>`:im}${soonTag(c)}</div>`};
 const goBtn=c=>lk(c)?`<a class="btn" href="${lk(c)}">${esc(t('view'))}</a>`:'';
-const flagsHTML=c=>{const ks=flagsOf(c);return ks.length?`<span class="flag">${ks.map(k=>c.kind==='video'&&lk(c)?`<a href="${lk(c)}&f=${k}" title="${esc(t('fl_'+k))}">${flagEl(k)}</a>`:`<span title="${esc(t('fl_'+k))}">${flagEl(k)}</span>`).join(' ')}</span>`:''};
+const flagsHTML=c=>{const ks=flagsOf(c);return ks.length?`<span class="flag">${ks.map(k=>c.kind==='video'&&lk(c)?`<a href="${hrefOf(c,k)}" title="${esc(t('fl_'+k))}">${flagEl(k)}</a>`:`<span title="${esc(t('fl_'+k))}">${flagEl(k)}</span>`).join(' ')}</span>`:''};
 const extra=c=>{const m=[c.year,c.sub?subName(c.cat,c.sub,lang):'',c.origin,c.characters,(c.tags||[]).join(', ')].filter(Boolean).join(' · ');return m?`<p class="meta">${esc(m)}</p>`:''};
 function seo(){const k=[...new Set(DB.cards.flatMap(c=>c.hashtags||[]))].join(', ');let m=$('meta[name=keywords]');if(!m){m=document.createElement('meta');m.name='keywords';document.head.appendChild(m)}m.content=k}
 function card(c){const id=esc(c.id),url=encodeURIComponent(location.href.split('#')[0].split('?')[0]+'#'+c.id),tx=encodeURIComponent(tr(c.title)+' | Dysney Retro Fans');

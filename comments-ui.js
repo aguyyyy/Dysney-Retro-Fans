@@ -6,8 +6,9 @@ const script=src=>new Promise((ok,no)=>{const s=el('script',document.head);s.onl
 const run=f=>async()=>{try{await f()}catch(e){alert(e.message)}};
 const btn=(p,text,f)=>{const b=el('button',p,text);b.type='button';b.onclick=run(f);return b};
 async function draw(box){
-  try{cfg=await call('config')}catch{return}
-  const page=box.dataset.id,me=cfg.me,again=()=>draw(box);box.textContent='';el('h3',box,'Comentarios');
+  const page=box.dataset.id,again=()=>draw(box);
+  try{cfg=await call('config')}catch{box.textContent='';el('h3',box,'Comentarios');el('p',box,'Los comentarios no están disponibles en este momento.');return}
+  const me=cfg.me;box.textContent='';el('h3',box,'Comentarios');
   const login=async(provider,t)=>{save((await call('login',{provider,token:t})).token);again()};
   if(!me){const z=el('div',box,null,'rf-login');
     if(cfg.google){const g=el('div',z);script('https://accounts.google.com/gsi/client').then(()=>{google.accounts.id.initialize({client_id:cfg.google,callback:r=>run(()=>login('google',r.credential))()});google.accounts.id.renderButton(g,{text:'continue_with'})})}

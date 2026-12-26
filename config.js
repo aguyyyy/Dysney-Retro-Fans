@@ -30,3 +30,7 @@ const decadeOf=c=>{if(DECADES.some(d=>d.id===c.sub))return c.sub;const y=parseIn
 const slugify=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80);
 const RESERVED=['ver','admin','index','images','config','content'];
 const slugOf=(c,all)=>{if(c.slug)return c.slug;const s=slugify(c.title&&(c.title.en||c.title.es));return s&&!RESERVED.includes(s)&&!all.some(x=>x!==c&&(x.slug||slugify(x.title&&(x.title.en||x.title.es)))===s)?s:''};
+
+/* --- Direcciones con nombre: /lady-and-the-tramp en vez de ver.html?id=... (en github.io o abriendo el archivo se usa ver.html?id=) --- */
+const NAMED=/^https?:$/.test(location.protocol)&&!/github\.io$/.test(location.hostname);
+const hrefOf=(c,f)=>{const ok=NAMED&&c.slug&&/^[a-z0-9-]+$/.test(c.slug)&&!RESERVED.includes(c.slug),b=ok?'/'+c.slug:'ver.html?id='+encodeURIComponent(c.id);return f?b+(b.includes('?')?'&':'?')+'f='+encodeURIComponent(f):b};

@@ -1,5 +1,5 @@
 /* Reproductor por URL (lo usan la portada y las secciones). Cada bandera es un botón de play con su propia URL y reproduce acá mismo. */
-const AL='allow="autoplay; fullscreen; picture-in-picture"';
+const AL='allow="autoplay; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"';
 const SB='sandbox="allow-scripts allow-same-origin allow-presentation"'; /* sin allow-popups/top-navigation: los clics dentro del video no pueden abrir otra pestaña ni sacar al visitante de la página */
 const VPC={};let VPT=k=>k;
 function vfail(v){const u=v.getAttribute('src')||'',p=v.parentNode;
