@@ -1,6 +1,58 @@
 {
   "cards": [
     {
+      "id": "p1798254745715",
+      "cover": "images/posts/p1798254745715/cover1798254745715.jpg",
+      "pages": [],
+      "kind": "video",
+      "cat": "movies",
+      "sub": "movies-50s",
+      "flags": [
+        "us",
+        "mx",
+        "mx2"
+      ],
+      "title": {
+        "en": "Sleeping Beauty (1959)",
+        "es": "La Bella Durmiente (1959)"
+      },
+      "desc": {
+        "en": "Sleeping Beauty (1959), based on the fairy tales by Charles Perrault and the Brothers Grimm, tells the story of Princess Aurora, cursed by Maleficent to fall into a deep sleep on her 16th birthday. The fairies Flora, Fauna, and Merryweather secretly raise her under the name Briar Rose, while Prince Phillip confronts the villain to rescue her.\n\nThe film marked the end of the hand-inked cel era at Walt Disney Studios. Its extraordinary art direction, inspired by medieval art, made it one of the most visually ambitious productions of Disney’s classic animation era.\n\nIn Latin America, the film received two official Spanish dubs: the original 1959 version, directed by Edmundo Santos, and the 2001 redub, which is currently used on streaming platforms, television, and home video releases.",
+        "es": "La bella durmiente (1959), basada en los cuentos de Charles Perrault y los hermanos Grimm, narra la historia de la princesa Aurora, condenada por Maléfica a caer en un profundo sueño al cumplir 16 años. Las hadas Flora, Fauna y Primavera la crían en secreto bajo el nombre de Rosa, mientras el príncipe Felipe se enfrenta a la villana para rescatarla.\n\nLa película marcó el cierre de la era del entintado manual sobre acetatos en Walt Disney Studios. Su extraordinaria dirección artística, inspirada en el arte medieval, la convirtió en una de las producciones visualmente más ambiciosas de la animación clásica de Disney.\n\nEn Latinoamérica contó con dos doblajes oficiales: el original de 1959, dirigido por Edmundo Santos, y el redoblaje de 2001, utilizado actualmente en las plataformas digitales, la televisión y las ediciones domésticas."
+      },
+      "origin": "",
+      "characters": "",
+      "year": "",
+      "parent": "dec-50s",
+      "theme": "",
+      "tags": [],
+      "hashtags": [],
+      "link": "",
+      "videos": {
+        "us": "https://www.bilibili.tv/en/video/2006026107",
+        "mx": "https://archive.org/details/la-bella-durmiente-doblaje-1959",
+        "mx2": "https://vkvideo.ru/video-9041277_127780022"
+      },
+      "soon": false,
+      "gallery": [
+        "images/posts/p1798254745715/g1798254745715_001.jpg",
+        "images/posts/p1798254745715/g1798254745715_002.jpg",
+        "images/posts/p1798254745715/g1798254745715_003.jpg",
+        "images/posts/p1798254745715/g1798254745715_004.jpg",
+        "images/posts/p1798254745715/g1798254745715_005.jpg",
+        "images/posts/p1798254745715/g1798254745715_006.jpg"
+      ],
+      "blocks": [],
+      "more": {
+        "en": "",
+        "es": ""
+      },
+      "related": [],
+      "slug": "sleeping-beauty",
+      "home": true,
+      "extra": []
+    },
+    {
       "id": "p1798240308680",
       "cover": "images/posts/p1798240308680/cover1798240490883.jpg",
       "pages": [],
