@@ -23,6 +23,9 @@ const flagEl=k=>`<span class="fe fe-${k}"><img src="images/flags/${FLAGIMG[k]||k
 const unwrap=s=>{s=String(s||'').trim();const m=/<iframe[^>]*\ssrc=["']([^"']+)/i.exec(s);if(m)s=m[1].trim().replace(/&amp;/g,'&');return s.startsWith('//')?'https:'+s:s};
 const subName=(cat,id,l)=>{const s=(CONFIG.subs[cat]||[]).find(x=>x.id===id);return s?(s[l]||s.en):id};
 
+/* Carga la publicidad discreta (ads.js) en todas las páginas públicas */
+(()=>{if(/admin\.html/.test(location.pathname))return;const s=document.createElement("script");s.src="ads.js?v=2";s.defer=true;document.head.appendChild(s)})();
+
 /* --- Décadas de películas y direcciones con nombre (faltaban en este config.js) --- */
 const DECADES=[['movies-30s-and-40s','30s & 40s'],['movies-50s','50s'],['movies-60s','60s'],['movies-70s','70s'],['movies-80s','80s'],['movies-90s','90s'],['movies-2000s','2000s']].map(([id,n])=>({id,en:n+' Movies',es:'Películas '+n.replace('&','y')}));
 const fixSubs=s=>({...s,movies:DECADES});
@@ -34,3 +37,4 @@ const slugOf=(c,all)=>{if(c.slug)return c.slug;const s=slugify(c.title&&(c.title
 /* --- Direcciones con nombre: /lady-and-the-tramp en vez de ver.html?id=... (en github.io o abriendo el archivo se usa ver.html?id=) --- */
 const NAMED=/^https?:$/.test(location.protocol)&&!/github\.io$/.test(location.hostname);
 const hrefOf=(c,f)=>{const ok=NAMED&&c.slug&&/^[a-z0-9-]+$/.test(c.slug)&&!RESERVED.includes(c.slug),b=ok?'/'+c.slug:'ver.html?id='+encodeURIComponent(c.id);return f?b+(b.includes('?')?'&':'?')+'f='+encodeURIComponent(f):b};
+const urlOf=(c,all)=>slugOf(c,all)||'ver.html?id='+encodeURIComponent(c.id);
