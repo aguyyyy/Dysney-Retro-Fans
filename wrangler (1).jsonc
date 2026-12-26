@@ -1,0 +1,16 @@
+{
+  "name": "retrofans",
+  "compatibility_date": "2026-12-01",
+  "main": "worker.js",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "retrofans",
+      "database_id": "af55c599-84e4-467f-b626-e803c120790b"
+    }
+  ]
+}
