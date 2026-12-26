@@ -34,11 +34,11 @@ function collectionHTML(){const ad=isAdm(),it=kidsOf();
   const ctl=c=>'';
   return`<section>${add}<div class="grid small">${it.map(c=>c.soon&&!PREV?`<div class="kid"><div class="mini soon${c.kind==='collection'?' col':''}"><div class="cwrap">${c.cover?`<img loading="lazy" src="${esc(c.cover)}" alt="">`:''}</div><span><b>${esc(tr(c.title))}</b></span></div></div>`:`<div class="kid"><a class="mini${c.kind==='collection'?' col':''}" href="${esc(urlOf(c,ALL))}">${c.cover?`<img loading="lazy" src="${esc(c.cover)}" alt="">`:''}<span><b>${esc(tr(c.title))}</b></span><span>${flagsOf(c).map(flagEl).join(' ')}</span><span class="btn">${esc(t('view'))}</span></a>${ctl(c)}</div>`).join('')||`<p>${esc(t('noitems'))}</p>`}</div></section>`}
 function endBlock(){const u=encodeURIComponent(location.href.split('#')[0]),x=encodeURIComponent(tr(C.title)+' | Retro Fans');
-  return`<div class="end"><div class="share"><button class="like ${likes[C.id]?'on':''}" id="likeBtn">♥ ${esc(t('like'))}</button><span>${esc(t('share'))}:</span>
+  return`<div id="rfcom" data-id="${esc(C.id)}"></div><div class="end"><div class="share"><button class="like ${likes[C.id]?'on':''}" id="likeBtn">♥ ${esc(t('like'))}</button><span>${esc(t('share'))}:</span>
   <a class="btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=${u}&text=${x}">X</a>
   <a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a>
-  <a class="btn" target="_blank" rel="noopener" href="https://www.reddit.com/submit?url=${u}&title=${x}">Reddit</a></div><div id="comments"></div></div>`}
-function comments(){const g=CONFIG.giscus,box=$('#comments');
+  <a class="btn" target="_blank" rel="noopener" href="https://www.reddit.com/submit?url=${u}&title=${x}">Reddit</a></div></div>`}
+function comments(){return;const g=CONFIG.giscus,box=$("#comments");
   if(!g||!g.repoId){box.innerHTML=`<p class="hint">${esc(t('nocom'))}</p>`;return}
   const s=document.createElement('script');s.src='https://giscus.app/client.js';s.async=true;s.crossOrigin='anonymous';
   Object.entries({repo:g.repo,'repo-id':g.repoId,category:g.category,'category-id':g.categoryId,mapping:'specific',term:C.id,'reactions-enabled':'1','input-position':'top',theme:'dark',lang:lang==='es'?'es':'en'}).forEach(([k,v])=>s.setAttribute('data-'+k,v));box.appendChild(s)}
