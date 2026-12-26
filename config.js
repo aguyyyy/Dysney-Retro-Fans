@@ -22,3 +22,11 @@ const FLAGIMG={mx2:'mx',mx3:'mx'},FLAGEXT={bb:'png'};
 const flagEl=k=>`<span class="fe fe-${k}"><img src="images/flags/${FLAGIMG[k]||k}.${FLAGEXT[k]||'svg'}" alt="" draggable="false"></span>`;
 const unwrap=s=>{s=String(s||'').trim();const m=/<iframe[^>]*\ssrc=["']([^"']+)/i.exec(s);if(m)s=m[1].trim().replace(/&amp;/g,'&');return s.startsWith('//')?'https:'+s:s};
 const subName=(cat,id,l)=>{const s=(CONFIG.subs[cat]||[]).find(x=>x.id===id);return s?(s[l]||s.en):id};
+
+/* --- Décadas de películas y direcciones con nombre (faltaban en este config.js) --- */
+const DECADES=[['movies-30s-and-40s','30s & 40s'],['movies-50s','50s'],['movies-60s','60s'],['movies-70s','70s'],['movies-80s','80s'],['movies-90s','90s'],['movies-2000s','2000s']].map(([id,n])=>({id,en:n+' Movies',es:'Películas '+n.replace('&','y')}));
+const fixSubs=s=>({...s,movies:DECADES});
+const decadeOf=c=>{if(DECADES.some(d=>d.id===c.sub))return c.sub;const y=parseInt(c.year,10);if(y>=1930&&y<1950)return DECADES[0].id;if(y>=1950&&y<2010)return DECADES[Math.floor((y-1950)/10)+1].id;return''};
+const slugify=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,80);
+const RESERVED=['ver','admin','index','images','config','content'];
+const slugOf=(c,all)=>{if(c.slug)return c.slug;const s=slugify(c.title&&(c.title.en||c.title.es));return s&&!RESERVED.includes(s)&&!all.some(x=>x!==c&&(x.slug||slugify(x.title&&(x.title.en||x.title.es)))===s)?s:''};

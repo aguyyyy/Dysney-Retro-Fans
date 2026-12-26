@@ -1,15 +1,11 @@
-SUBIR A LA RAIZ DEL REPO (reemplazar):  player.js  ver.html     Después Ctrl + F5.
+SUBIR A LA RAIZ DEL REPO (reemplazar). Subir los 7 juntos:
+  config.js  app.js  ver.js  player.js  index.html  ver.html  admin.html
+Después recargar con Ctrl + F5.
 
-En el campo de link de cada bandera podés pegar:
-  - la URL normal de la página del video, o
-  - el enlace de insertar, o
-  - el código <iframe ...> completo (se extrae solo el src).
-
-ok.ru        : ok.ru/video/123..., m.ok.ru/video/123... o ok.ru/videoembed/123... (con autoplay al tocar la bandera)
-VK           : vk.com/video-123_456, vkvideo.ru/video-123_456, vk.com/video?z=video-123_456..., clip-123_456,
-               con clave (video-123_456_abc123) o el video_ext.php?... de insertar
-Dailymotion  : /video/ID, dai.ly/ID y /embed/video/ID
-Cualquier otro sitio cuyo enlace de insertar tenga /embed/, /player/ o /iframe/ se muestra como iframe.
-Archivos de video directos (.mp4, .webm, .m3u8) se reproducen con el reproductor del navegador.
-YouTube, Vimeo, cda.pl, Bilibili, archive.org, Facebook, Drive, Streamable y Dropbox siguen igual que antes.
-Si un video no carga, la página muestra el botón "Abrir el enlace original".
+QUÉ ARREGLA
+ - Error en el inicio ("DECADES is not defined"): a tu config.js le faltaban las décadas de películas (DECADES, decadeOf, slugify, slugOf...). Se agregaron al final del archivo.
+ - Sección Películas vacía / "contenido no encontrado": app.js y ver.js no usaban esas décadas. Ahora el inicio dibuja las 7 portadas
+   de década y las páginas de década y de cada película abren bien.
+ - player.js: ok.ru y VK (con URL normal o de insertar), Dailymotion embed y cualquier /embed/ o /player/.
+ - index/ver/admin.html: solo suben el número ?v= para saltar la caché.
+No se toca content.json ni tus imágenes.
