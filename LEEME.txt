@@ -1,11 +1,9 @@
 SUBIR A LA RAIZ DEL REPO (reemplazar). Subir los 7 juntos:
   config.js  app.js  ver.js  player.js  index.html  ver.html  admin.html
-Después recargar con Ctrl + F5.
+Después recargar con Ctrl + F5. No se toca content.json ni imágenes.
 
-QUÉ ARREGLA
- - Error en el inicio ("DECADES is not defined"): a tu config.js le faltaban las décadas de películas (DECADES, decadeOf, slugify, slugOf...). Se agregaron al final del archivo.
- - Sección Películas vacía / "contenido no encontrado": app.js y ver.js no usaban esas décadas. Ahora el inicio dibuja las 7 portadas
-   de década y las páginas de década y de cada película abren bien.
- - player.js: ok.ru y VK (con URL normal o de insertar), Dailymotion embed y cualquier /embed/ o /player/.
- - index/ver/admin.html: solo suben el número ?v= para saltar la caché.
-No se toca content.json ni tus imágenes.
+REGLAS DE PELÍCULAS
+ - Inicio (Clásicos retro): ya NO muestra películas que tienen década (por la subcategoría o por el año). Se entra por la sección "Películas".
+   Una película sin año ni década sigue apareciendo en el inicio para que no desaparezca.
+ - Página de cada década: muestra lo que pusiste "dentro de" esa década + las películas que no tienen "dentro de" pero cuyo año
+   o subcategoría corresponde a esa década (ej. La Dama y el Vagabundo 1955 -> 50s) + las colecciones sueltas de esa década.
