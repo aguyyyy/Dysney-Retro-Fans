@@ -4,7 +4,7 @@
 .kid{display:flex;flex-direction:column;gap:.3rem}.kctl{justify-content:center}
 body[class*=theme-]::before,body[class*=theme-]::after{content:"";position:fixed;left:0;right:0;pointer-events:none;z-index:6}
 body[class*=theme-]::before{top:52px;height:46px;background:linear-gradient(#222,#222) 0 6px/100% 2px no-repeat,radial-gradient(circle at 12px 20px,var(--b1) 0 6px,#0000 7px) 0 0/96px 46px,radial-gradient(circle at 36px 20px,var(--b2) 0 6px,#0000 7px) 0 0/96px 46px,radial-gradient(circle at 60px 20px,var(--b3) 0 6px,#0000 7px) 0 0/96px 46px,radial-gradient(circle at 84px 20px,var(--b4) 0 6px,#0000 7px) 0 0/96px 46px;animation:twk 1.4s ease-in-out infinite alternate}
-body[class*=theme-]::after{top:98px;bottom:0;background:radial-gradient(2px 2px at 20px 30px,var(--sn),#0000),radial-gradient(3px 3px at 90px 80px,var(--sn),#0000),radial-gradient(2px 2px at 150px 140px,var(--sn),#0000),radial-gradient(3px 3px at 60px 170px,var(--sn),#0000);background-size:200px 200px;animation:snow 9s linear infinite}
+body[class*=theme-]::after{top:98px;bottom:0;z-index:-1;background:radial-gradient(2px 2px at 20px 30px,var(--sn),#0000),radial-gradient(3px 3px at 90px 80px,var(--sn),#0000),radial-gradient(2px 2px at 150px 140px,var(--sn),#0000),radial-gradient(3px 3px at 60px 170px,var(--sn),#0000);background-size:200px 200px}
 @keyframes twk{from{opacity:.7}to{opacity:1}}@keyframes snow{to{background-position:0 200px}}
 @media(prefers-reduced-motion:reduce){body[class*=theme-]::before,body[class*=theme-]::after{animation:none}}
 body.theme-valentine{--gold:#ff6f9c;--gold2:#ffc2d6;--line:#6a1c3a;--b1:#ff6f9c;--b2:#fff;--b3:#ff3d6e;--b4:#ffc2d6;--sn:#ffd0e0;background:linear-gradient(#2a0618,#5a0b2e) fixed!important}
@@ -20,4 +20,4 @@ body.theme-xmas20{--gold:#f3d77a;--gold2:#fff3c4;--line:#4a3a14;--b1:#ffe9a6;--b
 body.theme-xmas20::before{filter:blur(.4px) drop-shadow(0 0 5px #ffe9a6)}
 body[class*=theme-] #app{padding-top:3.4rem}
 
-body:has(.vmedia)[class*=theme-]::before,body:has(.vmedia)[class*=theme-]::after{animation-play-state:paused}
+body:has(.vmedia)[class*=theme-]::before{animation-play-state:paused}
