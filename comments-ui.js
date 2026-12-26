@@ -28,6 +28,6 @@ async function draw(box){
     if(me&&(me.id===c.user||me.admin))btn(r,'Borrar',async()=>{await call('delete',{id:c.id});again()});
     if(me?.admin&&me.id!==c.user)btn(r,'Bloquear usuario',async()=>{if(confirm('¿Bloquear a '+c.name+'?')){await call('ban',{user:c.user});again()}})}
 }
-const css=el('style',document.head,'#rfcom{margin:24px 0}#rfcom textarea{width:100%;min-height:80px;box-sizing:border-box}#rfcom input,#rfcom select,#rfcom textarea,#rfcom button{font:inherit;padding:8px;margin:4px 4px 4px 0}.rf-login{display:flex;gap:10px;flex-wrap:wrap}.rf-c{border-top:1px solid #8886;padding:8px 0}.rf-c p{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0}');
+const css=el('style',document.head,'#rfcom{box-sizing:border-box;width:calc(100% - 32px);max-width:1320px;margin:24px auto;padding:20px 32px;border:1px solid #f2c14e40;border-radius:8px;background:#0b071880}#rfcom a{color:#f2c14e}#rfcom textarea{width:100%;min-height:80px;box-sizing:border-box}#rfcom input,#rfcom select,#rfcom textarea,#rfcom button{font:inherit;padding:8px;margin:4px 4px 4px 0}.rf-login{display:flex;gap:10px;flex-wrap:wrap}.rf-c{border-top:1px solid #8886;padding:8px 0}.rf-c p{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0}');
 new MutationObserver(()=>{const b=document.querySelector('#rfcom:not([data-on])');if(b){b.dataset.on=1;draw(b)}}).observe(document.body,{childList:true,subtree:true});
 })();
