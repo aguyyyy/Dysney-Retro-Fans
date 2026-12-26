@@ -14,7 +14,7 @@ async function init(){
   VPT=t;lbInit();draw();
 }
 const kidsOf=()=>{const b=baseKids();return[...b,...ALL.filter(x=>x.id!==C.id&&extraOf(x).includes('col:'+C.id)&&!b.includes(x))]};
-const baseKids=()=>{if(C.decade){const own=ALL.filter(x=>x.parent===C.id),mv=ALL.filter(x=>x.kind!=='collection'&&((x.cat==='movies'&&decadeOf(x)===C.sub)||extraOf(x).some(k=>k==='movies:'+C.sub||(k==='movies:'&&decadeOf(x)===C.sub)))&&!own.includes(x));return[...own,...mv]}const k=ALL.filter(x=>x.parent===C.id);return k.length||!C.sub?k:ALL.filter(c=>c.id!==C.id&&((!c.parent&&c.cat===C.cat&&c.sub===C.sub)||extraOf(c).includes(C.cat+':'+C.sub))&&c.kind!=='collection')};
+const baseKids=()=>{if(C.decade){const own=ALL.filter(x=>x.parent===C.id),mv=ALL.filter(x=>x.kind!=='collection'&&((x.cat==='movies'&&decadeOf(x)===C.sub)||extraOf(x).some(k=>k==='movies:'+C.sub||(k==='movies:'&&decadeOf(x)===C.sub)))&&!own.includes(x)&&!own.some(o=>o.id===x.parent));return[...own,...mv]}const k=ALL.filter(x=>x.parent===C.id);return k.length||!C.sub?k:ALL.filter(c=>c.id!==C.id&&((!c.parent&&c.cat===C.cat&&c.sub===C.sub)||extraOf(c).includes(C.cat+':'+C.sub))&&c.kind!=='collection')};
 const FBRE=/^https?:\/\/(?:[\w-]+\.)?(?:facebook\.com|fb\.watch|fb\.com)\//i;
 const srcLink=o=>{if(o.link)return o.link;for(const u of Object.values(o.videos||{})){if(!FBRE.test(u))continue;try{const x=new URL(u);if(/\/plugins\//.test(x.pathname)&&x.searchParams.get('href'))return x.searchParams.get('href')}catch(e){}return u}return''};
 const srcBtn=o=>{const u=srcLink(o);return u?`<p><a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t('source'))} ↗</a></p>`:''};
