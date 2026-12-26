@@ -1103,10 +1103,10 @@
     {
       "id": "c1",
       "cat": "movies",
-      "sub": "video",
+      "sub": "",
       "title": {
-        "en": "Lady and the Tramp (1955) - Original version cinema",
-        "es": "La Dama y el Vagabundo - Version Original para Cine"
+        "en": "Lady and the Tramp (1955)",
+        "es": "La Dama y el Vagabundo"
       },
       "desc": {
         "en": "Lady and the Tramp (1955) - Original version cinema",
@@ -1156,8 +1156,9 @@
       "related": [],
       "soon": false,
       "cover": "images/posts/c1/cover1797525068157.jpg",
-      "slug": "lady-and-the-tramp-1955-original-version-cinema",
-      "home": true
+      "slug": "lady-and-the-tramp",
+      "home": true,
+      "extra": []
     },
     {
       "id": "c2",
