@@ -18,8 +18,7 @@ button:hover,.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}button
 :focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 /* Bloques enmarcados con luz dorada en movimiento */
 section{position:relative;width:min(1000px,calc(100% - 2rem));margin:1.6rem auto;padding:2rem;background:#081230d9;border-radius:18px;box-shadow:0 8px 30px #0008}
-section::before,.card::after,figure::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;background:conic-gradient(from var(--a),#5d4a14 0 55%,var(--gold) 76%,#fff6c9 85%,var(--gold) 92%,#5d4a14 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 7s linear infinite}
-.card::after,figure::after{animation-duration:10s}
+section::before,.card::after,figure::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;background:conic-gradient(from var(--a),#5d4a14 0 55%,var(--gold) 76%,#fff6c9 85%,var(--gold) 92%,#5d4a14 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .hero{display:grid;place-items:center;text-align:center;min-height:60vh;background:radial-gradient(circle,#d4af3724 2px,transparent 2.5px) 0 0/22px 22px,linear-gradient(160deg,#050a1c,#0f2a74)}
 .hero h1{margin:0;font:clamp(2.3rem,8vw,5.4rem)/1.05 var(--f1);color:var(--gold2);text-shadow:4px 4px 0 #1b3a8a}
 .hero p{font-size:1.2rem;margin:1rem auto;max-width:34rem}.cta{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
@@ -43,7 +42,7 @@ dialog{border:2px solid var(--gold);border-radius:16px;width:min(92%,480px);padd
 #toast{position:fixed;left:50%;bottom:1.2rem;transform:translate(-50%,150%);background:var(--gold);color:#1a1405;font-weight:800;padding:.6rem 1.2rem;border-radius:999px;transition:transform .25s;z-index:9}#toast.show{transform:translate(-50%,0)}
 footer{text-align:center;padding:1.6rem 1rem;margin-top:2rem;color:var(--mut);border-top:2px solid var(--gold)}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.side{height:auto;position:sticky;z-index:6;border-right:0;border-bottom:2px solid var(--gold);padding:.7rem 1rem}.menu{display:inline-block}.side-body{display:none;max-height:75vh;overflow:auto}body.menu .side-body{display:flex}.chips{flex-direction:row;flex-wrap:wrap}.chips button{width:auto}section{padding:1.2rem}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}section::before,.card::after,figure::after{animation:none}#toast{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#toast{transition:none}}
 .card .cover{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;margin-top:.7rem}
 .card .meta{font-size:.85rem}.card details img{width:100%;border-radius:8px;margin-top:.5rem}.card summary{cursor:pointer;color:var(--gold2);font-weight:800}
 .card .cover{aspect-ratio:var(--cover-ratio,3/2)}.card .btn{align-self:flex-start}.flag a{text-decoration:none;font-size:1.3rem}
@@ -56,6 +55,9 @@ footer{text-align:center;padding:1.6rem 1rem;margin-top:2rem;color:var(--mut);bo
 .fe-mx2{filter:saturate(1.25) contrast(1.05)}
 .fe-mx3::after{background:linear-gradient(135deg,#2f6bff,#8b3dff);mix-blend-mode:color;opacity:.65}.fe-mx3 img{box-shadow:0 0 0 1px #6f58ff}
 .fe-la img{box-shadow:0 0 0 2px #1e5bff}
+/* Burbank (doblaje original, años 30): aspecto de foto antigua — sepia suave, blancos crema y bordes oscurecidos */
+.fe-bb img{filter:sepia(.55) saturate(.85) contrast(.95) brightness(.97);box-shadow:0 0 0 1px #8a6a3a}
+.fe-bb::after{content:"";position:absolute;inset:0;border-radius:2px;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,rgba(70,42,12,.3))}
 
 /* Reproductor: portada con banderas-play en el centro; al tocar una, se reproduce ahí mismo */
 .vp{border:2px solid var(--gold);border-radius:14px;overflow:hidden;background:#05070f;box-shadow:0 6px 22px #000a}
@@ -88,12 +90,3 @@ footer{text-align:center;padding:1.6rem 1rem;margin-top:2rem;color:var(--mut);bo
 
 .vend{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:#000 center/cover no-repeat}.vend::before{content:"";position:absolute;inset:0;background:#000b}.vend .btn{position:relative;font-size:1.1rem;cursor:pointer}
 .vrel{margin-top:2rem}.vrel h3{margin:1.2rem 0 .5rem}
-/* Original Español (Burbank): bandera ligeramente desgastada */
-.fe-bb img{filter:sepia(.4) saturate(.8) contrast(.95) brightness(.97);box-shadow:0 0 0 1px #8a6a3a}
-.fe-bb::after{content:"";position:absolute;inset:0;border-radius:2px;pointer-events:none;background:linear-gradient(112deg,transparent 30%,rgba(255,245,215,.35) 31%,transparent 33%,transparent 68%,rgba(255,245,215,.25) 69%,transparent 70%),radial-gradient(ellipse at center,transparent 55%,rgba(70,42,12,.35))}
-/* Original (México): ocre y desgastado */
-.fe-mx img{filter:sepia(.5) saturate(.8) contrast(.95)}
-.fe-mx::after{background:linear-gradient(68deg,transparent 40%,rgba(255,240,200,.4) 41%,transparent 43%),radial-gradient(ellipse at center,rgba(201,138,43,.35) 45%,rgba(70,42,12,.55));mix-blend-mode:normal;opacity:1}
-/* 2° Redoblaje: azul brillante */
-.fe-mx3::after{background:linear-gradient(135deg,#00b7ff,#1e5bff);mix-blend-mode:color;opacity:.85}
-.fe-mx3 img{filter:brightness(1.2) saturate(1.4);box-shadow:0 0 0 1px #35c3ff,0 0 6px #1e9bff}

@@ -12,7 +12,7 @@ const csv=s=>s.split(',').map(x=>x.trim()).filter(Boolean);
 const isAdm=()=>{try{return sessionStorage.getItem('dr_admin')==='1'}catch(e){return false}};
 const ph=(i,l)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="${COL[i%4]}"/><text x="150" y="160" font-size="20" font-family="sans-serif" text-anchor="middle" fill="#fff">${esc(l)}</text></svg>`);
 async function init(){
-  UI=await load('i18n.json');DB=await load('content.json');if(DB.subs)CONFIG.subs=fixSubs(DB.subs);
+  UI=await load('i18n.json');DB=await load('content.json');if(DB.subs)CONFIG.subs=DB.subs;
   $('#fbLink').href=CONFIG.facebook;$('#igLink').href=CONFIG.instagram;
   $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
   $('#q').oninput=e=>{q=e.target.value.toLowerCase();render()};$('#randBtn').onclick=randFact;
@@ -20,14 +20,14 @@ async function init(){
   $$('.side nav a').forEach(x=>x.onclick=()=>document.body.classList.remove('menu'));$('#menuBtn').onclick=()=>document.body.classList.toggle('menu');
   const E=Object.entries(CONFIG.flags);
   $('#dFlags').innerHTML=E.map(([k,e])=>`<label class="chk"><input type="checkbox" value="${k}">${flagEl(k)} <small>${esc(t('fl_'+k))}</small></label>`).join('');
-  $('#dVids').innerHTML=E.map(([k,e])=>`<input name="v_${k}" placeholder="${esc(t('fl_'+k))} · URL">`).join('');
+  $('#dVids').innerHTML=E.map(([k,e])=>`<input name="v_${k}" placeholder="${e} ${esc(t('fl_'+k))} · URL">`).join('');
   const f=$('#cardForm');f.cat.onchange=e=>fillSub(f,e.target.value,'');f.onsubmit=saveCard;
-  $('#memForm').onsubmit=sendMem;$('#cards').onclick=cardClick;$('#specialCards').onclick=cardClick;$('#movieCards').onclick=cardClick;seo();setLang(lang);
+  $('#memForm').onsubmit=sendMem;$('#cards').onclick=cardClick;$('#specialCards').onclick=cardClick;seo();setLang(lang);
 }
 function setLang(l){lang=l;put('dr_lang',l);document.documentElement.lang=l;
   $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$$('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));
   $$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
-  document.title=l==='es'?'Retro Fans | Clásicos y nostalgia de Disney':'Retro Fans | Retro Disney Classics & Nostalgia';
+  document.title=l==='es'?'Dysney Retro Fans | Clásicos y nostalgia de Disney':'Dysney Retro Fans | Retro Disney Classics & Nostalgia';
   $('#rand').textContent='';render();}
 function chips(el,list,cur,lab,fn){el.innerHTML=['all',...list].map(k=>`<button data-k="${k}" class="${k===cur?'on':''}">${(v=>v&&v.html?v.html:esc(v))(lab(k))}</button>`).join('');$$('button',el).forEach(b=>b.onclick=()=>fn(b.dataset.k))}
 const go=()=>{document.body.classList.remove('menu');$('#classics').scrollIntoView({behavior:'smooth'})};
@@ -37,23 +37,21 @@ function render(){
   const ss=CONFIG.subs[cat]||[];$('#subChips').hidden=!ss.length;
   if(ss.length)chips($('#subChips'),ss.map(s=>s.id),sub,k=>k==='all'?t('s_all'):subName(cat,k,lang),k=>{sub=k;render();go()});
   const hit=c=>!q||[c.title.en,c.title.es,c.desc.en,c.desc.es,c.origin,c.characters,c.year,...(c.tags||[])].join(' ').toLowerCase().includes(q);
-  const list=DB.cards.filter(c=>(flag==='all'||flagsOf(c).includes(flag))&&(cat==='all'?(sub==='all'||c.sub===sub):inSection(c,cat,sub))&&((c.cat!=='specialtv'&&!c.parent)||extraOf(c).some(k=>!k.startsWith('col:')))&&(cat!=='all'||sub!=='all'||c.home===true)&&!c.decade&&hit(c));
+  const list=DB.cards.filter(c=>(flag==='all'||flagsOf(c).includes(flag))&&(cat==='all'||c.cat===cat)&&(sub==='all'||c.sub===sub)&&c.cat!=='specialtv'&&!c.parent&&hit(c));
   $('#cards').innerHTML=list.map(card).join('')||`<p>${esc(t('empty'))}</p>`;
   $('#specialCards').innerHTML=DB.cards.filter(c=>c.cat==='specialtv'&&!c.parent).map(card).join('')||`<p>${esc(t('empty'))}</p>`;
-  drawMovies();
   $('#factList').innerHTML=DB.facts.map(f=>`<li>${esc(tr(f))}</li>`).join('');
-  $('#galleryGrid').innerHTML=DB.gallery.map((g,i)=>`<figure><img loading="lazy" src="${esc(g.src)}" alt="${esc(tr(g.alt))}" onerror="this.onerror=null;this.src=ph(${i},this.alt)"><figcaption>${esc(tr(g.alt))}</figcaption></figure>`).join('');
+  $('#galleryGrid').innerHTML=DB.gallery.map((g,i)=>`<figure><img loading="lazy" decoding="async" src="${esc(g.src)}" alt="${esc(tr(g.alt))}" onerror="this.onerror=null;this.src=ph(${i},this.alt)"><figcaption>${esc(tr(g.alt))}</figcaption></figure>`).join('');
 }
-function drawMovies(){$('#movieCards').innerHTML=DECADES.map(d=>DB.cards.find(c=>c.decade&&c.sub===d.id)).filter(Boolean).map(card).join('')}
 const randFact=()=>{const f=DB.facts[Math.random()*DB.facts.length|0];$('#rand').textContent=f?tr(f):''};
-const lk=c=>c.soon?'':['read','video','collection'].includes(c.kind)?urlOf(c,DB.cards):'';
+const lk=c=>c.soon?'':['read','video','collection'].includes(c.kind)?`ver.html?id=${encodeURIComponent(c.id)}`:'';
 const soonTag=c=>'';
-const cover=c=>{if(!c.cover)return soonTag(c);const im=`<img class="cover" loading="lazy" src="${esc(c.cover)}" alt="${esc(tr(c.title))}">`;return `<div class="cwrap">${lk(c)?`<a href="${lk(c)}">${im}</a>`:im}${soonTag(c)}</div>`};
+const cover=c=>{if(!c.cover)return soonTag(c);const im=`<img class="cover" loading="lazy" decoding="async" src="${esc(c.cover)}" alt="${esc(tr(c.title))}">`;return `<div class="cwrap">${lk(c)?`<a href="${lk(c)}">${im}</a>`:im}${soonTag(c)}</div>`};
 const goBtn=c=>lk(c)?`<a class="btn" href="${lk(c)}">${esc(t('view'))}</a>`:'';
-const flagsHTML=c=>{const ks=flagsOf(c);return ks.length?`<span class="flag">${ks.map(k=>c.kind==='video'&&lk(c)?`<a href="${lk(c)}${lk(c).includes('?')?'&':'?'}f=${k}" title="${esc(t('fl_'+k))}">${flagEl(k)}</a>`:`<span title="${esc(t('fl_'+k))}">${flagEl(k)}</span>`).join(' ')}</span>`:''};
+const flagsHTML=c=>{const ks=flagsOf(c);return ks.length?`<span class="flag">${ks.map(k=>c.kind==='video'&&lk(c)?`<a href="${lk(c)}&f=${k}" title="${esc(t('fl_'+k))}">${flagEl(k)}</a>`:`<span title="${esc(t('fl_'+k))}">${flagEl(k)}</span>`).join(' ')}</span>`:''};
 const extra=c=>{const m=[c.year,c.sub?subName(c.cat,c.sub,lang):'',c.origin,c.characters,(c.tags||[]).join(', ')].filter(Boolean).join(' · ');return m?`<p class="meta">${esc(m)}</p>`:''};
 function seo(){const k=[...new Set(DB.cards.flatMap(c=>c.hashtags||[]))].join(', ');let m=$('meta[name=keywords]');if(!m){m=document.createElement('meta');m.name='keywords';document.head.appendChild(m)}m.content=k}
-function card(c){const id=esc(c.id),url=encodeURIComponent(location.href.split('#')[0].split('?')[0]+'#'+c.id),tx=encodeURIComponent(tr(c.title)+' | Retro Fans');
+function card(c){const id=esc(c.id),url=encodeURIComponent(location.href.split('#')[0].split('?')[0]+'#'+c.id),tx=encodeURIComponent(tr(c.title)+' | Dysney Retro Fans');
   return `<article class="card${c.soon?' is-soon':''}" id="${id}" data-kind="${esc(c.kind||'')}" data-cat="${esc(c.cat)}" data-catl="${esc(t('c_'+c.cat))}">${cover(c)}<div class="body">${flagsHTML(c)}<h3>${esc(tr(c.title))}</h3>
   ${goBtn(c)}
   <div class="row admin-only"><button data-up="${id}">↑</button><button data-down="${id}">↓</button><button data-edit="${id}">${esc(t('edit'))}</button><button data-del="${id}">${esc(armed===c.id?t('sure'):t('del'))}</button><a class="btn" href="admin.html?edit=${id}">${esc(t('imgs'))}</a></div></div></article>`}
