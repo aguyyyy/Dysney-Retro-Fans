@@ -4,6 +4,9 @@ const SB='sandbox="allow-scripts allow-same-origin allow-presentation"'; /* sin 
 const VPC={};let VPT=k=>k;
 function vfail(v){const u=v.getAttribute('src')||'',p=v.parentNode;
   p.innerHTML=`<iframe src="${esc(u)}" ${AL} allowfullscreen title="video"></iframe><p class="vfail">${esc(VPT('fail'))} <a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(VPT('openorig'))}</a></p>`}
+/* Facebook: limpia el enlace, arma el reproductor y resuelve enlaces cortos (share/v, fb.watch) con el Worker */
+const fbClean=u=>{try{const x=new URL(u.replace(/^(https?:\/\/)(?:m|mbasic|web|touch)\.facebook\.com/i,'$1www.facebook.com'));if(/facebook\.com$/i.test(x.hostname)&&!/^www\./i.test(x.hostname))x.hostname='www.facebook.com';const keep=/^\/watch/.test(x.pathname)?['v']:(/video\.php$/.test(x.pathname)?['v','id']:[]);[...x.searchParams.keys()].forEach(k=>{if(!keep.includes(k))x.searchParams.delete(k)});x.hash='';return x.href}catch(e){return u}};
+const fbPlug=(h,auto)=>`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(h)}&show_text=false&width=1280${auto?'&autoplay=true':''}`;
 function embedURL(u,auto){u=unwrap(u);let m;
   if(m=/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/.exec(u))return`<iframe src="https://www.youtube-nocookie.com/embed/${m[1]}?rel=0&modestbranding=1&enablejsapi=1${/^https?:/.test(location.origin)?'&origin='+encodeURIComponent(location.origin):''}${auto?'&autoplay=1':''}" ${AL} ${SB} allowfullscreen title="video"></iframe>`;
   if(m=/vimeo\.com\/(?:video\/|channels\/[\w-]+\/|groups\/[\w-]+\/videos\/)?(\d+)(?:\/([\da-f]{8,}))?/i.exec(u)){const h=m[2]||(/[?&]h=([\da-f]+)/i.exec(u)||[])[1];return`<iframe src="https://player.vimeo.com/video/${m[1]}?${h?'h='+h+'&':''}dnt=1${auto?'&autoplay=1':''}" ${AL} allowfullscreen title="video"></iframe>`}
@@ -18,7 +21,9 @@ function embedURL(u,auto){u=unwrap(u);let m;
   if(m=/archive\.org\/(?:details|embed)\/([^\/?#]+)/.exec(u))return`<iframe src="https://archive.org/embed/${m[1]}" ${AL} allowfullscreen title="video"></iframe>`;
   if(m=/streamable\.com\/(?:e\/)?(\w+)/.exec(u))return`<iframe src="https://streamable.com/e/${m[1]}" ${AL} allowfullscreen title="video"></iframe>`;
   if(/facebook\.com\/plugins\/(?:video|post)\.php/i.test(u)){try{const x=new URL(u);x.searchParams.delete('height');x.searchParams.set('width','1280');if(auto)x.searchParams.set('autoplay','true');u=x.href}catch(e){}return`<iframe src="${esc(u)}" ${AL} allowfullscreen title="video"></iframe>`}
-  if(/^https?:\/\/(?:[\w-]+\.)?(?:facebook\.com|fb\.watch|fb\.com)\//i.test(u))return`<iframe src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(u.replace(/^https?:\/\/(?:m|mbasic|web)\.facebook\.com/i,'https://www.facebook.com'))}&show_text=false&width=1280${auto?'&autoplay=true':''}" ${AL} allowfullscreen title="video"></iframe>`;
+  if(/^https?:\/\/(?:[\w-]+\.)?(?:facebook\.com|fb\.watch|fb\.com)\//i.test(u)){const c=fbClean(u);
+    if(/facebook\.com\/share\/|fb\.watch\//i.test(c))return`<iframe data-fbres="${esc(c)}" data-auto="${auto?1:0}" src="about:blank" ${AL} allowfullscreen title="video"></iframe>`;
+    return`<iframe src="${fbPlug(c,auto)}" ${AL} allowfullscreen title="video"></iframe>`}
   if(/^https?:\/\/[^?#]*\/(?:embed|embeds|player|iframe|e)(?:\/|\.php|\.html|$)/i.test(u.split('?')[0])&&!/\.(?:mp4|webm|ogv|m3u8|mov|mkv)$/i.test(u.split('?')[0]))return`<iframe src="${esc(u)}" ${AL} allowfullscreen title="video"></iframe>`;
   if(/dropbox\.com\//i.test(u))u=u.replace(/[?&]dl=0/,'').replace(/(\?|&)raw=1/,'')+(u.includes('?')?'&':'?')+'raw=1';
   return`<video src="${esc(u)}" controls playsinline ${auto?'autoplay':''} onerror="vfail(this)"></video>`}
@@ -36,3 +41,8 @@ window.addEventListener('message',e=>{if(!/^https:\/\/www\.youtube(?:-nocookie)?
   const f=[...document.querySelectorAll('iframe')].find(x=>x.contentWindow===e.source),m=f&&f.closest('.vmedia');if(!m||m.querySelector('.vend'))return;
   const w=f.closest('[data-vp]'),c=w&&VPC[w.dataset.vp],o=document.createElement('div');o.className='vend';if(c&&c.cover)o.style.backgroundImage=`url("${String(c.cover).replace(/"/g,'%22')}")`;
   o.innerHTML=`<button type="button" class="btn">↻ ${esc(VPT('replay'))}</button>`;o.querySelector('button').onclick=()=>{o.remove();let u=f.src;if(!/autoplay=1/.test(u))u+='&autoplay=1';f.src=u};m.appendChild(o)});
+
+/* Facebook: completa los reproductores que esperan el enlace real del video */
+const fbFix=async f=>{const u=f.dataset.fbres;if(!u)return;delete f.dataset.fbres;let h=u;try{const r=await fetch('/api/fbresolve?u='+encodeURIComponent(u));if(r.ok){const j=await r.json();if(j&&j.url)h=j.url}}catch(e){}f.src=fbPlug(h,f.dataset.auto==='1')};
+const fbScan=()=>document.querySelectorAll('iframe[data-fbres]').forEach(fbFix);
+new MutationObserver(m=>{if(m.some(x=>x.addedNodes.length))fbScan()}).observe(document.body,{childList:true,subtree:true});fbScan();
