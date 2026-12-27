@@ -2,7 +2,7 @@
   "cards": [
     {
       "id": "p1798390308156",
-      "cover": "images/posts/p1798390308156/cover1798392418621.jpg",
+      "cover": "images/posts/p1798390308156/cover1798394128271.jpg",
       "pages": [],
       "kind": "video",
       "cat": "movies",
@@ -16,8 +16,8 @@
         "es": "Dumbo (1941"
       },
       "desc": {
-        "en": "",
-        "es": ""
+        "en": "Dumbo (1941) is the fourth animated feature film produced by Walt Disney Productions, directed by Ben Sharpsteen, with a running time of 64 minutes.\n. The story follows Jumbo Jr., a little circus elephant nicknamed Dumbo because of his enormous ears. After being separated from his mother due to the constant ridicule he faces, he finds a loyal friend in Timothy the mouse, who helps him regain his confidence. With the help of a group of crows, Dumbo discovers that he can fly and eventually becomes the circus's biggest star.\nAmong the film's most iconic moments are the lullaby Baby Mine and the surreal sequence featuring the Pink Elephants.\n-\nThe original Spanish-language dub was produced in Argentina in 1941, while the redub was recorded in Mexico in 1969. Both versions were translated and adapted by Edmundo Santos.\n-\nTo learn more about Dumbo's origins, its earlier appearances, and the film's development, click on \"Video Source\" to access Merino Toons' research.",
+        "es": "Dumbo (1941) es el cuarto largometraje animado de Walt Disney Productions, dirigido por Ben Sharpsteen y con una duración de 64 minutos.\n. La historia sigue a Jumbo Jr., un pequeño elefante de circo apodado Dumbo por sus enormes orejas. Separado de su madre tras sufrir constantes burlas, encuentra en el ratón Timoteo a un fiel amigo que lo ayuda a recuperar la confianza. Con la colaboración de unos cuervos, descubre que puede volar y termina convirtiéndose en la gran estrella del circo.\nEntre sus momentos más emblemáticos destacan la canción de cuna Baby Mine y la surrealista secuencia de los elefantes rosas.\n-\nEl doblaje original en español se realizó en Argentina en 1941, mientras que el redoblaje se efectuó en México en 1969. Ambos fueron traducidos y adaptados por Edmundo Santos.\n-\nPara conocer más sobre los orígenes de Dumbo, sus apariciones previas y el desarrollo de la película, haz clic en «Fuente del video» para acceder a la investigación de Merino Toons."
       },
       "origin": "",
       "characters": "",
@@ -26,13 +26,18 @@
       "theme": "",
       "tags": [],
       "hashtags": [],
-      "link": "https://www.facebook.com/dysney.retro",
+      "link": "https://www.facebook.com/share/p/1GMBuGjNyL/",
       "videos": {
         "us": "https://vimeo.com/547604778",
         "mx2": "https://ok.ru/video/10053656054510"
       },
       "soon": false,
-      "gallery": [],
+      "gallery": [
+        "images/posts/p1798390308156/g1798394128271_001.jpg",
+        "images/posts/p1798390308156/g1798394128271_002.jpg",
+        "images/posts/p1798390308156/g1798394128271_003.jpg",
+        "images/posts/p1798390308156/g1798394128271_004.jpg"
+      ],
       "blocks": [
         {
           "label": {
@@ -51,8 +56,8 @@
             "ar": "https://www.youtube.com/watch?v=3QTwViUIM7o"
           },
           "desc": {
-            "es": "",
-            "en": ""
+            "es": "- En los doblajes argentino (1941) y mexicano (1969), la canción «El Desfile de los Elefantes Rosas» incluye una mención al diablo, incorporada por Edmundo Santos durante su adaptación. Sin embargo, esta referencia no existe en la versión original en inglés, por lo que se trata de una modificación creativa del adaptador. \nEn el contexto de la canción, la frase sugiere que emborracharse puede ser incluso peor que enfrentarse al diablo. Además, cabe recordar que, en aquella época, Disney no tenía la política actual de evitar las referencias religiosas en sus doblajes.",
+            "en": "- In the Argentine (1941) and Mexican (1969) dubs, the song “Pink Elephants on Parade” includes a reference to the devil, added by Edmundo Santos during his adaptation. However, this reference does not appear in the original English version, making it a creative modification by the adapter.\n\n  In the context of the song, the line suggests that getting drunk can be even worse than facing the devil. It is also worth noting that, at the time, Disney did not yet have its current policy of avoiding religious references in its dubbing adaptations."
           },
           "gallery": []
         }
