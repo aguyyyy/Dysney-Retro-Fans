@@ -2,7 +2,7 @@
   "cards": [
     {
       "id": "p1798390308156",
-      "cover": "images/posts/p1798390308156/cover1798390308156.jpg",
+      "cover": "images/posts/p1798390308156/cover1798392418621.jpg",
       "pages": [],
       "kind": "video",
       "cat": "movies",
@@ -26,9 +26,9 @@
       "theme": "",
       "tags": [],
       "hashtags": [],
-      "link": "",
+      "link": "https://www.facebook.com/dysney.retro",
       "videos": {
-        "us": "https://www.cda.pl/video/2558298730",
+        "us": "https://vimeo.com/547604778",
         "mx2": "https://ok.ru/video/10053656054510"
       },
       "soon": false,
