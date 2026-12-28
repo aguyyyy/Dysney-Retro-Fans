@@ -37,7 +37,4 @@ const slugOf=(c,all)=>{if(c.slug)return c.slug;const s=slugify(c.title&&(c.title
 /* --- Direcciones con nombre: /lady-and-the-tramp en vez de ver.html?id=... (en github.io o abriendo el archivo se usa ver.html?id=) --- */
 const NAMED=/^https?:$/.test(location.protocol)&&!/github\.io$/.test(location.hostname);
 const hrefOf=(c,f)=>{const ok=NAMED&&c.slug&&/^[a-z0-9-]+$/.test(c.slug)&&!RESERVED.includes(c.slug),b=ok?'/'+c.slug:'ver.html?id='+encodeURIComponent(c.id);return f?b+(b.includes('?')?'&':'?')+'f='+encodeURIComponent(f):b};
-/* Colecciones extra de una entrada (c.extra): 'col:ID' = dentro de otra colección, 'movies:60s' = otra subcategoría. Faltaba y dejaba en blanco todas las colecciones */
-const extraOf=c=>Array.isArray(c&&c.extra)?c.extra:[];
-/* Con nombre (/lady-and-the-tramp) solo donde hay worker (Cloudflare); en github.io se usa ver.html?id= */
-const urlOf=(c,all)=>{const s=slugOf(c,all);return NAMED&&s?'/'+s:'ver.html?id='+encodeURIComponent(c.id)};
+const urlOf=(c,all)=>slugOf(c,all)||'ver.html?id='+encodeURIComponent(c.id);
