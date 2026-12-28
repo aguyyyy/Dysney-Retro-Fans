@@ -17,12 +17,14 @@ function show(){
   const box=document.createElement('div');box.id='adslot';box.setAttribute('role','complementary');box.setAttribute('aria-label','Publicidad');
   box.innerHTML='<div class="adtop"><span>Publicidad</span><button type="button" aria-label="Cerrar publicidad">✕</button></div>';
   const f=document.createElement('iframe');f.width=a.w;f.height=a.h;f.title='Publicidad';f.scrolling='no';f.referrerPolicy='strict-origin-when-cross-origin';
+  /* Aislado: sin allow-same-origin el anuncio no comparte hilo ni datos con tu web (antes podía congelarla y leer el token del admin) */
+  f.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');f.loading='lazy';
   f.srcdoc='<!doctype html><html><body style="margin:0;background:transparent"><script>atOptions={"key":"'+a.key+'","format":"iframe","height":'+a.h+',"width":'+a.w+',"params":{}};<\/script><script data-cfasync="false" src="'+a.src+'"><\/script></body></html>';
   box.appendChild(f);
   box.querySelector('button').onclick=()=>{box.remove();try{sessionStorage.setItem(KEY,'1')}catch(e){}};
   document.body.appendChild(box);
 }
 /* Se carga cuando la página ya terminó de abrir, para no frenar nada */
-const go=()=>setTimeout(show,1500);
+const go=()=>setTimeout(()=>('requestIdleCallback' in window?requestIdleCallback(show,{timeout:4000}):show()),2500);
 if(document.readyState==='complete')go();else addEventListener('load',go);
 })();
