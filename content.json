@@ -9,7 +9,8 @@
       "sub": "movies-50s",
       "flags": [
         "us",
-        "mx"
+        "mx",
+        "ar"
       ],
       "title": {
         "en": "Alice in the Wonderland (1951) MOVIE",
@@ -29,7 +30,8 @@
       "link": "",
       "videos": {
         "us": "https://ok.ru/video/6757844388354",
-        "mx": "https://ok.ru/video/16451792145070"
+        "mx": "https://ok.ru/video/16451792145070",
+        "ar": "https://ok.ru/video/16360834468387"
       },
       "soon": false,
       "gallery": [],
