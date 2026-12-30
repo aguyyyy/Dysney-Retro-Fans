@@ -1310,7 +1310,8 @@
       "kind": "video",
       "flags": [
         "us",
-        "mx"
+        "mx",
+        "mx2"
       ],
       "origin": "USA",
       "characters": "",
@@ -1321,13 +1322,14 @@
       "hashtags": [],
       "videos": {
         "us": "https://vimeo.com/925191021",
-        "mx": "https://archive.org/details/la-dama-y-el-vagabundo-doblaje-1955"
+        "mx": "https://archive.org/details/la-dama-y-el-vagabundo-doblaje-1955",
+        "mx2": "https://vkvideo.ru/video422198122_456249571"
       },
       "gallery": [],
       "blocks": [
         {
           "label": {
-            "es": "Lady and the Tramp (1955) - TV/VHS version",
+            "es": "La Dama y el Vagabundo (1955) - TV/VHS version",
             "en": "Lady and the Tramp (1955) - TV/VHS version"
           },
           "cover": "",
