@@ -5,10 +5,10 @@
 <meta property="og:title" content="Retro Fans"><meta property="og:description" content="Clásicos, curiosidades y nostalgia en inglés y español">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Nunito:wght@400;700;800&family=Cinzel:wght@500;700&family=Orbitron:wght@900&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="base.css?v=4"><link rel="stylesheet" href="cortos.css"><link rel="stylesheet" href="theme-anime.css?v=9"><style>#movieCards{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}#movieCards .cover{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}#movieCards .body{padding:8px}#movieCards h3{font-size:.85rem;margin:4px 0}@media(max-width:700px){#movieCards{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head>
+<link rel="stylesheet" href="base.css?v=4"><link rel="stylesheet" href="cortos.css"><link rel="stylesheet" href="theme-anime.css?v=9"><style>#movieCards,#shDecCards,#shChrCards{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}#movieCards .cover,#shDecCards .cover,#shChrCards .cover{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}#movieCards .body,#shDecCards .body,#shChrCards .body{padding:8px}#movieCards h3,#shDecCards h3,#shChrCards h3{font-size:.85rem;margin:4px 0}@media(max-width:700px){#movieCards,#shDecCards,#shChrCards{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head>
 <body><div class="layout"><aside class="side"><div class="side-top"><a class="logo" href="#top">DRF</a><button id="menuBtn" class="menu" aria-label="Menu">☰</button></div>
 <div class="side-body"><div class="tools"><button data-lang="en">EN</button><button data-lang="es">ES</button></div>
-<h4 data-i="side_nav"></h4><nav><a href="#classics" data-i="nav_classics"></a><a href="#movies" data-i="nav_movies"></a><a href="#special" data-i="nav_special"></a><a href="#facts" data-i="nav_facts"></a><a href="#gallery" data-i="nav_gallery"></a><a href="#community" data-i="nav_community"></a><a href="#soon" data-i="nav_soon"></a></nav>
+<h4 data-i="side_nav"></h4><nav><a href="#classics" data-i="nav_classics"></a><a href="#movies" data-i="nav_movies"></a><a href="#shortsdec" data-i="nav_shortsdec"></a><a href="#shortschar" data-i="nav_shortschar"></a><a href="#special" data-i="nav_special"></a><a href="#facts" data-i="nav_facts"></a><a href="#gallery" data-i="nav_gallery"></a><a href="#community" data-i="nav_community"></a><a href="#soon" data-i="nav_soon"></a></nav>
 <h4 data-i="side_cats"></h4><div class="chips" id="catChips"></div><div class="chips" id="subChips" hidden></div>
 <h4 data-i="side_flags"></h4><div class="chips" id="flagChips"></div></div></aside>
 <div class="content"><main id="top">
@@ -17,6 +17,8 @@
 <div class="adminbar" hidden><span data-i="editHint"></span></div>
 <section id="classics"><h2 data-i="nav_classics"></h2><input type="search" id="q" data-ip="search"><div id="cards" class="grid"></div></section>
 <section id="movies"><h2 data-i="nav_movies"></h2><div id="movieCards" class="grid"></div></section>
+<section id="shortsdec" hidden><h2 data-i="nav_shortsdec"></h2><div id="shDecCards" class="grid"></div></section>
+<section id="shortschar" hidden><h2 data-i="nav_shortschar"></h2><div id="shChrCards" class="grid"></div></section>
 <section id="special"><h2 data-i="nav_special"></h2><p data-i="special_p"></p><div id="specialCards" class="grid"></div></section>
 <section id="facts"><h2 data-i="nav_facts"></h2><ul id="factList" class="facts"></ul></section>
 <section id="gallery"><h2 data-i="nav_gallery"></h2><div id="galleryGrid" class="grid small"></div></section>
@@ -34,4 +36,4 @@
 <div id="dVids"></div>
 <div class="row"><button value="ok" data-i="save"></button><button value="x" formnovalidate data-i="cancel"></button></div></form></dialog>
 <div id="toast" role="status"></div>
-<script src="config.js?v=15"></script><script src="subs.js?v=9"></script><script src="gh.js"></script><script src="app.js?v=14"></script><script src="snow.js?v=4" defer></script></body></html>
+<script src="config.js?v=16"></script><script src="subs.js?v=10"></script><script src="gh.js"></script><script src="app.js?v=15"></script><script src="snow.js?v=4" defer></script></body></html>

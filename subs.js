@@ -6,6 +6,6 @@ CONFIG.subs={
   series:[{id:"animated",en:"Animated series",es:"Series animadas"},{id:"live",en:"Live action",es:"Acción real"},{id:"other",en:"Other",es:"Otras"}],
   songs:[{id:"movies",en:"From movies",es:"De películas"},{id:"parks",en:"Theme parks",es:"Parques temáticos"},{id:"other",en:"Other",es:"Otras"}],
   characters:[{id:"mickey",en:"Mickey and friends",es:"Mickey y amigos"},{id:"princesses",en:"Princesses",es:"Princesas"},{id:"villains",en:"Villains",es:"Villanos"},{id:"other",en:"Other",es:"Otros"}],
-  shorts:[{id:"mickey",en:"Mickey",es:"Mickey"},{id:"silly",en:"Silly Symphonies",es:"Silly Symphonies"},{id:"educational",en:"Educational",es:"Educativos"},{id:"other",en:"Other",es:"Otros"}]
+  shorts:[{id:"mickey",en:"Mickey",es:"Mickey"},{id:"donald",en:"Donald",es:"Donald"},{id:"goofy",en:"Goofy",es:"Goofy"},{id:"pluto",en:"Pluto",es:"Pluto"},{id:"chipdale",en:"Chip 'n' Dale",es:"Chip y Dale"},{id:"silly",en:"Silly Symphonies",es:"Silly Symphonies"},{id:"other",en:"Other characters",es:"Otros personajes"}]
 };
 CONFIG.subs.movies=DECADES;

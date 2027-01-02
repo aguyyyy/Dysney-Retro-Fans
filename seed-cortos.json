@@ -1,0 +1,61 @@
+{
+  "chars": [
+    {
+      "id": "mickey",
+      "en": "Mickey",
+      "es": "Mickey",
+      "tEn": "Mickey Shorts",
+      "tEs": "Cortos de Mickey"
+    },
+    {
+      "id": "donald",
+      "en": "Donald",
+      "es": "Donald",
+      "tEn": "Donald Shorts",
+      "tEs": "Cortos de Donald"
+    },
+    {
+      "id": "goofy",
+      "en": "Goofy",
+      "es": "Goofy",
+      "tEn": "Goofy Shorts",
+      "tEs": "Cortos de Goofy"
+    },
+    {
+      "id": "pluto",
+      "en": "Pluto",
+      "es": "Pluto",
+      "tEn": "Pluto Shorts",
+      "tEs": "Cortos de Pluto"
+    },
+    {
+      "id": "chipdale",
+      "en": "Chip 'n' Dale",
+      "es": "Chip y Dale",
+      "tEn": "Chip 'n' Dale Shorts",
+      "tEs": "Cortos de Chip y Dale"
+    },
+    {
+      "id": "silly",
+      "en": "Silly Symphonies",
+      "es": "Silly Symphonies",
+      "tEn": "Silly Symphonies",
+      "tEs": "Silly Symphonies"
+    },
+    {
+      "id": "other",
+      "en": "Other characters",
+      "es": "Otros personajes",
+      "tEn": "Other Shorts",
+      "tEs": "Cortos de otros personajes"
+    }
+  ],
+  "migrate": {
+    "c8": [
+      "donald"
+    ],
+    "p1797451694340": [
+      "silly"
+    ]
+  }
+}

@@ -33,6 +33,7 @@
 <div class="two"><div><label>Año o época (ej. 1937 o años 90)</label><input name="year"></div>
 <div><label>Obra de origen (película, serie o corto donde aparece)</label><input name="origin"></div></div>
 <label>Personajes (separados por comas)</label><input name="characters" placeholder="Mickey, Minnie">
+<div id="shBox" hidden><label>Cortometrajes · ¿En qué personajes aparece? Marcá todos: se publica en cada uno y, según el año, también en su década.</label><div id="shChars" class="row" style="flex-wrap:wrap;gap:6px 16px"></div><p class="hint" id="shDec"></p></div>
 <label>Etiquetas visibles (separadas por comas)</label><input name="tags" placeholder="Clásico, Navidad, Música">
 <label>Hashtags (solo SEO / Google; NO se muestran al público)</label><input name="hashtags" placeholder="#disneyretro #cartoonclasico">
 <label>Fuente del video: enlace de donde lo sacaste (opcional; aparece como botón dentro del contenido)</label><input name="link" placeholder="https://...">
@@ -57,6 +58,9 @@
 <section><h2>2c · Crear la estructura SPECIAL TV</h2>
 <p class="hint">Un clic crea las portadas: Valentine TV, Halloween, Disney Christmas Parade y sus 5 décadas (80s, 90s, 2000s, 2010s, 2020s), cada una con su decoración. No borra nada de lo que ya tenés; si ya existen, no las duplica. Después podés cambiarles la portada, el nombre y el orden. Para publicar un video dentro de una década, usá «Dentro de» en el formulario de arriba.</p>
 <p><button type="button" id="seedBtn">Crear estructura SPECIAL TV</button></p><p id="seedMsg" aria-live="polite"></p></section>
+<section><h2>2c · Crear la estructura CORTOMETRAJES</h2>
+<p class="hint">Un clic crea las dos secciones de la web: <b>Cortos por década</b> (20s a 80s) y <b>Cortos por personaje</b> (Mickey, Donald, Goofy, Pluto, Chip y Dale, Silly Symphonies y Otros), con una portada provisoria cada una. No borra nada y no duplica si ya existen; también acomoda los cortos que ya tenías. Si después agregás un personaje en «2b · Editar subcategorías» (categoría Cortometrajes), volvé a apretar este botón y se crea su portada. Las portadas se cambian después con «Editar». Para publicar un corto: categoría <b>Cortometrajes</b>, tipo <b>Video</b>, año, y marcá los personajes.</p>
+<p><button type="button" id="seedShBtn">Crear estructura CORTOMETRAJES</button></p><p id="seedShMsg" aria-live="polite"></p></section>
 <section id="gmSec"><h2>2d · Galería de la página principal</h2>
 <p class="hint">Es la sección <b>Galería</b> del inicio. Acá subís fotos nuevas, reemplazás una, cambiás el orden, editás los pies de foto o quitás fotos. Se guarda en <b>content.json</b> y las fotos en <b>images/gallery/</b> (necesitás la conexión del paso 1). Las fotos se muestran en cuadrado, centradas.</p>
 <p><button type="button" id="gmLoad">Cargar galería</button></p><div id="gmList"></div>
@@ -65,4 +69,4 @@
 <p><button type="button" id="gmAdd">Subir fotos a la galería</button></p><p id="gmMsg" aria-live="polite"></p></section>
 <section><h2>3 · Entradas publicadas</h2><p id="listMsg" aria-live="polite"></p><p class="hint">Editá, reordená o borrá. Borrar quita la entrada del sitio pero deja las imágenes en el repositorio.</p>
 <label>Filtrar por categoría</label><select id="fCat"></select><div id="list"></div></section>
-</main><script src="config.js?v=15"></script><script src="subs.js?v=9"></script><script src="gh.js"></script><script src="admin.js?v=9"></script><script src="admin-gallery.js"></script></body></html>
+</main><script src="config.js?v=16"></script><script src="subs.js?v=10"></script><script src="gh.js"></script><script src="admin.js?v=10"></script><script src="admin-gallery.js"></script></body></html>

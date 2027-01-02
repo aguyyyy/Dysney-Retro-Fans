@@ -24,11 +24,11 @@ async function init(){
   if(G.owner===CONFIG.adminUser||G.token===CONFIG.adminPass)GH.save({owner:location.hostname.endsWith('github.io')?location.hostname.split('.')[0]:'',token:''});
   const g=$('#ghForm');['owner','repo','branch','token'].forEach(k=>g[k].value=G[k]||'');
   g.onsubmit=connect;$('#ghClear').onclick=()=>{GH.save({token:''});g.token.value='';say('#ghMsg','Token borrado de este dispositivo.',1);list()};
-  f.onsubmit=pub;f.kind.onchange=kindUI;f.cat.onchange=fillSub;f.sub.onchange=man;
+  f.onsubmit=pub;f.kind.onchange=()=>{kindUI();shUI()};f.cat.onchange=()=>{fillSub();shUI()};f.year.addEventListener('input',()=>shUI());f.title_en.addEventListener('input',()=>shUI());f.sub.onchange=man;
   $('#manageBtn').onclick=()=>{if(!f.sub.value)return say('#pubMsg','Elegí primero una subcategoría en la lista de arriba.');setCtx({cat:f.cat.value,sub:f.sub.value})};$('#ctxOff').onclick=()=>setCtx(null);$('#editOff').onclick=cancelEdit;
   $('#addBlock').onclick=()=>{addBlock();renum()};$('#exGal').onclick=e=>arrClick(e,exGal,drawGal);$('#blocks').onclick=blocksClick;$('#blocks').onchange=e=>{const c=e.target.closest('[data-c]');if(c)$(`[data-bv="${c.dataset.c}"]`,c.closest('.blk')).hidden=!c.checked};
   $('#fCat').onchange=draw;$('#list').onclick=listClick;$('#exPages').onclick=pagesClick;
-  fillSub();kindUI();sInit();F().parent.onchange=applyParent;if(P.get('cat')&&P.get('sub'))setCtx({cat:P.get('cat'),sub:P.get('sub')});
+  fillSub();kindUI();shUI();sInit();F().parent.onchange=applyParent;if(P.get('cat')&&P.get('sub'))setCtx({cat:P.get('cat'),sub:P.get('sub')});
   await list();if(P.get('edit'))loadEdit(P.get('edit'));
 }
 function setCtx(c){ctx=c;const f=F();$('#ctxBar').hidden=!c;f.cat.disabled=f.sub.disabled=false;
@@ -38,13 +38,14 @@ function setCtx(c){ctx=c;const f=F();$('#ctxBar').hidden=!c;f.cat.disabled=f.sub
 async function connect(e){e.preventDefault();const g=e.target;
   if(g.token.value.trim()===CONFIG.adminPass||g.owner.value.trim()===CONFIG.adminUser)return say('#ghMsg','El navegador autocompletó tu usuario o clave de ADMIN en estos campos. Acá va tu usuario real de GitHub y el token de GitHub.');GH.save({owner:g.owner.value.trim(),repo:g.repo.value.trim(),branch:g.branch.value.trim()||'main',token:g.token.value.replace(/[\s"']/g,'')});
   try{await GH.readDB();say('#ghMsg',`Conectado a ${G.owner}/${G.repo} ✔`,1);list()}catch(x){say('#ghMsg','No se pudo conectar: '+x.message)}}
-function resetForm(){const f=F(),k=[f.kind.value,f.cat.value,f.sub.value];f.reset();f.kind.value=k[0];f.cat.value=k[1];fillSub();f.sub.value=k[2];exPages=[];drawPages();exGal=[];drawGal();$('#blocks').innerHTML='';kindUI()}
+function resetForm(){const f=F(),k=[f.kind.value,f.cat.value,f.sub.value];f.reset();f.kind.value=k[0];f.cat.value=k[1];fillSub();f.sub.value=k[2];exPages=[];drawPages();exGal=[];drawGal();$('#blocks').innerHTML='';kindUI();$('#shChars').innerHTML='';shUI()}
 async function pub(e){e.preventDefault();const f=e.target,b=$('#saveBtn');
   if(!GH.ready())return say('#pubMsg','Primero guardá la conexión con GitHub (paso 1).');
   const kind=f.kind.value,fl=fchecked(),vids={};
   if(kind==='video'){if(!fl.length)return say('#pubMsg','Marcá al menos una bandera y pegá su URL.');fl.forEach(k=>{const v=unwrap($(`[data-v=${k}]`).value);if(v)vids[k]=v});const miss=fl.find(k=>!vids[k]);if(miss)return say('#pubMsg','Falta la URL de la bandera: '+(UI.es['fl_'+miss]||miss));if(Object.values(vids).some(v=>!/^https?:\/\//i.test(v)))return say('#pubMsg','Las URLs deben empezar con http:// o https://')}
   if(f.cat.value==='specialtv'&&kind!=='collection'&&!f.parent.value)return say('#pubMsg','En SPECIAL TV el contenido va dentro de una portada: elegí en «Dentro de» la década o sección (ej. Disney Christmas Parade › Parade · 90s).');
   if(kind==='collection'&&!f.sub.value&&!f.parent.value&&f.cat.value!=='specialtv')return say('#pubMsg','Elegí la subcategoría a la que lleva esta portada.');
+  if(f.cat.value==='shorts'&&kind!=='collection'&&!$$('#shChars input:checked').length)return say('#pubMsg','Cortometrajes: marcá al menos un personaje (o «Otros personajes»).');
   const pg=[...f.pages.files].sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));
   if(kind==='read'&&!pg.length&&!exPages.length)return say('#pubMsg','Elegí al menos una imagen del contenido.');
   const bl=kind==='video'?$$('#blocks .blk').map(readBlock):[];
@@ -55,6 +56,7 @@ async function pub(e){e.preventDefault();const f=e.target,b=$('#saveBtn');
   try{const id=editing||'p'+Date.now(),dir='images/posts/'+id+'/',t=f.title_en.value.trim(),st=Date.now();
     const patch={kind,cat:f.cat.value,sub:f.sub.value,flags:kind==='video'?Object.keys(vids):fl,title:{en:t,es:f.title_es.value.trim()||t},desc:{en:f.desc_en.value.trim(),es:f.desc_es.value.trim()||f.desc_en.value.trim()},
       origin:f.origin.value.trim(),characters:f.characters.value.trim(),year:f.year.value.trim(),parent:f.parent.value,theme:kind==='collection'?f.theme.value:'',tags:csv(f.tags.value),hashtags:hs(f.hashtags.value),link:f.link.value.trim(),videos:vids,soon:!!(f.soon&&f.soon.checked)};
+    if(f.cat.value==='shorts'&&kind!=='collection'){patch.chars=$$('#shChars input:checked').map(i=>i.value);patch.sub=patch.chars[0]||''}
     if(f.cover.files[0]){say('#pubMsg','Subiendo portada...',1);patch.cover=dir+'cover'+st+'.jpg';await GH.put(patch.cover,await GH.shrink(f.cover.files[0],900),'Portada: '+t);await wait(700)}
     if(kind==='read'){const np=[];for(let i=0;i<pg.length;i++){say('#pubMsg',`Subiendo imagen ${i+1} de ${pg.length}...`,1);const p=dir+'p'+st+'_'+String(i+1).padStart(3,'0')+'.jpg';await GH.put(p,await GH.shrink(pg[i],1400),'Imagen: '+t);np.push(p);await wait(700)}patch.pages=[...exPages,...np]}
     if(kind==='video'){
@@ -75,7 +77,7 @@ async function pub(e){e.preventDefault();const f=e.target,b=$('#saveBtn');
 function loadEdit(id){const c=LIST.find(x=>x.id===id);if(!c)return;if(ctx)setCtx(null);editing=id;const f=F();
   f.kind.value=c.kind||'read';f.parent.value=c.parent||'';f.theme.value=c.theme||'';if(f.soon)f.soon.checked=!!c.soon;f.kind.disabled=!!c.kind;f.cat.value=c.cat;fillSub();f.sub.value=c.sub||'';
   const fl=flagsOf(c);$$('#flagBox input').forEach(i=>i.checked=fl.includes(i.value));
-  f.title_en.value=c.title.en||'';f.title_es.value=c.title.es||'';f.slug.value=c.slug||'';fillExtra(c.extra||[]);f.home.checked=!!c.home;f.year.value=c.year||'';f.origin.value=c.origin||'';f.characters.value=c.characters||'';
+  f.title_en.value=c.title.en||'';f.title_es.value=c.title.es||'';f.slug.value=c.slug||'';fillExtra(c.extra||[]);f.home.checked=!!c.home;f.year.value=c.year||'';f.origin.value=c.origin||'';f.characters.value=c.characters||'';shUI(c);
   f.tags.value=(c.tags||[]).join(', ');f.hashtags.value=(c.hashtags||[]).join(' ');f.link.value=c.link||'';f.desc_en.value=(c.desc&&c.desc.en)||'';f.desc_es.value=(c.desc&&c.desc.es)||'';
   $$('#flagBox [data-v]').forEach(i=>i.value=(c.videos&&c.videos[i.dataset.v])||'');exPages=[...(c.pages||[])];drawPages();
   exGal=[...(c.gallery||[])];drawGal();$('#blocks').innerHTML='';(c.blocks||[]).forEach(addBlock);renum();
@@ -135,7 +137,26 @@ async function seed(){if(!GH.ready())return say('#seedMsg','Primero guardá la c
   try{say('#seedMsg','Creando...',1);const sd=await (await fetch('seed-special.json?t='+Date.now())).json();
     const db=await GH.mutate(db=>{const ids=new Set(db.cards.map(c=>c.id));db.cards.push(...sd.filter(c=>!ids.has(c.id)))},'Crear estructura SPECIAL TV');
     LIST=db.cards;fillParent();draw();say('#seedMsg','Listo ✔ Se ve en la web en 1 o 2 minutos (recargá con Ctrl + F5).',1)}catch(x){say('#seedMsg','Error: '+x.message)}}
-function sInit(){$('#seedBtn').onclick=seed;const s=$('#sCat');s.innerHTML=F().cat.innerHTML;s.onchange=sDraw;$('#sAdd').onclick=sAdd;$('#sList').onclick=sClick;sDraw()}
+/* Cortometrajes: casillas de personajes y década automática */
+function shUI(c){const f=F(),on=f.cat.value==='shorts'&&f.kind.value!=='collection',box=$('#shBox');box.hidden=!on;if(!on)return;
+  const cur=c?shChars(c):$$('#shChars input:checked').map(i=>i.value);
+  $('#shChars').innerHTML=(CONFIG.subs.shorts||[]).map(x=>`<label class="chk"><input type="checkbox" value="${esc(x.id)}"${cur.includes(x.id)?' checked':''}> ${esc(x.es||x.en)}</label>`).join('');
+  const d=shDec({year:f.year.value,title:{en:f.title_en.value}});
+  $('#shDec').textContent=d?`Década: años ${d>=2000?d:d-1900}. Se asigna sola según el año.`+(SH_DECS.includes(d)?'':' (No hay portada de esa década: no aparecerá en «Cortos por década».)'):'Escribí el año (ej. 1937) para que el corto se ubique solo en su década.'}
+/* Crea las portadas de Cortos por década y por personaje, y acomoda los cortos que ya existían */
+async function seedShorts(){if(!GH.ready())return say('#seedShMsg','Primero guardá la conexión con GitHub (paso 1).');
+  try{say('#seedShMsg','Creando...',1);const sd=await (await fetch('seed-cortos.json?t='+Date.now())).json();
+    const db=await GH.mutate(db=>{db.subs=db.subs||{};const old=db.subs.shorts||[],want=sd.chars.map(c=>c.id);
+      db.cards.forEach(c=>{if(isShort(c)&&!Array.isArray(c.chars)){c.chars=sd.migrate[c.id]||(c.sub?[c.sub]:[]);c.sub=c.chars[0]||''}});
+      const used=id=>db.cards.some(c=>isShort(c)&&shChars(c).includes(id)),mk=x=>old.find(o=>o.id===x.id)||{id:x.id,en:x.en,es:x.es};
+      db.subs.shorts=[...sd.chars.filter(x=>x.id!=='other').map(mk),...old.filter(o=>!want.includes(o.id)&&(o.id!=='educational'||used(o.id))),mk(sd.chars.find(x=>x.id==='other'))];
+      const taken=new Set(db.cards.map(c=>c.slug).filter(Boolean)),uq=b=>{let s=b,n=2;while(taken.has(s))s=b+'-'+n++;taken.add(s);return s};
+      SH_DECS.forEach(y=>{if(!db.cards.some(c=>c.shg==='dec'&&+c.shk===y))db.cards.push({id:'shd-'+y,kind:'collection',cat:'shorts',sub:'',shg:'dec',shk:String(y),flags:[],
+        title:{en:y+'s Shorts',es:'Cortos · Años '+(y-1900)},desc:{en:'Every short from the '+y+'s, from any character.',es:'Todos los cortometrajes de los años '+(y-1900)+', de cualquier personaje.'},cover:'images/shorts/dec-'+y+'.svg',slug:uq('cortos-'+(y-1900)+'s')})});
+      db.subs.shorts.forEach(s=>{if(!db.cards.some(c=>c.shg==='chr'&&c.shk===s.id)){const k=sd.chars.find(x=>x.id===s.id)||{};db.cards.push({id:'shc-'+s.id,kind:'collection',cat:'shorts',sub:'',shg:'chr',shk:s.id,flags:[],
+        title:{en:k.tEn||s.en+' Shorts',es:k.tEs||'Cortos de '+(s.es||s.en)},desc:{en:'Shorts with '+s.en+', by decade.',es:'Los cortos de '+(s.es||s.en)+', ordenados por década.'},cover:'images/shorts/chr-'+(k.id||'other')+'.svg',slug:uq('cortos-'+slug(s.id))})}})},'Crear estructura CORTOMETRAJES');
+    CONFIG.subs=fixSubs(db.subs);LIST=db.cards;fillParent();fillSub();shUI();sDraw();draw();say('#seedShMsg','Listo ✔ Se ve en la web en 1 o 2 minutos (recargá con Ctrl + F5).',1)}catch(x){say('#seedShMsg','Error: '+x.message)}}
+function sInit(){$('#seedBtn').onclick=seed;$('#seedShBtn').onclick=seedShorts;const s=$('#sCat');s.innerHTML=F().cat.innerHTML;s.onchange=sDraw;$('#sAdd').onclick=sAdd;$('#sList').onclick=sClick;sDraw()}
 function sDraw(){const c=$('#sCat').value,L=CONFIG.subs[c]||[];
   $('#sList').innerHTML=L.map(x=>`<div class="item"><span class="row"><input data-en="${esc(x.id)}" value="${esc(x.en)}" placeholder="Inglés"><input data-es="${esc(x.id)}" value="${esc(x.es||'')}" placeholder="Español"></span><span class="row"><button type="button" data-sv="${esc(x.id)}">Guardar</button><button type="button" data-sx="${esc(x.id)}">Borrar</button></span></div>`).join('')||'<p class="hint">Esta categoría todavía no tiene subcategorías.</p>'}
 async function sSave(fn,msg){if(!GH.ready())return say('#sMsg','Primero guardá la conexión con GitHub (paso 1).');

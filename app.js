@@ -22,7 +22,7 @@ async function init(){
   $('#dFlags').innerHTML=E.map(([k,e])=>`<label class="chk"><input type="checkbox" value="${k}">${flagEl(k)} <small>${esc(t('fl_'+k))}</small></label>`).join('');
   $('#dVids').innerHTML=E.map(([k,e])=>`<input name="v_${k}" placeholder="${e} ${esc(t('fl_'+k))} · URL">`).join('');
   const f=$('#cardForm');f.cat.onchange=e=>fillSub(f,e.target.value,'');f.onsubmit=saveCard;
-  $('#memForm').onsubmit=sendMem;$('#cards').onclick=cardClick;$('#specialCards').onclick=cardClick;$('#movieCards').onclick=cardClick;seo();setLang(lang);
+  $('#memForm').onsubmit=sendMem;$('#cards').onclick=cardClick;$('#specialCards').onclick=cardClick;$('#movieCards').onclick=cardClick;$('#shDecCards').onclick=cardClick;$('#shChrCards').onclick=cardClick;seo();setLang(lang);
 }
 function setLang(l){lang=l;put('dr_lang',l);document.documentElement.lang=l;
   $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$$('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));
@@ -33,17 +33,23 @@ function chips(el,list,cur,lab,fn){el.innerHTML=['all',...list].map(k=>`<button 
 const go=()=>{document.body.classList.remove('menu');$('#classics').scrollIntoView({behavior:'smooth'})};
 function render(){
   chips($('#flagChips'),Object.keys(CONFIG.flags),flag,k=>k==='all'?t('f_all'):{html:flagEl(k)+' '+esc(t('fl_'+k))},k=>{flag=k;render()});
-  chips($('#catChips'),CONFIG.categories.filter(k=>k!=='specialtv'),cat,k=>t('c_'+k),k=>{cat=k;sub='all';render();go()});
+  chips($('#catChips'),CONFIG.categories.filter(k=>k!=='specialtv'&&k!=='shorts'),cat,k=>t('c_'+k),k=>{cat=k;sub='all';render();go()});
   const ss=CONFIG.subs[cat]||[];$('#subChips').hidden=!ss.length;
   if(ss.length)chips($('#subChips'),ss.map(s=>s.id),sub,k=>k==='all'?t('s_all'):subName(cat,k,lang),k=>{sub=k;render();go()});
   const hit=c=>!q||[c.title.en,c.title.es,c.desc.en,c.desc.es,c.origin,c.characters,c.year,...(c.tags||[])].join(' ').toLowerCase().includes(q);
-  const list=DB.cards.filter(c=>(flag==='all'||flagsOf(c).includes(flag))&&(cat==='all'||c.cat===cat)&&(sub==='all'||c.sub===sub)&&c.cat!=='specialtv'&&!c.parent&&!c.decade&&(c.cat!=='movies'||!decadeOf(c))&&hit(c));
+  const list=DB.cards.filter(c=>(flag==='all'||flagsOf(c).includes(flag))&&(cat==='all'||c.cat===cat)&&(sub==='all'||c.sub===sub)&&c.cat!=='specialtv'&&c.cat!=='shorts'&&!c.parent&&!c.decade&&(c.cat!=='movies'||!decadeOf(c))&&hit(c));
   $('#cards').innerHTML=list.map(card).join('')||`<p>${esc(t('empty'))}</p>`;
-  drawMovies();
+  drawMovies();drawShorts();
   $('#specialCards').innerHTML=DB.cards.filter(c=>c.cat==='specialtv'&&!c.parent).map(card).join('')||`<p>${esc(t('empty'))}</p>`;
   $('#factList').innerHTML=DB.facts.map(f=>`<li>${esc(tr(f))}</li>`).join('');
   $('#galleryGrid').innerHTML=DB.gallery.map((g,i)=>`<figure><img loading="lazy" decoding="async" src="${esc(g.src)}" alt="${esc(tr(g.alt))}" onerror="this.onerror=null;this.src=ph(${i},this.alt)"><figcaption>${esc(tr(g.alt))}</figcaption></figure>`).join('');
 }
+/* Cortos: dos secciones (por década y por personaje). Las portadas vacías no se muestran (el administrador las ve todas). */
+function drawShorts(){const adm=isAdm(),S=DB.cards.filter(isShort).filter(c=>!c.soon),order=(CONFIG.subs.shorts||[]).map(s=>s.id);
+  const decs=DB.cards.filter(c=>c.shg==='dec').sort((a,b)=>+a.shk-+b.shk).filter(c=>adm||S.some(s=>shDec(s)===+c.shk));
+  const chrs=DB.cards.filter(c=>c.shg==='chr').sort((a,b)=>order.indexOf(a.shk)-order.indexOf(b.shk)).filter(c=>adm||S.some(s=>shChars(s).includes(c.shk)));
+  $('#shDecCards').innerHTML=decs.map(card).join('');$('#shChrCards').innerHTML=chrs.map(card).join('');
+  [['shortsdec',decs],['shortschar',chrs]].forEach(([id,l])=>{$('#'+id).hidden=!l.length;const a=$('.side nav a[href="#'+id+'"]');if(a)a.style.display=l.length?'':'none'})}
 function drawMovies(){$('#movieCards').innerHTML=DECADES.map(d=>DB.cards.find(c=>c.decade&&c.sub===d.id)).filter(Boolean).map(card).join('')}
 const randFact=()=>{const f=DB.facts[Math.random()*DB.facts.length|0];$('#rand').textContent=f?tr(f):''};
 const lk=c=>c.soon?'':['read','video','collection'].includes(c.kind)?hrefOf(c):'';

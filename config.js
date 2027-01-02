@@ -13,7 +13,7 @@ const CONFIG={
   // Subcategorías de cada categoría. Para agregar una, copiá una línea y cambiá el id (sin espacios) y los nombres.
   subs:{
     movies:[],series:[],songs:[],characters:[],
-    shorts:[{id:"mickey",en:"Mickey",es:"Mickey"},{id:"silly",en:"Silly Symphonies",es:"Silly Symphonies"},{id:"educational",en:"Educational",es:"Educativos"},{id:"other",en:"Other",es:"Otros"}]
+    shorts:[{id:"mickey",en:"Mickey",es:"Mickey"},{id:"donald",en:"Donald",es:"Donald"},{id:"goofy",en:"Goofy",es:"Goofy"},{id:"pluto",en:"Pluto",es:"Pluto"},{id:"chipdale",en:"Chip 'n' Dale",es:"Chip y Dale"},{id:"silly",en:"Silly Symphonies",es:"Silly Symphonies"},{id:"other",en:"Other characters",es:"Otros personajes"}]
   }
 };
 /* Lo de abajo no hace falta tocarlo */
@@ -25,6 +25,15 @@ const subName=(cat,id,l)=>{const s=(CONFIG.subs[cat]||[]).find(x=>x.id===id);ret
 
 /* Carga la publicidad discreta (ads.js) en todas las páginas públicas */
 (()=>{if(/admin\.html/.test(location.pathname))return;const s=document.createElement("script");s.src="ads.js?v=3";s.defer=true;document.head.appendChild(s)})();
+
+/* --- Cortos: se agrupan SOLOS por década (según el año) y por personaje (campo chars). Una misma entrada aparece en todos los lugares que le corresponden --- */
+const SH_DECS=[1920,1930,1940,1950,1960,1970,1980];
+const shYear=c=>{const re=/(?:^|\D)(1[89]\d\d|20\d\d)(?:\D|$)/;let m=re.exec(c.year||'');if(!m)m=re.exec(((c.title&&c.title.en)||'')+' '+((c.title&&c.title.es)||''));return m?+m[1]:0};
+const shDec=c=>{const y=shYear(c);return y?Math.floor(y/10)*10:0};
+const shChars=c=>Array.isArray(c.chars)&&c.chars.length?c.chars:(c.sub?[c.sub]:[]);
+const isShort=c=>c.cat==='shorts'&&c.kind!=='collection'&&!c.shg;
+const shDecLabel=(d,l)=>l==='es'?'años '+(d>=2000?d:d-1900):d+'s';
+const shSort=(a,b)=>(shYear(a)-shYear(b))||String((a.title&&(a.title.en||a.title.es))||'').localeCompare(String((b.title&&(b.title.en||b.title.es))||''));
 
 /* --- Décadas de películas y direcciones con nombre (faltaban en este config.js) --- */
 const DECADES=[['movies-30s-and-40s','30s & 40s'],['movies-50s','50s'],['movies-60s','60s'],['movies-70s','70s'],['movies-80s','80s'],['movies-90s','90s'],['movies-2000s','2000s']].map(([id,n])=>({id,en:n+' Movies',es:'Películas '+n.replace('&','y')}));

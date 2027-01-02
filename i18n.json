@@ -94,7 +94,13 @@
     "version": "Version",
     "gallery": "Gallery",
     "soon": "Coming soon",
-    "nav_movies": "Movies"
+    "nav_movies": "Movies",
+    "nav_shortsdec": "Shorts by decade",
+    "nav_shortschar": "Shorts by character",
+    "shmore": "More {c} shorts from the {d}",
+    "shmoredec": "More shorts from the {d}",
+    "shmorec": "More {c} shorts",
+    "shnoyear": "No year"
   },
   "es": {
     "editmode": "Editar en la página",
@@ -191,6 +197,12 @@
     "version": "Versión",
     "gallery": "Galería",
     "soon": "Próximamente",
-    "nav_movies": "Películas"
+    "nav_movies": "Películas",
+    "nav_shortsdec": "Cortos por década",
+    "nav_shortschar": "Cortos por personaje",
+    "shmore": "Más de {c} en los {d}",
+    "shmoredec": "Más cortos de los {d}",
+    "shmorec": "Más de {c}",
+    "shnoyear": "Sin año"
   }
 }
