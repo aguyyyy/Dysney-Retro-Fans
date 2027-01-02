@@ -38,7 +38,7 @@ function render(){
   const ss=CONFIG.subs[cat]||[];$('#subChips').hidden=!ss.length;
   if(ss.length)chips($('#subChips'),ss.map(s=>s.id),sub,k=>k==='all'?t('s_all'):subName(cat,k,lang),k=>{const c=k!=='all'&&DB.cards.find(x=>cat==='shorts'?x.shg==='chr'&&x.shk===k:cat==='movies'&&x.decade&&x.sub===k);if(c){location.href=hrefOf(c);return}sub=k;render();go({movies:'#movies',shorts:'#shortsdec'}[cat])});
   const hit=c=>!q||[c.title.en,c.title.es,c.desc.en,c.desc.es,c.origin,c.characters,c.year,...(c.tags||[])].join(' ').toLowerCase().includes(q);
-  const list=DB.cards.filter(c=>(flag==='all'||flagsOf(c).includes(flag))&&(cat==='all'||c.cat===cat)&&(sub==='all'||c.sub===sub)&&c.cat!=='specialtv'&&!c.parent&&!c.decade&&!c.shg&&hit(c));
+  const list=DB.cards.filter(c=>(flag==='all'||flagsOf(c).includes(flag))&&(cat==='all'||c.cat===cat)&&(sub==='all'||c.sub===sub)&&c.cat!=='specialtv'&&!c.parent&&!c.decade&&!c.shg&&!(c.cat==='movies'&&c.kind==='collection'&&decadeOf(c))&&hit(c));
   $('#cards').innerHTML=list.map(card).join('')||`<p>${esc(t('empty'))}</p>`;
   drawMovies();drawShorts();
   $('#specialCards').innerHTML=DB.cards.filter(c=>c.cat==='specialtv'&&!c.parent).map(card).join('')||`<p>${esc(t('empty'))}</p>`;
