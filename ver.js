@@ -15,7 +15,9 @@ async function init(){
   $$('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;put('dr_mode',mode);draw()});
   VPT=t;lbInit();draw();
 }
-const kidsOf=()=>{if(C.shg==='dec')return ALL.filter(x=>isShort(x)&&shDec(x)===+C.shk).sort(shSort);if(C.shg==='chr')return ALL.filter(x=>isShort(x)&&shChars(x).includes(C.shk)).sort(shSort);const k=ALL.filter(x=>x.parent===C.id);if(C.decade){const ids=new Set(k.map(x=>x.id));return[...k,...ALL.filter(x=>!ids.has(x.id)&&!x.decade&&!x.parent&&x.cat==='movies'&&decadeOf(x)===C.sub)]}return k.length||!C.sub?k:ALL.filter(c=>c.id!==C.id&&!c.parent&&c.cat===C.cat&&c.sub===C.sub&&c.kind!=='collection')};
+const baseKids=()=>{if(C.shg==='dec')return ALL.filter(x=>isShort(x)&&shDec(x)===+C.shk).sort(shSort);if(C.shg==='chr')return ALL.filter(x=>isShort(x)&&shChars(x).includes(C.shk)).sort(shSort);const k=ALL.filter(x=>x.parent===C.id);if(C.decade){const ids=new Set(k.map(x=>x.id));return[...k,...ALL.filter(x=>!ids.has(x.id)&&!x.decade&&!x.parent&&x.cat==='movies'&&decadeOf(x)===C.sub)]}return k.length||!C.sub?k:ALL.filter(c=>c.id!==C.id&&!c.parent&&c.cat===C.cat&&c.sub===C.sub&&c.kind!=='collection')};
+/* Adds the entries that were also sent to this section from the admin panel */
+const kidsOf=()=>{const k=baseKids(),ids=new Set(k.map(x=>x.id));return[...k,...ALL.filter(x=>x.id!==C.id&&!ids.has(x.id)&&(x.extra||[]).includes('col:'+C.id))]};
 const FBRE=/^https?:\/\/(?:[\w-]+\.)?(?:facebook\.com|fb\.watch|fb\.com|vimeo\.com|cda\.pl|bilibili\.(?:tv|com)|ok\.ru|vkvideo\.ru|vk\.com)\//i;
 const srcLink=o=>{if(o.link)return o.link;for(const u of Object.values(o.videos||{})){if(!FBRE.test(u))continue;try{const x=new URL(u);if(/\/plugins\//.test(x.pathname)&&x.searchParams.get('href'))return x.searchParams.get('href')}catch(e){}return u.replace(/^https?:\/\/ebd\.cda\.pl\/\d+x\d+\//i,'https://www.cda.pl/video/').replace(/\/videoembed\//,'/video/')}return''};
 const srcBtn=o=>{const u=srcLink(o);return u?`<p><a class="btn" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t('source'))} ↗</a></p>`:''};
