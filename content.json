@@ -98,11 +98,12 @@
       "cat": "shorts",
       "sub": "donald",
       "flags": [
-        "us"
+        "us",
+        "mx"
       ],
       "title": {
-        "en": "The RiveterDonald Duck -",
-        "es": "The RiveterDonald Duck -"
+        "en": "The Riveter - Donald Duck (1940)",
+        "es": "El Remachador - Pato Donald (1940)"
       },
       "desc": {
         "en": "",
@@ -117,7 +118,8 @@
       "hashtags": [],
       "link": "",
       "videos": {
-        "us": "https://www.youtube.com/watch?v=VXQ0GZHDCRc"
+        "us": "https://www.youtube.com/watch?v=VXQ0GZHDCRc",
+        "mx": "https://www.youtube.com/watch?v=NwTuEz2qrpY"
       },
       "soon": false,
       "chars": [
