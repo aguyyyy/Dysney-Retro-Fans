@@ -10,7 +10,7 @@ const GH=(()=>{
   const put=(p,content,message,sha)=>req(p,{method:'PUT',body:JSON.stringify({message,content,branch:G.branch,sha})});
   async function readDB(){const j=await req('content.json');return{sha:j.sha,db:JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g,'')),c=>c.charCodeAt(0))))}}
   async function mutate(fn,msg){let err;/* Si GitHub dice 409 (el archivo cambió justo antes), se vuelve a leer la versión nueva y se reintenta */
-    for(let i=0;i<4;i++){try{const{sha,db}=await readDB();fn(db);await put('content.json',b64(JSON.stringify(db,null,2)),msg,sha);return db}
+    for(let i=0;i<4;i++){try{const{sha,db}=await readDB();if(typeof withShorts==='function')withShorts(db);fn(db);await put('content.json',b64(JSON.stringify(db,null,2)),msg,sha);return db}
       catch(x){err=x;if(!/^409/.test(x.message))throw x;await new Promise(r=>setTimeout(r,1500*(i+1)))}}
     throw new Error(err.message+' — se reintentó 4 veces. Esperá 1 minuto, recargá con Ctrl + F5 y probá de nuevo.')}
   async function shrink(file,max){const b=await createImageBitmap(file),s=Math.min(1,max/Math.max(b.width,b.height)),c=document.createElement('canvas');

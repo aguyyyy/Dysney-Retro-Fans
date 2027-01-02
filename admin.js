@@ -24,7 +24,7 @@ async function init(){
   if(G.owner===CONFIG.adminUser||G.token===CONFIG.adminPass)GH.save({owner:location.hostname.endsWith('github.io')?location.hostname.split('.')[0]:'',token:''});
   const g=$('#ghForm');['owner','repo','branch','token'].forEach(k=>g[k].value=G[k]||'');
   g.onsubmit=connect;$('#ghClear').onclick=()=>{GH.save({token:''});g.token.value='';say('#ghMsg','Token borrado de este dispositivo.',1);list()};
-  f.onsubmit=pub;f.kind.onchange=()=>{kindUI();shUI()};f.cat.onchange=()=>{fillSub();shUI()};f.year.addEventListener('input',()=>shUI());f.title_en.addEventListener('input',()=>shUI());f.sub.onchange=man;
+  f.onsubmit=pub;f.kind.onchange=()=>{kindUI();shUI()};f.cat.onchange=()=>{fillSub();shUI()};f.year.addEventListener('input',()=>shUI());f.title_en.addEventListener('input',()=>shUI());f.sub.onchange=()=>{man();if(f.cat.value==='shorts')checkChar(f.sub.value)};
   $('#manageBtn').onclick=()=>{if(!f.sub.value)return say('#pubMsg','Elegí primero una subcategoría en la lista de arriba.');setCtx({cat:f.cat.value,sub:f.sub.value})};$('#ctxOff').onclick=()=>setCtx(null);$('#editOff').onclick=cancelEdit;
   $('#addBlock').onclick=()=>{addBlock();renum()};$('#exGal').onclick=e=>arrClick(e,exGal,drawGal);$('#blocks').onclick=blocksClick;$('#blocks').onchange=e=>{const c=e.target.closest('[data-c]');if(c)$(`[data-bv="${c.dataset.c}"]`,c.closest('.blk')).hidden=!c.checked};
   $('#fCat').onchange=draw;$('#list').onclick=listClick;$('#exPages').onclick=pagesClick;
@@ -68,6 +68,7 @@ async function pub(e){e.preventDefault();const f=e.target,b=$('#saveBtn');
         const nb=[];for(let gi=0;gi<x.gal.length;gi++){say('#pubMsg',`Bloque ${bi+2}: subiendo imagen ${gi+1} de ${x.gal.length}...`,1);const p=dir+'b'+st+'_'+(bi+1)+'_g'+String(gi+1).padStart(3,'0')+'.jpg';await GH.put(p,await GH.shrink(x.gal[gi],1400),'Galería bloque: '+t);nb.push(p);await wait(700)}
         out.push({label:x.label,cover:cv,flags:Object.keys(x.vids),videos:x.vids,desc:x.desc,gallery:[...x.el._gal,...nb]})}
       patch.blocks=out;patch.more={en:f.more_en.value.trim(),es:f.more_es.value.trim()||f.more_en.value.trim()};patch.related=[...f.related.selectedOptions].map(o=>o.value);}{const b=slugify(f.slug.value||t)||'video';let s=b,n=2;while(RESERVED.includes(s)||LIST.some(x=>x.id!==editing&&slugOf(x,LIST)===s))s=b+'-'+n++;patch.slug=s}patch.home=f.home.checked;patch.extra=$$('#extraBox input:checked').map(i=>i.value);
+    if(kind!=='collection'&&LIST.some(c=>c.id===patch.parent&&c.shg))patch.parent='';
     say('#pubMsg','Guardando el contenido...',1);
     await GH.mutate(db=>{if(editing){const c=db.cards.find(x=>x.id===editing);if(c){Object.assign(c,patch);delete c.lang}}else db.cards.unshift({id,cover:'',pages:[],...patch})},(editing?'Editar: ':'Nueva entrada: ')+t);
     const was=editing;if(was)cancelEdit();else resetForm();
@@ -86,8 +87,8 @@ function loadEdit(id){const c=LIST.find(x=>x.id===id);if(!c)return;if(ctx)setCtx
 function cancelEdit(){editing=null;const f=F();f.kind.disabled=false;$('#editBar').hidden=true;$('#saveBtn').textContent='Publicar';resetForm()}
 function drawPages(){$('#exPages').innerHTML=exPages.length?'<p class="hint">Imágenes actuales (reordenalas o quitalas):</p>'+exPages.map((p,i)=>`<div class="item"><span><img src="${esc(p)}" width="40" alt=""> ${i+1}</span><span class="row"><button type="button" data-a="up" data-i="${i}">↑</button><button type="button" data-a="dn" data-i="${i}">↓</button><button type="button" data-a="rm" data-i="${i}">Quitar</button></span></div>`).join(''):''}
 function pagesClick(e){const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,a=b.dataset.a;if(a==='rm')exPages.splice(i,1);else{const n=i+(a==='up'?-1:1);if(n>=0&&n<exPages.length)[exPages[i],exPages[n]]=[exPages[n],exPages[i]]}drawPages()}
-async function list(){const L=$('#list');if(!GH.ready()){L.textContent='Conectá GitHub (paso 1) para ver las entradas.';return}
-  try{const d=(await GH.readDB()).db;if(d.subs){CONFIG.subs=fixSubs(d.subs);fillSub();sDraw()}LIST=d.cards;fillParent();fillRelated();draw()}catch(x){L.textContent='Error: '+x.message}}
+async function list(){const L=$('#list');
+  try{const on=GH.ready(),d=withShorts(on?(await GH.readDB()).db:await (await fetch('content.json?t='+Date.now(),{cache:'no-store'})).json());if(d.subs){CONFIG.subs=fixSubs(d.subs);fillSub();sDraw()}LIST=d.cards;fillParent();fillRelated();shUI();if(on)draw();else L.textContent='Conectá GitHub (paso 1) para ver las entradas.'}catch(x){L.textContent='Error: '+x.message}}
 const rows=()=>{const fc=$('#fCat').value;return LIST.filter(c=>(!ctx||(c.cat===ctx.cat&&c.sub===ctx.sub))&&(!fc||c.cat===fc))};
 const pName=(c,n=0)=>{const p=n<8&&c.parent&&c.parent!==c.id?LIST.find(x=>x.id===c.parent):null;return (p?pName(p,n+1)+' › ':'')+(c.title.es||c.title.en)};
 function fillParent(){fillExtra();const f=F(),v=f.parent.value||PP;f.parent.innerHTML='<option value="">— Ninguna (queda en el inicio) —</option>'+LIST.filter(c=>c.kind==='collection'&&c.id!==editing).map(c=>`<option value="${esc(c.id)}">${esc(pName(c))}</option>`).join('');f.parent.value=v||'';if(PP&&f.parent.value===PP){applyParent();PP=''}}
@@ -95,7 +96,9 @@ function fillExtra(sel){const box=$('#extraBox'),v=sel||$$('#extraBox input:chec
   CONFIG.categories.filter(k=>k!=='specialtv').forEach(k=>{const n=UI.es['c_'+k]||k;o.push([k+':',k==='movies'?n+' (década según el año)':n]);(CONFIG.subs[k]||[]).forEach(s=>o.push([k+':'+s.id,n+' › '+(s.es||s.en)]))});
   LIST.filter(c=>c.kind==='collection'&&!c.decade&&c.id!==editing).forEach(c=>o.push(['col:'+c.id,'Dentro de: '+pName(c)]));
   box.innerHTML=o.map(([k,n])=>`<label style="display:block"><input type="checkbox" style="width:auto" value="${esc(k)}"${v.includes(k)?' checked':''}> ${esc(n)}</label>`).join('')}
-function applyParent(){const f=F(),p=LIST.find(c=>c.id===f.parent.value);if(p){f.cat.value=p.cat;fillSub();f.sub.value=p.sub||''}}
+function applyParent(){const f=F(),p=LIST.find(c=>c.id===f.parent.value);if(p){f.cat.value=p.cat;fillSub();f.sub.value=p.sub||'';
+  if(p.shg==='dec'&&!f.year.value)f.year.value=p.shk+'s';shUI();if(p.shg==='chr')checkChar(p.shk)}}
+const checkChar=id=>$$('#shChars input').forEach(i=>{if(i.value===id)i.checked=true});
 let PP=new URLSearchParams(location.search).get('parent')||'';
 function draw(){$('#list').innerHTML=rows().map(c=>`<div class="item"><span>${esc(c.title.es||c.title.en)} <small>(${esc(KIND[c.kind]||'—')} · ${esc(UI.es['c_'+c.cat]||c.cat)}${c.sub?' › '+esc(subName(c.cat,c.sub,'es')):''}) ${flagsOf(c).map(flagEl).join('')}</small></span><span class="row"><button data-e="${esc(c.id)}">Editar</button><button data-m="${esc(c.id)}" data-d="-1">↑</button><button data-m="${esc(c.id)}" data-d="1">↓</button><button data-x="${esc(c.id)}">Borrar</button></span></div>`).join('')||'No hay entradas acá.'}
 async function run(fn,msg){try{say('#listMsg','Guardando...',1);await GH.mutate(fn,msg);say('#listMsg','Listo ✔ Se actualiza en la web en 1 o 2 minutos (recargá con Ctrl + F5).',1);list()}catch(x){say('#listMsg','Error: '+x.message)}}
