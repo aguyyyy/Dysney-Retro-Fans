@@ -9,3 +9,13 @@ CONFIG.subs={
   shorts:[{id:"mickey",en:"Mickey",es:"Mickey"},{id:"donald",en:"Donald",es:"Donald"},{id:"goofy",en:"Goofy",es:"Goofy"},{id:"pluto",en:"Pluto",es:"Pluto"},{id:"chipdale",en:"Chip 'n' Dale",es:"Chip y Dale"},{id:"silly",en:"Silly Symphonies",es:"Silly Symphonies"},{id:"other",en:"Other characters",es:"Otros personajes"}]
 };
 CONFIG.subs.movies=DECADES;
+
+/* Shorts: the 7 decade cards and 7 character cards always exist, even if content.json does not have them yet */
+const SH_CHARS=[["mickey","Mickey","Mickey","Mickey Shorts","Cortos de Mickey"],["donald","Donald","Donald","Donald Shorts","Cortos de Donald"],["goofy","Goofy","Goofy","Goofy Shorts","Cortos de Goofy"],["pluto","Pluto","Pluto","Pluto Shorts","Cortos de Pluto"],["chipdale","Chip 'n' Dale","Chip y Dale","Chip 'n' Dale Shorts","Cortos de Chip y Dale"],["silly","Silly Symphonies","Silly Symphonies","Silly Symphonies","Silly Symphonies"],["other","Other characters","Otros personajes","Other Shorts","Cortos de otros personajes"]],SH_MIGRATE={"c8":["donald"],"p1797451694340":["silly"]};
+function withShorts(db){
+  db.cards.forEach(c=>{if(SH_MIGRATE[c.id]&&!(c.chars&&c.chars.length))c.chars=SH_MIGRATE[c.id]});
+  db.subs={...(db.subs||CONFIG.subs),shorts:SH_CHARS.map(([id,en,es])=>({id,en,es}))};
+  const add=(g,k,o)=>{if(!db.cards.some(c=>c.shg===g&&String(c.shk)===String(k)))db.cards.push({kind:'collection',cat:'shorts',sub:'',shg:g,shk:String(k),flags:[],...o})};
+  SH_DECS.forEach(y=>add('dec',y,{id:'shd-'+y,slug:'shorts-'+y+'s',cover:'images/shorts/dec-'+y+'.svg',title:{en:y+'s Shorts',es:'Cortos · Años '+(y-1900)},desc:{en:'Every short from the '+y+'s, from any character.',es:'Todos los cortometrajes de los años '+(y-1900)+', de cualquier personaje.'}}));
+  SH_CHARS.forEach(([id,en,es,tEn,tEs])=>add('chr',id,{id:'shc-'+id,slug:'shorts-'+id,cover:'images/shorts/chr-'+id+'.svg',title:{en:tEn,es:tEs},desc:{en:'Shorts with '+en+', by decade.',es:'Los cortos de '+es+', ordenados por década.'}}));
+  return db}

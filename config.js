@@ -24,7 +24,7 @@ const unwrap=s=>{s=String(s||'').trim();const m=/<iframe[^>]*\ssrc=["']([^"']+)/
 const subName=(cat,id,l)=>{const s=(CONFIG.subs[cat]||[]).find(x=>x.id===id);return s?(s[l]||s.en):id};
 
 /* Carga la publicidad discreta (ads.js) en todas las páginas públicas */
-(()=>{if(/admin\.html/.test(location.pathname))return;const s=document.createElement("script");s.src="ads.js?v=3";s.defer=true;document.head.appendChild(s)})();
+(()=>{if(/admin\.html/.test(location.pathname))return;const s=document.createElement("script");s.src="ads.js?v=4";s.defer=true;document.head.appendChild(s)})();
 
 /* --- Cortos: se agrupan SOLOS por década (según el año) y por personaje (campo chars). Una misma entrada aparece en todos los lugares que le corresponden --- */
 const SH_DECS=[1920,1930,1940,1950,1960,1970,1980];

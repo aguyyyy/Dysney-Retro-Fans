@@ -2,7 +2,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const COL=['#e03131','#2457c5','#f6c026','#0b8f6a'];
 let UI={},DB={cards:[],facts:[],gallery:[]},flag='all',cat='all',sub='all',q='',admin=false,editId=null,armed=null,likes={};
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-let lang=get('dr_lang')||(navigator.language.startsWith('es')?'es':'en');
+let lang=get('dr_lang2')||'en';
 try{likes=JSON.parse(get('dr_likes')||'{}')}catch(e){}
 const load=async f=>window.__DATA?window.__DATA[f]:await (await fetch(f+'?t='+Date.now(),{cache:'no-store'})).json();
 const t=k=>(UI[lang]&&UI[lang][k])||k,tr=o=>(o&&(o[lang]||o.en||o.es))||'';
@@ -12,7 +12,7 @@ const csv=s=>s.split(',').map(x=>x.trim()).filter(Boolean);
 const isAdm=()=>{try{return sessionStorage.getItem('dr_admin')==='1'}catch(e){return false}};
 const ph=(i,l)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300"><rect width="300" height="300" fill="${COL[i%4]}"/><text x="150" y="160" font-size="20" font-family="sans-serif" text-anchor="middle" fill="#fff">${esc(l)}</text></svg>`);
 async function init(){
-  UI=await load('i18n.json');DB=await load('content.json');if(DB.subs)CONFIG.subs=fixSubs(DB.subs);
+  UI=await load('i18n.json');DB=withShorts(await load('content.json'));if(DB.subs)CONFIG.subs=fixSubs(DB.subs);
   $('#fbLink').href=CONFIG.facebook;$('#igLink').href=CONFIG.instagram;
   $$('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
   $('#q').oninput=e=>{q=e.target.value.toLowerCase();render()};$('#randBtn').onclick=randFact;
@@ -23,33 +23,33 @@ async function init(){
   $('#dVids').innerHTML=E.map(([k,e])=>`<input name="v_${k}" placeholder="${e} ${esc(t('fl_'+k))} · URL">`).join('');
   const f=$('#cardForm');f.cat.onchange=e=>fillSub(f,e.target.value,'');f.onsubmit=saveCard;
   $('#memForm').onsubmit=sendMem;$('#cards').onclick=cardClick;$('#specialCards').onclick=cardClick;$('#movieCards').onclick=cardClick;$('#shDecCards').onclick=cardClick;$('#shChrCards').onclick=cardClick;seo();setLang(lang);
+  const h=location.hash.slice(1),el=h&&document.getElementById(h);if(el)el.scrollIntoView();
 }
-function setLang(l){lang=l;put('dr_lang',l);document.documentElement.lang=l;
+function setLang(l){lang=l;put('dr_lang2',l);document.documentElement.lang=l;
   $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$$('[data-ip]').forEach(e=>e.placeholder=t(e.dataset.ip));
   $$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
-  document.title=l==='es'?'Dysney Retro Fans | Clásicos y nostalgia de Disney':'Dysney Retro Fans | Retro Disney Classics & Nostalgia';
+  document.title=l==='es'?'Retro Fans | Clásicos y nostalgia de Disney':'Retro Fans | Retro Disney Classics & Nostalgia';
   $('#rand').textContent='';render();}
 function chips(el,list,cur,lab,fn){el.innerHTML=['all',...list].map(k=>`<button data-k="${k}" class="${k===cur?'on':''}">${(v=>v&&v.html?v.html:esc(v))(lab(k))}</button>`).join('');$$('button',el).forEach(b=>b.onclick=()=>fn(b.dataset.k))}
-const go=()=>{document.body.classList.remove('menu');$('#classics').scrollIntoView({behavior:'smooth'})};
+const go=to=>{document.body.classList.remove('menu');$(to||'#classics').scrollIntoView({behavior:'smooth'})};
 function render(){
   chips($('#flagChips'),Object.keys(CONFIG.flags),flag,k=>k==='all'?t('f_all'):{html:flagEl(k)+' '+esc(t('fl_'+k))},k=>{flag=k;render()});
-  chips($('#catChips'),CONFIG.categories.filter(k=>k!=='specialtv'&&k!=='shorts'),cat,k=>t('c_'+k),k=>{cat=k;sub='all';render();go()});
+  chips($('#catChips'),CONFIG.categories.filter(k=>k!=='specialtv'),cat,k=>t('c_'+k),k=>{cat=k;sub='all';render();go({movies:'#movies',shorts:'#shortsdec'}[k])});
   const ss=CONFIG.subs[cat]||[];$('#subChips').hidden=!ss.length;
-  if(ss.length)chips($('#subChips'),ss.map(s=>s.id),sub,k=>k==='all'?t('s_all'):subName(cat,k,lang),k=>{sub=k;render();go()});
+  if(ss.length)chips($('#subChips'),ss.map(s=>s.id),sub,k=>k==='all'?t('s_all'):subName(cat,k,lang),k=>{const c=k!=='all'&&DB.cards.find(x=>cat==='shorts'?x.shg==='chr'&&x.shk===k:cat==='movies'&&x.decade&&x.sub===k);if(c){location.href=hrefOf(c);return}sub=k;render();go({movies:'#movies',shorts:'#shortsdec'}[cat])});
   const hit=c=>!q||[c.title.en,c.title.es,c.desc.en,c.desc.es,c.origin,c.characters,c.year,...(c.tags||[])].join(' ').toLowerCase().includes(q);
-  const list=DB.cards.filter(c=>(flag==='all'||flagsOf(c).includes(flag))&&(cat==='all'||c.cat===cat)&&(sub==='all'||c.sub===sub)&&c.cat!=='specialtv'&&c.cat!=='shorts'&&!c.parent&&!c.decade&&(c.cat!=='movies'||!decadeOf(c))&&hit(c));
+  const list=DB.cards.filter(c=>(flag==='all'||flagsOf(c).includes(flag))&&(cat==='all'||c.cat===cat)&&(sub==='all'||c.sub===sub)&&c.cat!=='specialtv'&&!c.parent&&!c.decade&&!c.shg&&hit(c));
   $('#cards').innerHTML=list.map(card).join('')||`<p>${esc(t('empty'))}</p>`;
   drawMovies();drawShorts();
   $('#specialCards').innerHTML=DB.cards.filter(c=>c.cat==='specialtv'&&!c.parent).map(card).join('')||`<p>${esc(t('empty'))}</p>`;
   $('#factList').innerHTML=DB.facts.map(f=>`<li>${esc(tr(f))}</li>`).join('');
   $('#galleryGrid').innerHTML=DB.gallery.map((g,i)=>`<figure><img loading="lazy" decoding="async" src="${esc(g.src)}" alt="${esc(tr(g.alt))}" onerror="this.onerror=null;this.src=ph(${i},this.alt)"><figcaption>${esc(tr(g.alt))}</figcaption></figure>`).join('');
 }
-/* Cortos: dos secciones (por década y por personaje). Las portadas vacías no se muestran (el administrador las ve todas). */
-function drawShorts(){const adm=isAdm(),S=DB.cards.filter(isShort).filter(c=>!c.soon),order=(CONFIG.subs.shorts||[]).map(s=>s.id);
-  const decs=DB.cards.filter(c=>c.shg==='dec').sort((a,b)=>+a.shk-+b.shk).filter(c=>adm||S.some(s=>shDec(s)===+c.shk));
-  const chrs=DB.cards.filter(c=>c.shg==='chr').sort((a,b)=>order.indexOf(a.shk)-order.indexOf(b.shk)).filter(c=>adm||S.some(s=>shChars(s).includes(c.shk)));
+/* Shorts: two sections (by decade and by character), always visible below Movies */
+function drawShorts(){const order=(CONFIG.subs.shorts||[]).map(s=>s.id),ok=c=>flag==='all'||!flagsOf(c).length||flagsOf(c).includes(flag);
+  const decs=DB.cards.filter(c=>c.shg==='dec'&&ok(c)).sort((a,b)=>+a.shk-+b.shk),chrs=DB.cards.filter(c=>c.shg==='chr'&&ok(c)).sort((a,b)=>order.indexOf(a.shk)-order.indexOf(b.shk));
   $('#shDecCards').innerHTML=decs.map(card).join('');$('#shChrCards').innerHTML=chrs.map(card).join('');
-  [['shortsdec',decs],['shortschar',chrs]].forEach(([id,l])=>{$('#'+id).hidden=!l.length;const a=$('.side nav a[href="#'+id+'"]');if(a)a.style.display=l.length?'':'none'})}
+  $('#shortsdec').hidden=!decs.length;$('#shortschar').hidden=!chrs.length}
 function drawMovies(){$('#movieCards').innerHTML=DECADES.map(d=>DB.cards.find(c=>c.decade&&c.sub===d.id)).filter(Boolean).map(card).join('')}
 const randFact=()=>{const f=DB.facts[Math.random()*DB.facts.length|0];$('#rand').textContent=f?tr(f):''};
 const lk=c=>c.soon?'':['read','video','collection'].includes(c.kind)?hrefOf(c):'';
@@ -59,14 +59,14 @@ const goBtn=c=>lk(c)?`<a class="btn" href="${lk(c)}">${esc(t('view'))}</a>`:'';
 const flagsHTML=c=>{const ks=flagsOf(c);return ks.length?`<span class="flag">${ks.map(k=>c.kind==='video'&&lk(c)?`<a href="${hrefOf(c,k)}" title="${esc(t('fl_'+k))}">${flagEl(k)}</a>`:`<span title="${esc(t('fl_'+k))}">${flagEl(k)}</span>`).join(' ')}</span>`:''};
 const extra=c=>{const m=[c.year,c.sub?subName(c.cat,c.sub,lang):'',c.origin,c.characters,(c.tags||[]).join(', ')].filter(Boolean).join(' · ');return m?`<p class="meta">${esc(m)}</p>`:''};
 function seo(){const k=[...new Set(DB.cards.flatMap(c=>c.hashtags||[]))].join(', ');let m=$('meta[name=keywords]');if(!m){m=document.createElement('meta');m.name='keywords';document.head.appendChild(m)}m.content=k}
-function card(c){const id=esc(c.id),url=encodeURIComponent(location.href.split('#')[0].split('?')[0]+'#'+c.id),tx=encodeURIComponent(tr(c.title)+' | Dysney Retro Fans');
+function card(c){const id=esc(c.id),url=encodeURIComponent(location.href.split('#')[0].split('?')[0]+'#'+c.id),tx=encodeURIComponent(tr(c.title)+' | Retro Fans');
   return `<article class="card${c.soon?' is-soon':''}" id="${id}" data-kind="${esc(c.kind||'')}" data-cat="${esc(c.cat)}" data-catl="${esc(t('c_'+c.cat))}">${cover(c)}<div class="body">${flagsHTML(c)}<h3>${esc(tr(c.title))}</h3>
   ${goBtn(c)}
   <div class="row admin-only"><button data-up="${id}">↑</button><button data-down="${id}">↓</button><button data-edit="${id}">${esc(t('edit'))}</button><button data-del="${id}">${esc(armed===c.id?t('sure'):t('del'))}</button><a class="btn" href="admin.html?edit=${id}">${esc(t('imgs'))}</a></div></div></article>`}
 /* Modo edición dentro de la página (guarda en GitHub con el token del panel) */
 function toggleEdit(){admin=!admin;armed=null;document.body.classList.toggle('admin',admin);$('.adminbar').hidden=!admin;$('#editBtn').classList.toggle('on',admin);render()}
 async function persist(fn,msg){if(!GH.ready())return toast(t('needgh'));
-  try{toast(t('saving'));DB=await GH.mutate(fn,msg);render();toast(t('saved'))}catch(x){toast('Error: '+x.message)}}
+  try{toast(t('saving'));DB=withShorts(await GH.mutate(fn,msg));render();toast(t('saved'))}catch(x){toast('Error: '+x.message)}}
 function cardClick(e){const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.like){likes[d.like]=!likes[d.like];put('dr_likes',JSON.stringify(likes));render()}
   else if(d.edit)openDlg(d.edit);

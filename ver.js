@@ -4,14 +4,14 @@ const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v
 const P=new URLSearchParams(location.search);
 const pathSlug=(()=>{const s=decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g,'');return/^[a-z0-9-]+$/.test(s)&&!['ver','index','admin'].includes(s)?s:''})();
 let ID=P.get('id')||pathSlug;
-let UI={},C=null,ALL=[],lang=get('dr_lang')||'en',mode=get('dr_mode')||'normal',fl=P.get('f'),playing=!!P.get('f'),likes={},pages=[],cur=0,Z=1,X=0,Y=0;
+let UI={},C=null,ALL=[],lang=get('dr_lang2')||'en',mode=get('dr_mode')||'normal',fl=P.get('f'),playing=!!P.get('f'),likes={},pages=[],cur=0,Z=1,X=0,Y=0;
 try{likes=JSON.parse(get('dr_likes')||'{}')}catch(e){}
 const t=k=>(UI[lang]&&UI[lang][k])||k,tr=o=>(o&&(o[lang]||o.en||o.es))||'';
 const isAdm=()=>{try{return sessionStorage.getItem('dr_admin')==='1'}catch(e){return false}};
 const ld=async f=>(await fetch(f+'?t='+Date.now(),{cache:'no-store'})).json();
 async function init(){
-  try{UI=await ld('i18n.json');const J=await ld('content.json');if(J.subs)CONFIG.subs=fixSubs(J.subs);ALL=J.cards;C=ALL.find(c=>c.id===ID)||ALL.find(c=>c.slug===ID);if(C){ID=C.id;if(NAMED&&C.slug&&/\/ver(?:\.html)?$/.test(location.pathname)){const q=new URLSearchParams(location.search);q.delete('id');const qs=q.toString();history.replaceState(null,'',hrefOf(C)+(qs?'?'+qs:'')+location.hash)}}}catch(e){}
-  $$('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;put('dr_lang',lang);draw()});
+  try{UI=await ld('i18n.json');const J=withShorts(await ld('content.json'));if(J.subs)CONFIG.subs=fixSubs(J.subs);ALL=J.cards;C=ALL.find(c=>c.id===ID)||ALL.find(c=>c.slug===ID);if(C){ID=C.id;if(NAMED&&C.slug&&/\/ver(?:\.html)?$/.test(location.pathname)){const q=new URLSearchParams(location.search);q.delete('id');const qs=q.toString();history.replaceState(null,'',hrefOf(C)+(qs?'?'+qs:'')+location.hash)}}}catch(e){}
+  $$('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;put('dr_lang2',lang);draw()});
   $$('#modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;put('dr_mode',mode);draw()});
   VPT=t;lbInit();draw();
 }
@@ -42,7 +42,7 @@ function collectionHTML(){const ad=isAdm(),it=kidsOf();
   if(C.shg==='chr'&&it.length){const by={};it.forEach(c=>{const d=shDec(c);(by[d]=by[d]||[]).push(c)});
     return Object.keys(by).map(Number).sort((x,y)=>(x||9999)-(y||9999)).map(d=>grid(by[d],`<h2 class="vh" style="margin:1.4rem 0 .6rem">${esc(d?cap(shDecLabel(d,lang)):t('shnoyear'))}</h2>`)).join('')}
   return grid(it)}
-function endBlock(){const u=encodeURIComponent(location.href.split('#')[0]),x=encodeURIComponent(tr(C.title)+' | Dysney Retro Fans');
+function endBlock(){const u=encodeURIComponent(location.href.split('#')[0]),x=encodeURIComponent(tr(C.title)+' | Retro Fans');
   return`<div class="end"><div class="share"><button class="like ${likes[C.id]?'on':''}" id="likeBtn">♥ ${esc(t('like'))}</button><span>${esc(t('share'))}:</span>
   <a class="btn" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?url=${u}&text=${x}">X</a>
   <a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${u}">Facebook</a>
@@ -54,9 +54,9 @@ function comments(){const g=CONFIG.giscus,box=$('#comments');
 function draw(){const A=$('#app');document.documentElement.lang=lang;
   $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));$('#back').textContent=t('back');
   $$('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
-  if(C&&inSoon(C)&&!PREV){document.title='Dysney Retro Fans';$('#ttl').textContent='';$('#modes').hidden=true;A.innerHTML=`<section><p style="text-align:center;font-size:1.3rem">⏳ ${esc(t('soon'))}</p></section>`;return}
+  if(C&&inSoon(C)&&!PREV){document.title='Retro Fans';$('#ttl').textContent='';$('#modes').hidden=true;A.innerHTML=`<section><p style="text-align:center;font-size:1.3rem">⏳ ${esc(t('soon'))}</p></section>`;return}
   if(!C){A.innerHTML=`<section><p>${esc(t('nf'))}</p></section>`;$('#modes').hidden=true;return}
-  document.title=tr(C.title)+' | Dysney Retro Fans';$('#ttl').textContent=tr(C.title);
+  document.title=tr(C.title)+' | Retro Fans';$('#ttl').textContent=tr(C.title);
   const m=[C.year,(isShort(C)?shChars(C).map(x=>subName('shorts',x,lang)).join(', '):C.sub?subName(C.cat,C.sub,lang):''),C.origin,C.characters,(C.tags||[]).join(', ')].filter(Boolean).join(' · '),rd=C.kind==='read',vd=C.kind==='video';pages=C.pages||[];
   $('#modes').hidden=!rd;$$('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
   const det=`<div><h1>${esc(tr(C.title))}</h1><p>${flagsOf(C).map(flagEl).join(' ')}</p>${m?`<p class="meta">${esc(m)}</p>`:''}<p>${esc(tr(C.desc))}</p>${srcBtn(C)}</div>`;
