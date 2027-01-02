@@ -1,6 +1,50 @@
 {
   "cards": [
     {
+      "id": "p1798852654728",
+      "cover": "images/posts/p1798852654728/cover1798852654728.jpg",
+      "pages": [],
+      "kind": "video",
+      "cat": "shorts",
+      "sub": "donald",
+      "flags": [
+        "us"
+      ],
+      "title": {
+        "en": "The RiveterDonald Duck -",
+        "es": "The RiveterDonald Duck -"
+      },
+      "desc": {
+        "en": "",
+        "es": ""
+      },
+      "origin": "",
+      "characters": "",
+      "year": "1940s",
+      "parent": "",
+      "theme": "",
+      "tags": [],
+      "hashtags": [],
+      "link": "",
+      "videos": {
+        "us": "https://www.youtube.com/watch?v=VXQ0GZHDCRc"
+      },
+      "soon": false,
+      "chars": [
+        "donald"
+      ],
+      "gallery": [],
+      "blocks": [],
+      "more": {
+        "en": "",
+        "es": ""
+      },
+      "related": [],
+      "slug": "the-riveterdonald-duck",
+      "home": false,
+      "extra": []
+    },
+    {
       "id": "p1798591517184",
       "cover": "images/posts/p1798591517184/cover1798591517190.jpg",
       "pages": [],
@@ -899,7 +943,7 @@
       "pages": [],
       "kind": "video",
       "cat": "shorts",
-      "sub": "",
+      "sub": "silly",
       "flags": [
         "us",
         "bb",
@@ -935,7 +979,10 @@
       },
       "related": [],
       "slug": "el-lobo-feroz-caperucita-roja-y-los-tres-cerditos-1934",
-      "home": true
+      "home": true,
+      "chars": [
+        "silly"
+      ]
     },
     {
       "id": "p1797397996324",
@@ -1571,7 +1618,7 @@
     {
       "id": "c8",
       "cat": "shorts",
-      "sub": "educational",
+      "sub": "donald",
       "lang": "mix",
       "title": {
         "en": "Donald in Mathmagic Land (1959)",
@@ -1584,7 +1631,10 @@
       "link": "",
       "video": "",
       "slug": "donald-in-mathmagic-land-1959",
-      "home": true
+      "home": true,
+      "chars": [
+        "donald"
+      ]
     },
     {
       "id": "stv-valentine",
@@ -1908,6 +1958,272 @@
         "en": "",
         "es": ""
       }
+    },
+    {
+      "kind": "collection",
+      "cat": "shorts",
+      "sub": "",
+      "shg": "dec",
+      "shk": "1920",
+      "flags": [],
+      "id": "shd-1920",
+      "slug": "shorts-1920s",
+      "cover": "images/shorts/dec-1920.svg",
+      "title": {
+        "en": "1920s Shorts",
+        "es": "Cortos · Años 20"
+      },
+      "desc": {
+        "en": "Every short from the 1920s, from any character.",
+        "es": "Todos los cortometrajes de los años 20, de cualquier personaje."
+      }
+    },
+    {
+      "kind": "collection",
+      "cat": "shorts",
+      "sub": "",
+      "shg": "dec",
+      "shk": "1930",
+      "flags": [],
+      "id": "shd-1930",
+      "slug": "shorts-1930s",
+      "cover": "images/shorts/dec-1930.svg",
+      "title": {
+        "en": "1930s Shorts",
+        "es": "Cortos · Años 30"
+      },
+      "desc": {
+        "en": "Every short from the 1930s, from any character.",
+        "es": "Todos los cortometrajes de los años 30, de cualquier personaje."
+      }
+    },
+    {
+      "kind": "collection",
+      "cat": "shorts",
+      "sub": "",
+      "shg": "dec",
+      "shk": "1940",
+      "flags": [],
+      "id": "shd-1940",
+      "slug": "shorts-1940s",
+      "cover": "images/shorts/dec-1940.svg",
+      "title": {
+        "en": "1940s Shorts",
+        "es": "Cortos · Años 40"
+      },
+      "desc": {
+        "en": "Every short from the 1940s, from any character.",
+        "es": "Todos los cortometrajes de los años 40, de cualquier personaje."
+      }
+    },
+    {
+      "kind": "collection",
+      "cat": "shorts",
+      "sub": "",
+      "shg": "dec",
+      "shk": "1950",
+      "flags": [],
+      "id": "shd-1950",
+      "slug": "shorts-1950s",
+      "cover": "images/shorts/dec-1950.svg",
+      "title": {
+        "en": "1950s Shorts",
+        "es": "Cortos · Años 50"
+      },
+      "desc": {
+        "en": "Every short from the 1950s, from any character.",
+        "es": "Todos los cortometrajes de los años 50, de cualquier personaje."
+      }
+    },
+    {
+      "kind": "collection",
+      "cat": "shorts",
+      "sub": "",
+      "shg": "dec",
+      "shk": "1960",
+      "flags": [],
+      "id": "shd-1960",
+      "slug": "shorts-1960s",
+      "cover": "images/shorts/dec-1960.svg",
+      "title": {
+        "en": "1960s Shorts",
+        "es": "Cortos · Años 60"
+      },
+      "desc": {
+        "en": "Every short from the 1960s, from any character.",
+        "es": "Todos los cortometrajes de los años 60, de cualquier personaje."
+      }
+    },
+    {
+      "kind": "collection",
+      "cat": "shorts",
+      "sub": "",
+      "shg": "dec",
+      "shk": "1970",
+      "flags": [],
+      "id": "shd-1970",
+      "slug": "shorts-1970s",
+      "cover": "images/shorts/dec-1970.svg",
+      "title": {
+        "en": "1970s Shorts",
+        "es": "Cortos · Años 70"
+      },
+      "desc": {
+        "en": "Every short from the 1970s, from any character.",
+        "es": "Todos los cortometrajes de los años 70, de cualquier personaje."
+      }
+    },
+    {
+      "kind": "collection",
+      "cat": "shorts",
+      "sub": "",
+      "shg": "dec",
+      "shk": "1980",
+      "flags": [],
+      "id": "shd-1980",
+      "slug": "shorts-1980s",
+      "cover": "images/shorts/dec-1980.svg",
+      "title": {
+        "en": "1980s Shorts",
+        "es": "Cortos · Años 80"
+      },
+      "desc": {
+        "en": "Every short from the 1980s, from any character.",
+        "es": "Todos los cortometrajes de los años 80, de cualquier personaje."
+      }
+    },
+    {
+      "kind": "collection",
+      "cat": "shorts",
+      "sub": "",
+      "shg": "chr",
+      "shk": "mickey",
+      "flags": [],
+      "id": "shc-mickey",
+      "slug": "shorts-mickey",
+      "cover": "images/shorts/chr-mickey.svg",
+      "title": {
+        "en": "Mickey Shorts",
+        "es": "Cortos de Mickey"
+      },
+      "desc": {
+        "en": "Shorts with Mickey, by decade.",
+        "es": "Los cortos de Mickey, ordenados por década."
+      }
+    },
+    {
+      "kind": "collection",
+      "cat": "shorts",
+      "sub": "",
+      "shg": "chr",
+      "shk": "donald",
+      "flags": [],
+      "id": "shc-donald",
+      "slug": "shorts-donald",
+      "cover": "images/shorts/chr-donald.svg",
+      "title": {
+        "en": "Donald Shorts",
+        "es": "Cortos de Donald"
+      },
+      "desc": {
+        "en": "Shorts with Donald, by decade.",
+        "es": "Los cortos de Donald, ordenados por década."
+      }
+    },
+    {
+      "kind": "collection",
+      "cat": "shorts",
+      "sub": "",
+      "shg": "chr",
+      "shk": "goofy",
+      "flags": [],
+      "id": "shc-goofy",
+      "slug": "shorts-goofy",
+      "cover": "images/shorts/chr-goofy.svg",
+      "title": {
+        "en": "Goofy Shorts",
+        "es": "Cortos de Goofy"
+      },
+      "desc": {
+        "en": "Shorts with Goofy, by decade.",
+        "es": "Los cortos de Goofy, ordenados por década."
+      }
+    },
+    {
+      "kind": "collection",
+      "cat": "shorts",
+      "sub": "",
+      "shg": "chr",
+      "shk": "pluto",
+      "flags": [],
+      "id": "shc-pluto",
+      "slug": "shorts-pluto",
+      "cover": "images/shorts/chr-pluto.svg",
+      "title": {
+        "en": "Pluto Shorts",
+        "es": "Cortos de Pluto"
+      },
+      "desc": {
+        "en": "Shorts with Pluto, by decade.",
+        "es": "Los cortos de Pluto, ordenados por década."
+      }
+    },
+    {
+      "kind": "collection",
+      "cat": "shorts",
+      "sub": "",
+      "shg": "chr",
+      "shk": "chipdale",
+      "flags": [],
+      "id": "shc-chipdale",
+      "slug": "shorts-chipdale",
+      "cover": "images/shorts/chr-chipdale.svg",
+      "title": {
+        "en": "Chip 'n' Dale Shorts",
+        "es": "Cortos de Chip y Dale"
+      },
+      "desc": {
+        "en": "Shorts with Chip 'n' Dale, by decade.",
+        "es": "Los cortos de Chip y Dale, ordenados por década."
+      }
+    },
+    {
+      "kind": "collection",
+      "cat": "shorts",
+      "sub": "",
+      "shg": "chr",
+      "shk": "silly",
+      "flags": [],
+      "id": "shc-silly",
+      "slug": "shorts-silly",
+      "cover": "images/shorts/chr-silly.svg",
+      "title": {
+        "en": "Silly Symphonies",
+        "es": "Silly Symphonies"
+      },
+      "desc": {
+        "en": "Shorts with Silly Symphonies, by decade.",
+        "es": "Los cortos de Silly Symphonies, ordenados por década."
+      }
+    },
+    {
+      "kind": "collection",
+      "cat": "shorts",
+      "sub": "",
+      "shg": "chr",
+      "shk": "other",
+      "flags": [],
+      "id": "shc-other",
+      "slug": "shorts-other",
+      "cover": "images/shorts/chr-other.svg",
+      "title": {
+        "en": "Other Shorts",
+        "es": "Cortos de otros personajes"
+      },
+      "desc": {
+        "en": "Shorts with Other characters, by decade.",
+        "es": "Los cortos de Otros personajes, ordenados por década."
+      }
     }
   ],
   "facts": [
@@ -2061,14 +2377,29 @@
         "es": "Mickey"
       },
       {
+        "id": "donald",
+        "en": "Donald",
+        "es": "Donald"
+      },
+      {
+        "id": "goofy",
+        "en": "Goofy",
+        "es": "Goofy"
+      },
+      {
+        "id": "pluto",
+        "en": "Pluto",
+        "es": "Pluto"
+      },
+      {
+        "id": "chipdale",
+        "en": "Chip 'n' Dale",
+        "es": "Chip y Dale"
+      },
+      {
         "id": "silly",
         "en": "Silly Symphonies",
         "es": "Silly Symphonies"
-      },
-      {
-        "id": "educational",
-        "en": "Educational",
-        "es": "Educativos"
       },
       {
         "id": "other",
